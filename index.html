@@ -34,7 +34,6 @@
       50% { box-shadow: 0 0 32px rgba(249, 115, 22, 0.9), 0 0 54px rgba(220, 38, 38, 0.6); }
     }
 
-    /* Vivid Lava Background */
     .lava-canvas {
       background:
         radial-gradient(circle at 15% 15%, rgba(255, 94, 0, 0.42) 0%, transparent 42%),
@@ -145,15 +144,6 @@
           <span>🌋</span>
           <span>Leaderboards</span>
         </span>
-
-        <button
-          id="activeFilterBtn"
-          onclick="toggleActiveOnly()"
-          class="px-3 py-1.5 rounded-lg bg-[#0d2216]/90 hover:bg-[#133220] border border-emerald-500/40 text-emerald-300 font-semibold flex items-center gap-1.5 transition"
-        >
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>Active Only</span>
-        </button>
       </div>
     </div>
   </header>
@@ -179,9 +169,6 @@
     <!-- Category Leaderboard Tabs -->
     <div class="flex flex-wrap items-center justify-center gap-2 mb-5" id="categoryTabs"></div>
 
-    <!-- Tier Scale & Status Pills -->
-    <div class="flex flex-wrap items-center justify-center gap-1.5 mb-5" id="tierPills"></div>
-
     <!-- Search Input -->
     <div class="max-w-5xl mx-auto mb-6">
       <div class="relative">
@@ -191,7 +178,7 @@
           id="searchInput"
           oninput="renderTable()"
           onkeydown="if(event.key==='Enter') renderTable()"
-          placeholder="Search runner name in current Top 100..."
+          placeholder="Search player in Top 100..."
           class="w-full bg-[#180706]/85 focus:bg-[#220a08] border border-orange-700/50 focus:border-amber-400/70 rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-orange-200/40 outline-none transition shadow-xl"
         />
       </div>
@@ -230,21 +217,6 @@
         />
         <h2 id="modalHandle" class="text-xl font-black text-white tracking-tight">@templezenith</h2>
         <p id="modalDisplayName" class="text-xs text-orange-200/70 mt-0.5">(TempleZenith)</p>
-
-        <div class="flex flex-wrap items-center justify-center gap-1.5 mt-3">
-          <span id="modalRegion" class="px-2.5 py-1 rounded-md bg-amber-950/85 border border-amber-500/40 text-amber-300 text-[10px] font-extrabold uppercase">
-            EUROPE
-          </span>
-          <span id="modalPlatform" class="px-2.5 py-1 rounded-md bg-orange-950/85 border border-orange-700/55 text-orange-100 text-[10px] font-extrabold uppercase">
-            PC
-          </span>
-          <span id="modalTier" class="px-2.5 py-1 rounded-md bg-red-950/90 border border-orange-400/50 text-amber-200 text-[10px] font-extrabold uppercase">
-            A TIER
-          </span>
-          <span id="modalStatus" class="px-2.5 py-1 rounded-md text-[10px] font-extrabold uppercase">
-            ● ACTIVE
-          </span>
-        </div>
       </div>
 
       <div class="grid grid-cols-2 gap-2.5 mb-4">
@@ -274,47 +246,16 @@
 
   <script>
     const CATEGORIES = [
-      { id: 'overall',     name: 'Overall',     icon: '🌋', subtitle: 'Top 100 leaderboard • #1 @templezenith (Bounce 80, No Bounce 70, Consistency 75, Camera 70) • Ranks #2–#100 open' },
-      { id: 'bounce',      name: 'Bounce',      icon: '⚡', subtitle: 'Bounce Top 100 leaderboard • #1 @templezenith (80)' },
-      { id: 'noBounce',    name: 'No Bounce',   icon: '🚫', subtitle: 'No Bounce Top 100 leaderboard • #1 @templezenith (70)' },
-      { id: 'consistency', name: 'Consistency', icon: '🎯', subtitle: 'Consistency Top 100 leaderboard • #1 @templezenith (75)' },
-      { id: 'camera',      name: 'Cam',         icon: '🎥', subtitle: 'Camera Control Top 100 leaderboard • #1 @templezenith (70)' }
+      { id: 'overall',     name: 'Overall',     icon: '🌋', subtitle: 'Top 100 • #1 @templezenith (295 / 400 pts) • Ranks #2–#100 = 0' },
+      { id: 'bounce',      name: 'Bounce',      icon: '⚡', subtitle: 'Bounce Top 100 • #1 @templezenith (80) • Ranks #2–#100 = 0' },
+      { id: 'noBounce',    name: 'No Bounce',   icon: '🚫', subtitle: 'No Bounce Top 100 • #1 @templezenith (70) • Ranks #2–#100 = 0' },
+      { id: 'consistency', name: 'Consistency', icon: '🎯', subtitle: 'Consistency Top 100 • #1 @templezenith (75) • Ranks #2–#100 = 0' },
+      { id: 'camera',      name: 'Cam',         icon: '🎥', subtitle: 'Camera Control Top 100 • #1 @templezenith (70) • Ranks #2–#100 = 0' }
     ];
 
-    const TIER_SCALE = [
-      { code: 'F',  range: '0-29',  color: 'text-orange-200/45', border: 'border-orange-900/60', bg: 'bg-[#1a0706]/85' },
-      { code: 'D',  range: '30-49', color: 'text-amber-500',     border: 'border-amber-600/40',  bg: 'bg-amber-950/50' },
-      { code: 'C',  range: '50-69', color: 'text-yellow-300',    border: 'border-yellow-500/40', bg: 'bg-yellow-950/50' },
-      { code: 'B',  range: '70-79', color: 'text-lime-300',      border: 'border-lime-500/40',   bg: 'bg-lime-950/50' },
-      { code: 'A',  range: '80-89', color: 'text-emerald-300',   border: 'border-emerald-500/40',bg: 'bg-emerald-950/50' },
-      { code: 'S',  range: '90-94', color: 'text-orange-300',    border: 'border-orange-400/50', bg: 'bg-orange-950/65' },
-      { code: 'SS', range: '95-99', color: 'text-amber-200',     border: 'border-amber-400/60',  bg: 'bg-red-950/75' },
-      { code: 'Z',  range: '100',   color: 'text-rose-300',      border: 'border-rose-400/65',   bg: 'bg-rose-950/75' }
-    ];
-
-    function getTier(score) {
-      if (score >= 100) return 'Z';
-      if (score >= 95)  return 'SS';
-      if (score >= 90)  return 'S';
-      if (score >= 80)  return 'A';
-      if (score >= 70)  return 'B';
-      if (score >= 50)  return 'C';
-      if (score >= 30)  return 'D';
-      return 'F';
-    }
-
-    function getTierStyle(code) {
-      return TIER_SCALE.find(t => t.code === code) || TIER_SCALE[0];
-    }
-
-    // Top 1 = You (@templezenith), Ranks 2..100 = Nobody
     const ME_PLAYER = {
       handle: "@templezenith",
       displayName: "TempleZenith",
-      regionCode: "EU",
-      regionFull: "EUROPE",
-      platform: "PC",
-      active: true,
       isNobody: false,
       robloxId: 4233478729,
       bounce: 80,
@@ -326,29 +267,16 @@
 
     function buildTop100ForCategory(categoryId) {
       const meOverall = ME_PLAYER.bounce + ME_PLAYER.noBounce + ME_PLAYER.consistency + ME_PLAYER.camera; // 295
-      const meCategoryScore = categoryId === 'overall' ? meOverall : ME_PLAYER[categoryId];
-      const meTierMetric = categoryId === 'overall' ? Math.round(meOverall / 4) : ME_PLAYER[categoryId];
+      const meScore = categoryId === 'overall' ? meOverall : ME_PLAYER[categoryId];
 
       const list = [
         {
           ...ME_PLAYER,
           rank: 1,
           overall: meOverall,
-          categoryScore: meCategoryScore,
-          tier: getTier(meTierMetric),
-          robloxUrl: `https://www.roblox.com/users/${ME_PLAYER.robloxId}/profile`
-        }
-      ];
-
-      for (let r = 2; r <= 100; r++) {
-        list.push({
-          rank: r,
-          handle: `@nobody_${String(r).padStart(2, '0')}`,
-          displayName: "Nobody",
-          regionCode: "--",
-          regionFull: "NONE",
-          platform: "NONE",
-          active: false,
+          categoryScore: meScore,
+          robloxUrl: `https://www.roblox.com/users/${ME_PLAYER.robloxId}/profile` } ];  for (let r = 2; r <= 100; r++) { list.push({ rank: r, handle: `@player_${String(r).padStart(2, '0')}`,
+          displayName: "Player",
           isNobody: true,
           robloxId: null,
           bounce: 0,
@@ -357,7 +285,6 @@
           camera: 0,
           overall: 0,
           categoryScore: 0,
-          tier: "F",
           youtube: "https://www.youtube.com",
           robloxUrl: "https://www.roblox.com"
         });
@@ -372,16 +299,12 @@
     });
 
     let activeCategory = 'overall';
-    let selectedTier = null;
-    let selectedStatus = null; // null | 'ACTIVE' | 'INACTIVE'
     let perfMode = false;
     let activeProfile = null;
 
     function getAvatar(player) {
       if (!player.isNobody && player.robloxId) {
-        return `https://www.roblox.com/headshot-thumbnail/image?userId=${player.robloxId}&width=150&height=150&format=png`;
-      }
-      return `https://api.dicebear.com/7.x/shapes/svg?seed=${encodeURIComponent('nobody-' + player.rank)}`;
+        return `https://www.roblox.com/headshot-thumbnail/image?userId=${player.robloxId}&width=150&height=150&format=png`; } return `https://api.dicebear.com/7.x/shapes/svg?seed=${encodeURIComponent('zero-' + player.rank)}`;
     }
 
     function renderSparks() {
@@ -398,7 +321,7 @@
         const dur = 3.5 + (i % 4);
         const delay = (i % 7) * 0.55;
         const bg = i % 2 === 0 ? 'bg-orange-400' : 'bg-amber-300';
-        html += `<span style="left:${left}%;bottom:${bottom}%;width:${size}px;height:${size}px;animation:sparkUp ${dur}s ease-out ${delay}s infinite;" class="absolute rounded-full ${bg}"></span>`;
+        html += `<span style="left:${left}\%;bottom:${bottom}%;width:${size}px;height:${size}px;animation:sparkUp ${dur}s ease-out${delay}s infinite;" class="absolute rounded-full ${bg}"></span>`;
       }
       box.innerHTML = html;
     }
@@ -432,71 +355,8 @@
       renderTable();
     }
 
-    function renderTierPills() {
-      const el = document.getElementById('tierPills');
-      const pills = TIER_SCALE.map(t => {
-        const on = selectedTier === t.code;
-        return `
-          <button
-            onclick="toggleTier('${t.code}')"
-            class="px-2.5 py-1 rounded-md text-[11px] font-mono font-bold border transition transform hover:-translate-y-0.5 ${t.bg} ${t.border} ${t.color} ${
-              on ? 'ring-2 ring-amber-300 scale-105' : 'opacity-90 hover:opacity-100'
-            }"
-          >
-            ${t.code} <span class="opacity-65 font-sans font-normal">${t.range}</span>
-          </button>
-        `;
-      }).join('');
-
-      el.innerHTML = `
-        ${pills}
-        <span class="mx-1 text-orange-800">|</span>
-        <button
-          onclick="toggleStatus('ACTIVE')"
-          class="px-2.5 py-1 rounded-md text-[11px] font-bold border transition ${
-            selectedStatus === 'ACTIVE'
-              ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200 ring-1 ring-emerald-300'
-              : 'bg-emerald-950/45 border-emerald-500/25 text-emerald-400/85 hover:text-emerald-300'
-          }"
-        >
-          ● Active
-        </button>
-        <button
-          onclick="toggleStatus('INACTIVE')"
-          class="px-2.5 py-1 rounded-md text-[11px] font-bold border transition ${
-            selectedStatus === 'INACTIVE'
-              ? 'bg-rose-500/25 border-rose-400 text-rose-200 ring-1 ring-rose-300'
-              : 'bg-rose-950/45 border-rose-500/25 text-rose-400/85 hover:text-rose-300'
-          }"
-        >
-          ● Inactive
-        </button>
-      `;
-    }
-
-    function toggleTier(code) {
-      selectedTier = selectedTier === code ? null : code;
-      renderTierPills();
-      renderTable();
-    }
-
-    function toggleStatus(st) {
-      selectedStatus = selectedStatus === st ? null : st;
-      renderTierPills();
-      renderTable();
-    }
-
-    function toggleActiveOnly() {
-      selectedStatus = selectedStatus === 'ACTIVE' ? null : 'ACTIVE';
-      renderTierPills();
-      renderTable();
-    }
-
     function resetAll() {
-      selectedTier = null;
-      selectedStatus = null;
       document.getElementById('searchInput').value = '';
-      renderTierPills();
       renderTable();
     }
 
@@ -510,29 +370,10 @@
       renderSparks();
     }
 
-    function statCell(val, isNobody) {
-      if (isNobody) {
-        return `
-          <td class="py-3 px-3 text-center">
-            <div class="font-mono font-bold text-sm text-orange-200/35 leading-none">-</div>
-            <div class="text-[10px] font-mono text-orange-200/25 mt-1">F</div>
-          </td>
-        `;
-      }
-      const code = getTier(val);
-      const st = getTierStyle(code);
-      return `
-        <td class="py-3 px-3 text-center">
-          <div class="font-mono font-extrabold text-sm text-white leading-none">${val}</div>
-          <div class="text-[10px] font-mono font-bold mt-1 ${st.color}">${code}</div>
-        </td>
-      `;
-    }
-
     function renderHead() {
       const head = document.getElementById('tableHead');
       const catObj = CATEGORIES.find(c => c.id === activeCategory);
-      const rightColLabel = activeCategory === 'overall' ? 'Overall' : catObj.name;
+      const totalLabel = activeCategory === 'overall' ? 'Total (400)' : catObj.name;
 
       head.innerHTML = `
         <tr class="border-b border-orange-700/45 text-[10px] uppercase tracking-wider text-orange-200/70 bg-[#1d0806]">
@@ -542,9 +383,7 @@
           <th class="py-3.5 px-3 text-center">No Bounce</th>
           <th class="py-3.5 px-3 text-center">Consist.</th>
           <th class="py-3.5 px-3 text-center">Cam</th>
-          <th class="py-3.5 px-4 text-center">${rightColLabel}</th>
-          <th class="py-3.5 px-4 text-center">Status</th>
-          <th class="py-3.5 px-4 text-center">Tier</th>
+          <th class="py-3.5 px-4 text-center">${totalLabel}</th>
         </tr>
       `;
     }
@@ -555,24 +394,17 @@
       const body = document.getElementById('tableBody');
       const list = LEADERBOARDS[activeCategory] || [];
 
-      const rows = list.filter(p => {
-        const matchSearch =
-          !q ||
-          p.handle.toLowerCase().includes(q) ||
-          p.displayName.toLowerCase().includes(q);
-        const matchTier = !selectedTier || p.tier === selectedTier;
-        const matchStatus =
-          !selectedStatus ||
-          (selectedStatus === 'ACTIVE' && p.active) ||
-          (selectedStatus === 'INACTIVE' && !p.active);
-        return matchSearch && matchTier && matchStatus;
-      });
+      const rows = list.filter(p =>
+        !q ||
+        p.handle.toLowerCase().includes(q) ||
+        p.displayName.toLowerCase().includes(q)
+      );
 
       if (!rows.length) {
         body.innerHTML = `
           <tr>
-            <td colspan="9" class="py-10 text-center text-orange-200/45">
-              No runners match your filter.
+            <td colspan="7" class="py-10 text-center text-orange-200/45">
+              No player found.
             </td>
           </tr>
         `;
@@ -580,22 +412,10 @@
       }
 
       body.innerHTML = rows.map((p, idx) => {
-        const rankColor = p.rank === 1 ? 'text-amber-400' : 'text-orange-200/35';
-        const st = getTierStyle(p.tier);
-
-        const statusBadge = p.isNobody
-          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-orange-950/50 text-orange-200/35 border border-orange-900/40">○ Empty</span>`
-          : p.active
-            ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-950/70 text-emerald-400 border border-emerald-500/30">● Active</span>`
-            : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950/70 text-rose-400 border border-rose-500/30">● Inactive</span>`;
-
-        const scoreCell = p.isNobody
-          ? `<div class="font-mono font-bold text-sm text-orange-200/35 leading-none">-</div><div class="text-[10px] font-mono text-orange-200/25 mt-1">${activeCategory === 'overall' ? '/ 400' : '/ 100'}</div>`
-          : activeCategory === 'overall'
-            ? `<div class="font-mono font-extrabold text-sm text-amber-400 leading-none">${p.overall}</div><div class="text-[10px] font-mono text-orange-200/55 mt-1">/ 400</div>`
-            : `<div class="font-mono font-extrabold text-sm text-amber-400 leading-none">${p.categoryScore}</div><div class="text-[10px] font-mono text-orange-200/55 mt-1">/ 100</div>`;
-
-        const animStyle = perfMode ? '' : `style="animation-delay:${Math.min(idx * 10, 350)}ms"`;
+        const rankColor = p.rank === 1 ? 'text-amber-400' : 'text-orange-200/40';
+        const mainScore = activeCategory === 'overall'
+          ? (p.isNobody ? '0' : `${p.overall} / 400`)
+          : `${p.categoryScore}`;  const animStyle = perfMode ? '' : `style="animation-delay:${Math.min(idx * 10, 350)}ms"`;
         const animCls = perfMode ? '' : 'row-anim';
         const crown = p.rank === 1 ? `<span class="text-amber-400 text-xs">👑</span>` : '';
 
@@ -614,28 +434,19 @@
                   class="w-9 h-9 rounded-full bg-orange-950 border border-orange-700/60 object-cover group-hover:scale-105 group-hover:border-amber-400 transition"
                 />
                 <div>
-                  <div class="flex items-center gap-1.5 font-bold ${p.isNobody ? 'text-orange-200/50' : 'text-white group-hover:text-amber-300'} transition leading-tight">
+                  <div class="flex items-center gap-1.5 font-bold ${p.isNobody ? 'text-orange-200/55' : 'text-white group-hover:text-amber-300'} transition leading-tight">
                     ${crown}
-                    <span>${p.handle}</span>
+                    <span>${p.displayName}</span>
                   </div>
-                  <div class="flex items-center gap-1.5 mt-1">
-                    <span class="px-1.5 py-0.2 rounded bg-orange-950/90 border border-orange-800/50 text-[10px] font-bold text-orange-200/75">${p.regionCode}</span>
-                    <span class="text-[11px] text-orange-200/50">${p.displayName}</span>
-                  </div>
+                  <div class="text-[11px] text-orange-200/45 mt-0.5">${p.handle}</div>
                 </div>
               </div>
             </td>
-            ${statCell(p.bounce, p.isNobody)}
-            ${statCell(p.noBounce, p.isNobody)}
-            ${statCell(p.consistency, p.isNobody)}
-            ${statCell(p.camera, p.isNobody)}
-            <td class="py-3 px-4 text-center">${scoreCell}</td>
-            <td class="py-3 px-4 text-center">${statusBadge}</td>
-            <td class="py-3 px-4 text-center">
-              <span class="inline-block px-2.5 py-1 rounded-md text-xs font-extrabold border ${st.bg} ${st.border} ${st.color}">
-                ${p.tier}
-              </span>
-            </td>
+            <td class="py-3 px-3 text-center font-mono font-bold ${p.isNobody ? 'text-orange-200/40' : 'text-white'}">${p.bounce}</td>
+            <td class="py-3 px-3 text-center font-mono font-bold ${p.isNobody ? 'text-orange-200/40' : 'text-white'}">${p.noBounce}</td>
+            <td class="py-3 px-3 text-center font-mono font-bold ${p.isNobody ? 'text-orange-200/40' : 'text-white'}">${p.consistency}</td>
+            <td class="py-3 px-3 text-center font-mono font-bold ${p.isNobody ? 'text-orange-200/40' : 'text-white'}">${p.camera}</td>
+            <td class="py-3 px-4 text-center font-mono font-extrabold ${p.isNobody ? 'text-orange-200/40' : 'text-amber-400'}">${mainScore}</td>
           </tr>
         `;
       }).join('');
@@ -647,26 +458,7 @@
       if (!p) return;
       activeProfile = p;
 
-      document.getElementById('modalRank').innerText = `#${p.rank}`;
-      document.getElementById('modalAvatar').src = getAvatar(p);
-      document.getElementById('modalHandle').innerText = p.handle;
-      document.getElementById('modalDisplayName').innerText = `(${p.displayName})`;
-      document.getElementById('modalRegion').innerText = p.regionFull;
-      document.getElementById('modalPlatform').innerText = p.platform;
-      document.getElementById('modalTier').innerText = `${p.tier} TIER`;
-
-      const stEl = document.getElementById('modalStatus');
-      if (p.isNobody) {
-        stEl.className = "px-2.5 py-1 rounded-md bg-orange-950/75 border border-orange-800/50 text-orange-200/50 text-[10px] font-extrabold uppercase";
-        stEl.innerText = "○ NOBODY";
-      } else if (p.active) {
-        stEl.className = "px-2.5 py-1 rounded-md bg-emerald-950/85 border border-emerald-500/40 text-emerald-300 text-[10px] font-extrabold uppercase";
-        stEl.innerText = "● ACTIVE";
-      } else {
-        stEl.className = "px-2.5 py-1 rounded-md bg-rose-950/85 border border-rose-500/40 text-rose-300 text-[10px] font-extrabold uppercase";
-        stEl.innerText = "● INACTIVE";
-      }
-
+      document.getElementById('modalRank').innerText = `#${p.rank}`; document.getElementById('modalAvatar').src = getAvatar(p); document.getElementById('modalHandle').innerText = p.handle; document.getElementById('modalDisplayName').innerText = `(${p.displayName})`;
       document.getElementById('modalRobloxBtn').href = p.robloxUrl;
       document.getElementById('modalYoutubeBtn').href = p.youtube;
 
@@ -678,67 +470,4 @@
       ];
 
       const barsHtml = items.map(it => `
-        <div class="rounded-xl bg-[#100404] border border-orange-800/55 px-4 py-2.5">
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="text-[11px] font-bold uppercase tracking-wider ${it.text}">${it.label}</span>
-            <div class="font-mono text-sm">
-              <strong class="text-white font-black">${it.val}</strong>
-              <span class="text-orange-200/45 text-xs"> / 100</span>
-            </div>
-          </div>
-          <div class="w-full h-1.5 rounded-full bg-orange-950 overflow-hidden">
-            <div style="width:${it.val}%;transition:width 0.55s cubic-bezier(0.22,1,0.36,1);" class="h-full rounded-full ${it.bar}"></div>
-          </div>
-        </div>
-      `).join('');
-
-      const overallHtml = `
-        <div class="rounded-xl bg-orange-950/50 border border-amber-500/40 px-4 py-3 flex items-center justify-between">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">OVERALL</span>
-          <div class="font-mono">
-            <span class="text-xl font-black text-amber-400">${p.overall}</span>
-            <span class="text-xs text-orange-200/55"> / 400</span>
-          </div>
-        </div>
-      `;
-
-      document.getElementById('modalBars').innerHTML = barsHtml + overallHtml;
-      document.getElementById('modalCompareText').innerText = "Compare";
-
-      const modal = document.getElementById('profileModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeProfile() {
-      const modal = document.getElementById('profileModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function closeModalBackdrop(e) {
-      if (e.target.id === 'profileModal') closeProfile();
-    }
-
-    function copyProfileSummary() {
-      if (!activeProfile) return;
-      const p = activeProfile;
-      const text = `${p.handle} (#${p.rank}, ${p.tier} Tier) — Bounce: ${p.bounce}/100, No Bounce: ${p.noBounce}/100, Consistency: ${p.consistency}/100, Cam: ${p.camera}/100 | Overall: ${p.overall}/400`;
-      navigator.clipboard?.writeText(text).catch(() => {});
-      document.getElementById('modalCompareText').innerText = "Copied!";
-      setTimeout(() => {
-        document.getElementById('modalCompareText').innerText = "Compare";
-      }, 1500);
-    }
-
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeProfile();
-    });
-
-    renderSparks();
-    renderTabs();
-    renderTierPills();
-    renderTable();
-  </script>
-</body>
-</html>
+        <div

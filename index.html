@@ -266,7 +266,7 @@
 
     function buildTop100ForCategory(categoryId) {
       const meOverall = ME_PLAYER.bounce + ME_PLAYER.noBounce + ME_PLAYER.consistency + ME_PLAYER.camera; // 295
-      const meScore = categoryId === 'overall' ? meOverall : ME_PLAYER[categoryId];
+      const meScore = categoryId === 'overall' ? meOverall : (ME_PLAYER[categoryId] || 0);
 
       const list = [
         {
@@ -335,7 +335,6 @@
       box.innerHTML = html;
     }
 
-    // Subtle mouse parallax on moving background blobs
     document.addEventListener('mousemove', e => {
       if (perfMode) return;
       const wrap = document.getElementById('parallaxWrap');
@@ -396,7 +395,7 @@
         <tr class="border-b border-orange-700/45 text-[10px] uppercase tracking-wider text-orange-200/70 bg-[#1d0806]">
           <th class="py-3.5 px-4 w-14">#</th>
           <th class="py-3.5 px-4">Player</th>
-          <th class="py-3.5 px-4 text-right">${catObj.label}</th>
+          <th class="py-3.5 px-4 text-right">${catObj ? catObj.label : 'Points'}</th>
         </tr>
       `;
     }

@@ -3,172 +3,292 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TTranking - Choose a View</title>
+  <title>TTranking - Roblox Speedrunners</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    @keyframes lavaMoveA {
-      0% { transform: translate3d(-4%, -3%, 0) scale(1.05); }
-      50% { transform: translate3d(5%, 3%, 0) scale(1.14); }
-      100% { transform: translate3d(-4%, -3%, 0) scale(1.05); }
+    @keyframes magmaMoveA {
+      0% { transform: translate3d(-5%, -3%, 0) rotate(0deg) scale(1.05); }
+      50% { transform: translate3d(6%, 4%, 0) rotate(10deg) scale(1.16); }
+      100% { transform: translate3d(-5%, -3%, 0) rotate(0deg) scale(1.05); }
     }
-    @keyframes lavaMoveB {
-      0% { transform: translate3d(4%, 4%, 0) scale(1.08); }
-      50% { transform: translate3d(-6%, -4%, 0) scale(1.18); }
-      100% { transform: translate3d(4%, 4%, 0) scale(1.08); }
+    @keyframes magmaMoveB {
+      0% { transform: translate3d(5%, 4%, 0) rotate(0deg) scale(1.08); }
+      50% { transform: translate3d(-7%, -4%, 0) rotate(-12deg) scale(1.2); }
+      100% { transform: translate3d(5%, 4%, 0) rotate(0deg) scale(1.08); }
     }
-    @keyframes sparkUp {
-      0% { transform: translate3d(0, 0, 0) scale(0.8); opacity: 0; }
+    @keyframes sparkRise {
+      0% { transform: translate3d(0, 0, 0) scale(0.75); opacity: 0; }
       15% { opacity: 1; }
       85% { opacity: 0.8; }
-      100% { transform: translate3d(20px, -160px, 0) scale(1.25); opacity: 0; }
+      100% { transform: translate3d(var(--dx, 22px), -180px, 0) scale(1.3); opacity: 0; }
     }
-    @keyframes modalPop {
-      0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+    @keyframes modalFade {
+      0% { opacity: 0; transform: scale(0.94) translateY(10px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    .lava-bg {
+    .lava-page-bg {
       background:
-        radial-gradient(circle at 20% 18%, rgba(255, 90, 0, 0.34) 0%, transparent 45%),
-        radial-gradient(circle at 80% 24%, rgba(225, 29, 72, 0.28) 0%, transparent 48%),
-        radial-gradient(circle at 50% 88%, rgba(234, 88, 12, 0.38) 0%, transparent 52%),
+        radial-gradient(circle at 20% 15%, rgba(255, 92, 0, 0.34) 0%, transparent 45%),
+        radial-gradient(circle at 80% 22%, rgba(225, 29, 72, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 50% 90%, rgba(234, 88, 12, 0.38) 0%, transparent 52%),
         linear-gradient(180deg, #1b0704 0%, #0e0404 55%, #070202 100%);
     }
-    .lava-blob-1 {
-      background: radial-gradient(circle, rgba(251, 146, 60, 0.42) 0%, rgba(234, 88, 12, 0.16) 50%, transparent 74%);
-      filter: blur(48px);
-      animation: lavaMoveA 14s ease-in-out infinite;
+    .magma-orb-1 {
+      background: radial-gradient(circle, rgba(251, 146, 60, 0.45) 0%, rgba(234, 88, 12, 0.18) 50%, transparent 74%);
+      filter: blur(50px);
+      animation: magmaMoveA 14s ease-in-out infinite;
     }
-    .lava-blob-2 {
-      background: radial-gradient(circle, rgba(239, 68, 68, 0.38) 0%, rgba(153, 27, 27, 0.18) 50%, transparent 75%);
-      filter: blur(54px);
-      animation: lavaMoveB 18s ease-in-out infinite;
+    .magma-orb-2 {
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.42) 0%, rgba(153, 27, 27, 0.2) 50%, transparent 75%);
+      filter: blur(56px);
+      animation: magmaMoveB 18s ease-in-out infinite;
     }
-    .modal-pop {
-      animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .modal-fade {
+      animation: modalFade 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Custom scrollbar for Choose a View modal */
-    .view-scroll::-webkit-scrollbar {
-      width: 12px;
-    }
-    .view-scroll::-webkit-scrollbar-track {
-      background: #140808;
-    }
-    .view-scroll::-webkit-scrollbar-thumb {
-      background: #78716c;
-      border: 2px solid #140808;
-      border-radius: 6px;
-    }
-    .view-scroll::-webkit-scrollbar-thumb:hover {
-      background: #ea580c;
-    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0e0404; }
+    ::-webkit-scrollbar-thumb { background: #7c2d12; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #ea580c; }
   </style>
 </head>
-<body class="lava-bg text-orange-50 min-h-screen font-sans relative overflow-x-hidden selection:bg-orange-500 selection:text-white">
+<body class="lava-page-bg text-orange-50 min-h-screen font-sans relative overflow-x-hidden selection:bg-orange-500 selection:text-white">
 
-  <!-- Animated Lava Background -->
+  <!-- Animated Moving Lava Background -->
   <div id="bgLayer" class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-    <div class="lava-blob-1 absolute -top-24 -left-24 w-[600px] h-[600px] rounded-full"></div>
-    <div class="lava-blob-2 absolute top-1/4 -right-24 w-[640px] h-[640px] rounded-full"></div>
+    <div id="parallaxLayer" class="w-full h-full transition-transform duration-300 ease-out">
+      <div class="magma-orb-1 absolute -top-24 -left-24 w-[620px] h-[620px] rounded-full"></div>
+      <div class="magma-orb-2 absolute top-1/4 -right-28 w-[660px] h-[660px] rounded-full"></div>
+    </div>
     <div id="sparksLayer" class="absolute inset-0"></div>
   </div>
 
   <!-- Top Navigation -->
-  <header class="relative z-20 border-b border-orange-800/40 bg-[#110504]/85 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+  <header class="relative z-20 border-b border-orange-900/45 bg-[#100504]/85 backdrop-blur-md">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
       <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 via-orange-600 to-red-700 border border-amber-300/40 flex items-center justify-center font-black text-xs text-white">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 via-orange-600 to-red-700 border border-amber-300/40 flex items-center justify-center font-black text-xs text-white shadow-md shadow-orange-600/30">
           TT
         </div>
         <div>
           <div class="text-sm font-extrabold tracking-tight text-white leading-none">TTranking</div>
-          <div class="text-[9px] uppercase tracking-[0.18em] text-amber-300/75 mt-0.5">Speedrun Rankings</div>
+          <div class="text-[9px] uppercase tracking-[0.18em] text-orange-200/55 mt-0.5">Speedrun Rankings</div>
         </div>
       </div>
 
+      <!-- Top Buttons -->
       <div class="flex flex-wrap items-center gap-2 text-xs">
         <button
-          onclick="openViewModal()"
-          class="px-3 py-1.5 rounded-lg bg-[#1c0806] hover:bg-[#2a0c09] border border-amber-400/50 text-orange-100 font-medium flex items-center gap-1.5 transition"
+          id="perfBtn"
+          onclick="togglePerf()"
+          class="px-3 py-1.5 rounded-lg bg-[#180706] hover:bg-[#240b09] border border-orange-900/60 text-orange-100 font-medium flex items-center gap-1.5 transition"
         >
-          <span class="text-orange-300/75">≡ View</span>
-          <span id="currentViewBadge" class="px-2 py-0.5 rounded bg-orange-950 border border-amber-400/40 text-amber-300 font-bold text-[11px]">
+          <span class="text-amber-400">⚡</span>
+          <span>Performance Mode</span>
+          <span id="perfTag" class="px-1.5 py-0.5 rounded bg-orange-950 text-orange-300 text-[10px] font-bold">Off</span>
+        </button>
+
+        <button
+          onclick="openCompareModal()"
+          class="px-3 py-1.5 rounded-lg bg-[#180706] hover:bg-[#240b09] border border-orange-900/60 text-orange-100 font-medium flex items-center gap-1.5 transition"
+        >
+          <span>⚖</span>
+          <span>Compare</span>
+        </button>
+
+        <button
+          onclick="openViewModal()"
+          class="px-3 py-1.5 rounded-lg bg-[#180706] hover:bg-[#240b09] border border-orange-900/60 text-orange-100 font-medium flex items-center gap-1.5 transition"
+        >
+          <span class="text-orange-200/60">≡ View</span>
+          <span id="viewBadge" class="px-2 py-0.5 rounded bg-orange-950/90 border border-amber-400/40 text-amber-300 font-bold text-[11px]">
             All Players
           </span>
         </button>
 
         <button
-          onclick="openViewModal()"
-          class="px-3 py-1.5 rounded-lg bg-[#190806] hover:bg-[#260c09] border border-orange-800/55 text-amber-200 font-semibold transition"
+          onclick="resetFilters()"
+          class="px-3 py-1.5 rounded-lg bg-[#220a08] border border-amber-400/45 text-amber-200 font-semibold flex items-center gap-1.5 transition"
         >
-          Choose a View
+          <span>☰</span>
+          <span>Leaderboard</span>
+        </button>
+
+        <button
+          id="activeTopBtn"
+          onclick="toggleActiveFilter()"
+          class="px-3 py-1.5 rounded-lg bg-[#0d2216] hover:bg-[#133220] border border-emerald-500/40 text-emerald-300 font-semibold flex items-center gap-1.5 transition"
+        >
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Active Only</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-16">
-    <div class="text-center mb-6">
-      <h1 class="text-4xl sm:text-5xl font-black tracking-tight mb-2">
-        <span class="text-white">Roblox </span>
-        <span class="bg-gradient-to-r from-amber-300 via-orange-500 to-red-500 bg-clip-text text-transparent">
+  <!-- Main Section -->
+  <main class="relative z-10 max-w-[1260px] mx-auto px-4 sm:px-6 pt-8 pb-16">
+    <!-- Hero -->
+    <div class="text-center mb-5">
+      <div class="inline-block px-4 py-1 rounded-full bg-[#1a0806]/90 border border-orange-700/45 text-[10px] font-extrabold uppercase tracking-[0.22em] text-orange-200/80 mb-3">
+        Top Community Rankings
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl font-black tracking-tight mb-2">
+        <span class="text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.85)]">Roblox </span>
+        <span class="bg-gradient-to-r from-amber-300 via-orange-500 to-red-500 bg-clip-text text-transparent drop-shadow-[0_0_24px_rgba(249,115,22,0.5)]">
           Speedrunners
         </span>
       </h1>
-      <p id="activeFilterSummary" class="text-xs sm:text-sm text-orange-200/70">
-        View: <strong class="text-amber-300">All Players</strong> • #1 @templezenith (295 / 400) • #2–#100 = Player (0)
+
+      <p class="text-xs sm:text-sm text-orange-200/65">
+        Ranked by <strong class="text-white font-semibold">Bounce</strong>, <strong class="text-white font-semibold">No Bounce</strong>, <strong class="text-white font-semibold">Consistency</strong> &amp; <strong class="text-white font-semibold">Camera Control</strong>.
+        <span class="text-emerald-400 ml-1">● Active</span>
+        <span class="text-rose-400 ml-1">● Inactive</span>
       </p>
     </div>
 
-    <div class="rounded-2xl bg-[#120504]/90 border border-orange-800/50 overflow-hidden shadow-2xl backdrop-blur-sm">
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-          <thead>
-            <tr class="border-b border-orange-800/50 text-[10px] uppercase tracking-wider text-orange-200/65 bg-[#180706]">
-              <th class="py-3.5 px-4 w-12">#</th>
-              <th class="py-3.5 px-4">Player</th>
-              <th class="py-3.5 px-3 text-center">Bounce</th>
-              <th class="py-3.5 px-3 text-center">No Bounce</th>
-              <th class="py-3.5 px-3 text-center">Consist.</th>
-              <th class="py-3.5 px-3 text-center">Cam</th>
-              <th class="py-3.5 px-4 text-right">Overall</th>
-            </tr>
-          </thead>
-          <tbody id="leaderboardBody" class="divide-y divide-orange-950/60 text-sm"></tbody>
-        </table>
+    <!-- Tier Scale + Active/Inactive Pills -->
+    <div id="tierBar" class="flex flex-wrap items-center justify-center gap-1.5 mb-4"></div>
+
+    <!-- Search Input -->
+    <div class="max-w-5xl mx-auto mb-6">
+      <div class="relative">
+        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-orange-200/45 text-xs">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          oninput="currentPage = 1; renderTable();"
+          onkeydown="if(event.key==='Enter') { currentPage = 1; renderTable(); }"
+          placeholder="Search runner name... press Enter"
+          class="w-full bg-[#120605]/90 focus:bg-[#1a0806] border border-orange-900/60 focus:border-amber-400/65 rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-orange-200/35 outline-none transition shadow-lg"
+        />
       </div>
+    </div>
+
+    <!-- Column Headers -->
+    <div class="max-w-5xl mx-auto px-5 pb-2.5 grid grid-cols-12 items-center text-[10px] font-bold uppercase tracking-wider text-orange-200/55">
+      <div class="col-span-1">#</div>
+      <div class="col-span-4">Player</div>
+      <div class="col-span-1 text-center">Bounce</div>
+      <div class="col-span-1 text-center">No Bounce</div>
+      <div class="col-span-1 text-center">Consist.</div>
+      <div class="col-span-1 text-center">Cam</div>
+      <div class="col-span-1 text-center">Overall</div>
+      <div class="col-span-1 text-center">Status</div>
+      <div class="col-span-1 text-right">Tier</div>
+    </div>
+
+    <!-- Leaderboard Rows -->
+    <div id="rowsContainer" class="max-w-5xl mx-auto space-y-2.5"></div>
+
+    <!-- Pagination Bar (Matches Screenshot #2) -->
+    <div class="max-w-5xl mx-auto mt-7 flex items-center justify-center gap-4 text-xs">
+      <button
+        id="prevBtn"
+        onclick="changePage(-1)"
+        class="px-4 py-2 rounded-lg bg-[#140605]/90 hover:bg-[#200907] disabled:opacity-40 disabled:pointer-events-none border border-orange-900/60 text-orange-100 font-semibold transition"
+      >
+        ← Prev
+      </button>
+      <span id="pageIndicator" class="text-orange-200/55 font-medium">Page 1 of 5</span>
+      <button
+        id="nextBtn"
+        onclick="changePage(1)"
+        class="px-4 py-2 rounded-lg bg-[#140605]/90 hover:bg-[#200907] disabled:opacity-40 disabled:pointer-events-none border border-orange-900/60 text-orange-100 font-semibold transition"
+      >
+        Next →
+      </button>
     </div>
   </main>
 
-  <!-- Choose a View Modal (Matches Image #7) -->
-  <div id="viewModal" class="fixed inset-0 bg-black/80 backdrop-blur-[2px] flex items-center justify-center p-4 z-50" onclick="closeViewModalBg(event)">
-    <div class="modal-pop view-scroll w-full max-w-[440px] max-h-[88vh] overflow-y-auto rounded-[28px] bg-[#0e0708] border border-orange-900/50 p-6 shadow-[0_25px_80px_rgba(0,0,0,0.9)]" onclick="event.stopPropagation()">
-
-      <div class="flex items-start justify-between mb-5">
+  <!-- View Modal -->
+  <div id="viewModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50" onclick="closeBg(event, 'viewModal')">
+    <div class="modal-fade w-full max-w-md rounded-3xl bg-[#120605] border border-orange-800/60 p-6 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between mb-4">
         <div>
-          <h2 class="text-[22px] font-black text-white tracking-tight leading-tight">Choose a View</h2>
-          <p class="text-xs text-stone-400 mt-1">Filter by platform or status.</p>
+          <h2 class="text-xl font-black text-white">Choose a View</h2>
+          <p class="text-xs text-orange-200/60 mt-0.5">Filter by platform or status.</p>
         </div>
-        <button onclick="closeViewModal()" class="text-xs text-stone-400 hover:text-white px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 transition">
-          Close
-        </button>
+        <button onclick="closeModal('viewModal')" class="text-xs text-orange-200/70 hover:text-white px-2.5 py-1 rounded-lg bg-orange-950/80">Close</button>
       </div>
+      <div class="space-y-2 text-sm">
+        <button onclick="setViewFilter('ALL', 'All Players')" class="w-full text-left p-3 rounded-2xl bg-orange-950/60 border border-amber-400/50 text-white font-bold">🏆 All Players</button>
+        <button onclick="setViewFilter('PC', 'PC Only')" class="w-full text-left p-3 rounded-2xl bg-[#180706] hover:bg-[#220a08] border border-orange-900/60 text-white font-bold">🖥️ PC Only</button>
+        <button onclick="setViewFilter('MOBILE', 'Mobile Only')" class="w-full text-left p-3 rounded-2xl bg-[#180706] hover:bg-[#220a08] border border-orange-900/60 text-white font-bold">📱 Mobile Only</button>
+        <button onclick="setViewFilter('ACTIVE', 'Active Only')" class="w-full text-left p-3 rounded-2xl bg-[#180706] hover:bg-[#220a08] border border-orange-900/60 text-white font-bold">🟢 Active Only</button>
+        <button onclick="setViewFilter('INACTIVE', 'Inactive Only')" class="w-full text-left p-3 rounded-2xl bg-[#180706] hover:bg-[#220a08] border border-orange-900/60 text-white font-bold">🔴 Inactive Only</button>
+      </div>
+    </div>
+  </div>
 
-      <div id="viewOptionsList" class="space-y-3"></div>
+  <!-- Compare Modal -->
+  <div id="compareModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50" onclick="closeBg(event, 'compareModal')">
+    <div class="modal-fade w-full max-w-xl rounded-3xl bg-[#120605] border border-orange-800/60 p-6 shadow-2xl" onclick="event.stopPropagation()">
+      <h2 class="text-lg font-black text-white text-center mb-4">⚖ Compare Players</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+        <select id="cmp1" onchange="updateCompare()" class="bg-[#190806] border border-orange-800/60 rounded-xl px-3 py-2.5 text-sm text-white outline-none"></select>
+        <select id="cmp2" onchange="updateCompare()" class="bg-[#190806] border border-orange-800/60 rounded-xl px-3 py-2.5 text-sm text-white outline-none"></select>
+      </div>
+      <div id="cmpOutput" class="rounded-2xl bg-[#180706] border border-orange-900/60 p-4 text-center text-xs text-orange-200/65 mb-4">
+        Select two players to compare →
+      </div>
+      <button onclick="closeModal('compareModal')" class="w-full py-2.5 rounded-xl bg-[#190806] hover:bg-[#260c09] border border-orange-800/60 text-xs font-bold text-white">Close</button>
+    </div>
+  </div>
+
+  <!-- Player Profile Modal -->
+  <div id="profileModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50" onclick="closeBg(event, 'profileModal')">
+    <div class="modal-fade w-full max-w-md rounded-3xl bg-gradient-to-b from-[#260a07] via-[#140605] to-[#0a0303] border border-orange-500/50 p-6 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-2">
+        <span id="profRank" class="px-3 py-1 rounded-lg bg-amber-950 border border-amber-400/45 text-amber-300 font-black text-xs">#1</span>
+        <button onclick="closeModal('profileModal')" class="text-xs text-orange-200/70 hover:text-white px-2.5 py-1 rounded-lg bg-orange-950/80">ESC</button>
+      </div>
+      <div class="flex flex-col items-center text-center mb-4">
+        <img id="profAvatar" src="" alt="Avatar" class="w-24 h-24 rounded-full object-cover bg-orange-950 border-2 border-amber-400/80 mb-3" />
+        <h2 id="profHandle" class="text-xl font-black text-white">@templezenith</h2>
+        <p id="profSub" class="text-xs text-orange-200/60 mt-0.5">(TempleZenith)</p>
+      </div>
+      <div id="profStats" class="space-y-2 mb-5"></div>
+      <button onclick="closeModal('profileModal')" class="w-full py-2.5 rounded-xl bg-[#190806] hover:bg-[#260c09] border border-orange-800/60 text-xs font-bold text-white">Close</button>
     </div>
   </div>
 
   <script>
+    const TIERS = [
+      { code: 'F',  range: '0-29',  color: 'text-orange-200/45', border: 'border-orange-900/60', bg: 'bg-[#160706]/85' },
+      { code: 'D',  range: '30-49', color: 'text-amber-500',     border: 'border-amber-600/40',  bg: 'bg-amber-950/45' },
+      { code: 'C',  range: '50-69', color: 'text-yellow-300',    border: 'border-yellow-500/40', bg: 'bg-yellow-950/45' },
+      { code: 'B',  range: '70-79', color: 'text-lime-300',      border: 'border-lime-500/40',   bg: 'bg-lime-950/45' },
+      { code: 'A',  range: '80-89', color: 'text-emerald-300',   border: 'border-emerald-500/40',bg: 'bg-emerald-950/45' },
+      { code: 'S',  range: '90-94', color: 'text-orange-300',    border: 'border-orange-400/50', bg: 'bg-orange-950/60' },
+      { code: 'SS', range: '95-99', color: 'text-amber-200',     border: 'border-amber-400/55',  bg: 'bg-red-950/70' },
+      { code: 'Z',  range: '100',   color: 'text-rose-300',      border: 'border-rose-400/60',   bg: 'bg-rose-950/70' }
+    ];
+
+    function getTier(val) {
+      if (val >= 100) return TIERS[7];
+      if (val >= 95)  return TIERS[6];
+      if (val >= 90)  return TIERS[5];
+      if (val >= 80)  return TIERS[4];
+      if (val >= 70)  return TIERS[3];
+      if (val >= 50)  return TIERS[2];
+      if (val >= 30)  return TIERS[1];
+      return TIERS[0];
+    }
+
+    // Build Top 100: #1 = @templezenith (Bounce 80, No Bounce 70, Consistency 75, Camera 70 => 295 / 400), #2..#100 = Player (0)
     const PLAYERS = (() => {
       const list = [
         {
           rank: 1,
           handle: "@templezenith",
           displayName: "TempleZenith",
-          platform: "PC",
           region: "EU",
+          platform: "PC",
           active: true,
           isPlayerSlot: false,
           robloxId: 4233478729,
@@ -184,8 +304,8 @@
           rank: i,
           handle: `@player_${String(i).padStart(2, '0')}`,
           displayName: "Player",
-          platform: "PC",
           region: "EU",
+          platform: "PC",
           active: false,
           isPlayerSlot: true,
           robloxId: null,
@@ -199,198 +319,301 @@
       return list;
     })();
 
-    const VIEW_OPTIONS = [
-      {
-        id: "ALL",
-        title: "All Players",
-        desc: "Everyone ranked by overall score",
-        icon: "🏆",
-        iconBox: "bg-[#152924] border-[#1f4238]"
-      },
-      {
-        id: "PC",
-        title: "PC Only",
-        desc: "Desktop / keyboard players only",
-        icon: "🖥️",
-        iconBox: "bg-[#141d2e] border-[#213252]"
-      },
-      {
-        id: "MOBILE",
-        title: "Mobile Only",
-        desc: "Touchscreen players only",
-        icon: "📱",
-        iconBox: "bg-[#221730] border-[#382552]"
-      },
-      {
-        id: "ACTIVE",
-        title: "Active Only",
-        desc: "Players still running time trials",
-        icon: "🟢",
-        iconBox: "bg-[#13291b] border-[#1f472e]"
-      },
-      {
-        id: "INACTIVE",
-        title: "Inactive Only",
-        desc: "Players who have stopped",
-        icon: "🔴",
-        iconBox: "bg-[#2b1418] border-[#4a2229]"
-      },
-      {
-        id: "REGION",
-        title: "Region",
-        desc: "Filter by player region",
-        icon: "🌐",
-        iconBox: "bg-[#13242e] border-[#203d4f]"
-      },
-      {
-        id: "STAT_RANKINGS",
-        title: "Stat Rankings",
-        desc: "Top players per individual stat",
-        icon: "📊",
-        iconBox: "bg-[#292114] border-[#473822]"
-      }
-    ];
-
-    let selectedViewId = "ALL";
-
-    function renderSparks() {
-      const box = document.getElementById("sparksLayer");
-      let html = "";
-      for (let i = 0; i < 36; i++) {
-        const left = (i * 23) % 100;
-        const bottom = (i * 17) % 60;
-        const size = (i % 3) + 2;
-        const dur = 3.5 + (i % 4);
-        const delay = (i % 7) * 0.55;
-        html += `<span style="left:${left}%;bottom:${bottom}%;width:${size}px;height:${size}px;animation:sparkUp ${dur}s ease-out ${delay}s infinite;" class="absolute rounded-full bg-orange-400/75"></span>`;
-      }
-      box.innerHTML = html;
-    }
-
-    function renderViewOptions() {
-      const container = document.getElementById("viewOptionsList");
-      const dividerAfterIds = new Set(["MOBILE", "INACTIVE"]);
-      let html = "";
-
-      VIEW_OPTIONS.forEach(opt => {
-        const isSelected = selectedViewId === opt.id;
-        html += `
-          <button
-            onclick="selectView('${opt.id}', '${opt.title}')"
-            class="w-full text-left px-4 py-3.5 rounded-[18px] border transition flex items-center gap-3.5 ${
-              isSelected
-                ? "bg-[#112420] border-[#266b58] shadow-[inset_0_0_20px_rgba(38,107,88,0.16)]"
-                : "bg-[#130c0e]/90 hover:bg-[#1b1013] border-white/[0.06]"
-            }"
-          >
-            <div class="w-11 h-11 rounded-xl border ${opt.iconBox} flex items-center justify-center text-lg shrink-0">
-              ${opt.icon}
-            </div>
-            <div class="min-w-0">
-              <div class="text-[15px] font-bold text-white leading-snug">${opt.title}</div>
-              <div class="text-xs text-stone-400 mt-0.5 truncate">${opt.desc}</div>
-            </div>
-          </button>
-        `;
-
-        if (dividerAfterIds.has(opt.id)) {
-          html += `<div class="border-t border-white/[0.07] my-3"></div>`;
-        }
-      });
-
-      container.innerHTML = html;
-    }
-
-    function selectView(id, title) {
-      selectedViewId = id;
-      document.getElementById("currentViewBadge").innerText = title;
-      document.getElementById("activeFilterSummary").innerHTML =
-        `View: <strong class="text-amber-300">${title}</strong> • #1 @templezenith (295 / 400) • #2–#100 = Player (0)`;
-      renderViewOptions();
-      renderTable();
-      closeViewModal();
-    }
-
-    function getFilteredPlayers() {
-      if (selectedViewId === "PC") return PLAYERS.filter(p => p.platform === "PC");
-      if (selectedViewId === "MOBILE") return PLAYERS.filter(p => p.platform === "MOBILE");
-      if (selectedViewId === "ACTIVE") return PLAYERS.filter(p => p.active);
-      if (selectedViewId === "INACTIVE") return PLAYERS.filter(p => !p.active);
-      if (selectedViewId === "REGION") return PLAYERS.filter(p => p.region === "EU");
-      return PLAYERS;
-    }
+    const PAGE_SIZE = 20; // 100 players / 20 per page = 5 pages
+    let currentPage = 1;
+    let selectedTier = null;
+    let statusFilter = null; // null | 'ACTIVE' | 'INACTIVE'
+    let viewFilter = 'ALL';
+    let perfMode = false;
 
     function getAvatar(p) {
       if (!p.isPlayerSlot && p.robloxId) {
         return `https://www.roblox.com/headshot-thumbnail/image?userId=${p.robloxId}&width=150&height=150&format=png`;
       }
-      return `https://api.dicebear.com/7.x/shapes/svg?seed=${encodeURIComponent("p-" + p.rank)}`;
+      return `https://api.dicebear.com/7.x/shapes/svg?seed=${encodeURIComponent('slot-' + p.rank)}`;
+    }
+
+    function renderSparks() {
+      const box = document.getElementById("sparksLayer");
+      if (perfMode) {
+        box.innerHTML = "";
+        return;
+      }
+      let html = "";
+      for (let i = 0; i < 42; i++) {
+        const left = (i * 21) % 100;
+        const bottom = (i * 17) % 60;
+        const size = (i % 3) + 2;
+        const dx = ((i % 5) - 2) * 14;
+        const dur = 3.5 + (i % 4);
+        const delay = (i % 7) * 0.55;
+        html += `<span style="left:${left}%;bottom:${bottom}%;width:${size}px;height:${size}px;--dx:${dx}px;animation:sparkRise ${dur}s ease-out ${delay}s infinite;" class="absolute rounded-full bg-orange-400/75"></span>`;
+      }
+      box.innerHTML = html;
+    }
+
+    document.addEventListener("mousemove", e => {
+      if (perfMode) return;
+      const layer = document.getElementById("parallaxLayer");
+      if (!layer) return;
+      const x = (e.clientX / window.innerWidth - 0.5) * -24;
+      const y = (e.clientY / window.innerHeight - 0.5) * -24;
+      layer.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    });
+
+    function renderTierBar() {
+      const bar = document.getElementById("tierBar");
+      const tierButtons = TIERS.map(t => {
+        const active = selectedTier === t.code;
+        return `
+          <button
+            onclick="toggleTier('${t.code}')"
+            class="px-2.5 py-1 rounded text-[11px] font-mono font-bold border transition ${t.bg} ${t.border} ${t.color} ${active ? 'ring-2 ring-amber-300' : 'opacity-90 hover:opacity-100'}"
+          >
+            ${t.code} <span class="opacity-65 font-sans font-normal">${t.range}</span>
+          </button>
+        `;
+      }).join("");
+
+      bar.innerHTML = `
+        ${tierButtons}
+        <span class="mx-1 text-orange-900/70">|</span>
+        <button
+          onclick="toggleStatus('ACTIVE')"
+          class="px-2.5 py-1 rounded text-[11px] font-bold border transition ${
+            statusFilter === 'ACTIVE'
+              ? 'bg-emerald-950 border-emerald-400 text-emerald-200 ring-1 ring-emerald-300'
+              : 'bg-emerald-950/40 border-emerald-500/25 text-emerald-400/80 hover:text-emerald-300'
+          }"
+        >
+          ● Active
+        </button>
+        <button
+          onclick="toggleStatus('INACTIVE')"
+          class="px-2.5 py-1 rounded text-[11px] font-bold border transition ${
+            statusFilter === 'INACTIVE'
+              ? 'bg-rose-950 border-rose-400 text-rose-200 ring-1 ring-rose-300'
+              : 'bg-rose-950/40 border-rose-500/25 text-rose-400/80 hover:text-rose-300'
+          }"
+        >
+          ● Inactive
+        </button>
+      `;
+    }
+
+    function toggleTier(code) {
+      selectedTier = selectedTier === code ? null : code;
+      currentPage = 1;
+      renderTierBar();
+      renderTable();
+    }
+
+    function toggleStatus(st) {
+      statusFilter = statusFilter === st ? null : st;
+      currentPage = 1;
+      renderTierBar();
+      renderTable();
+    }
+
+    function toggleActiveFilter() {
+      toggleStatus('ACTIVE');
+    }
+
+    function setViewFilter(v, label) {
+      viewFilter = v;
+      document.getElementById("viewBadge").innerText = label;
+      if (v === 'ACTIVE') statusFilter = 'ACTIVE';
+      else if (v === 'INACTIVE') statusFilter = 'INACTIVE';
+      else if (v === 'ALL') statusFilter = null;
+      currentPage = 1;
+      closeModal("viewModal");
+      renderTierBar();
+      renderTable();
+    }
+
+    function resetFilters() {
+      selectedTier = null;
+      statusFilter = null;
+      viewFilter = 'ALL';
+      currentPage = 1;
+      document.getElementById("viewBadge").innerText = "All Players";
+      document.getElementById("searchInput").value = "";
+      renderTierBar();
+      renderTable();
+    }
+
+    function togglePerf() {
+      perfMode = !perfMode;
+      const tag = document.getElementById("perfTag");
+      tag.innerText = perfMode ? "On" : "Off";
+      tag.className = perfMode
+        ? "px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-200 text-[10px] font-bold"
+        : "px-1.5 py-0.5 rounded bg-orange-950 text-orange-300 text-[10px] font-bold";
+      renderSparks();
+    }
+
+    function getFiltered() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      return PLAYERS.filter(p => {
+        const matchQ = !q || p.handle.toLowerCase().includes(q) || p.displayName.toLowerCase().includes(q);
+        if (!matchQ) return false;
+
+        const tierObj = getTier(Math.round(p.overall / 4));
+        const matchTier = !selectedTier || tierObj.code === selectedTier;
+        if (!matchTier) return false;
+
+        if (viewFilter === 'MOBILE' && p.platform !== 'MOBILE') return false;
+        if (statusFilter === 'ACTIVE' && !p.active) return false;
+        if (statusFilter === 'INACTIVE' && p.active) return false;
+
+        return true;
+      });
+    }
+
+    function statBlock(val, isSlot) {
+      const t = getTier(val);
+      return `
+        <div class="col-span-1 text-center">
+          <div class="font-mono font-bold text-xs ${isSlot ? 'text-orange-200/45' : 'text-white'} leading-none">${val}</div>
+          <div class="text-[9px] font-mono font-bold mt-1 ${t.color}">${t.code}</div>
+        </div>
+      `;
     }
 
     function renderTable() {
-      const body = document.getElementById("leaderboardBody");
-      const rows = getFilteredPlayers();
+      const list = getFiltered();
+      const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
 
-      if (!rows.length) {
-        body.innerHTML = `
-          <tr>
-            <td colspan="7" class="py-10 text-center text-orange-200/45">
-              No players in this view.
-            </td>
-          </tr>
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const pageRows = list.slice(start, start + PAGE_SIZE);
+      const container = document.getElementById("rowsContainer");
+
+      if (!pageRows.length) {
+        container.innerHTML = `
+          <div class="rounded-2xl bg-[#130605]/90 border border-orange-900/55 py-10 text-center text-xs text-orange-200/50">
+            No runners match your filter.
+          </div>
         `;
-        return;
-      }
+      } else {
+        container.innerHTML = pageRows.map(p => {
+          const tierObj = getTier(Math.round(p.overall / 4));
+          const rankBorder = p.rank === 1 ? 'border-l-4 border-l-amber-400' : 'border-l-4 border-l-transparent';
+          const statusPill = p.active
+            ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-950/75 text-emerald-400 border border-emerald-500/25 text-[10px] font-semibold">● Active</span>`
+            : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-950/65 text-rose-400/85 border border-rose-500/25 text-[10px] font-semibold">● Inactive</span>`;
 
-      body.innerHTML = rows.map(p => {
-        const scoreDisplay = p.isPlayerSlot ? "0" : `${p.overall} / 400`;
-        return `
-          <tr class="hover:bg-[#220a08] transition">
-            <td class="py-3 px-4 font-bold text-xs ${p.rank === 1 ? "text-amber-400" : "text-orange-200/40"}">${p.rank}</td>
-            <td class="py-3 px-4">
-              <div class="flex items-center gap-3">
-                <img src="${getAvatar(p)}" alt="${p.handle}" class="w-9 h-9 rounded-full bg-orange-950 border border-orange-800/60 object-cover" />
-                <div>
-                  <div class="font-bold text-xs ${p.isPlayerSlot ? "text-orange-200/60" : "text-white"} flex items-center gap-1.5">
-                    ${p.rank === 1 ? '<span class="text-amber-400">👑</span>' : ""}
-                    <span>${p.handle}</span>
+          return `
+            <div
+              onclick="openProfile(${p.rank})"
+              class="rounded-2xl bg-[#130605]/90 hover:bg-[#1e0907] border border-orange-900/55 ${rankBorder} px-5 py-3.5 grid grid-cols-12 items-center cursor-pointer transition shadow-md"
+            >
+              <div class="col-span-1 font-mono font-bold text-xs ${p.rank === 1 ? 'text-amber-400' : 'text-orange-200/40'}">${p.rank}</div>
+
+              <div class="col-span-4 flex items-center gap-3 min-w-0">
+                <img src="${getAvatar(p)}" alt="${p.handle}" class="w-9 h-9 rounded-full bg-orange-950 border border-orange-800/60 object-cover shrink-0" />
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 text-xs font-bold ${p.isPlayerSlot ? 'text-orange-200/60' : 'text-white'} truncate">
+                    ${p.rank === 1 ? '<span class="text-amber-400">👑</span>' : ''}
+                    <span class="text-orange-200/65 text-[11px]">${p.platform === 'PC' ? '🖥️' : '📱'}</span>
+                    <span class="truncate">${p.handle}</span>
                   </div>
-                  <div class="text-[11px] text-orange-200/45">${p.displayName}</div>
+                  <div class="flex items-center gap-1.5 mt-0.5">
+                    <span class="px-1.5 py-0.2 rounded bg-orange-950/90 border border-orange-800/50 text-[9px] font-bold text-orange-200/70">${p.region}</span>
+                    <span class="text-[11px] text-orange-200/45 truncate">(${p.displayName})</span>
+                  </div>
                 </div>
               </div>
-            </td>
-            <td class="py-3 px-3 text-center font-mono font-bold ${p.isPlayerSlot ? "text-orange-200/40" : "text-white"}">${p.bounce}</td>
-            <td class="py-3 px-3 text-center font-mono font-bold ${p.isPlayerSlot ? "text-orange-200/40" : "text-white"}">${p.noBounce}</td>
-            <td class="py-3 px-3 text-center font-mono font-bold ${p.isPlayerSlot ? "text-orange-200/40" : "text-white"}">${p.consistency}</td>
-            <td class="py-3 px-3 text-center font-mono font-bold ${p.isPlayerSlot ? "text-orange-200/40" : "text-white"}">${p.camera}</td>
-            <td class="py-3 px-4 text-right font-mono font-extrabold ${p.isPlayerSlot ? "text-orange-200/40" : "text-amber-400"}">${scoreDisplay}</td>
-          </tr>
-        `;
-      }).join("");
+
+              ${statBlock(p.bounce, p.isPlayerSlot)}
+              ${statBlock(p.noBounce, p.isPlayerSlot)}
+              ${statBlock(p.consistency, p.isPlayerSlot)}
+              ${statBlock(p.camera, p.isPlayerSlot)}
+
+              <div class="col-span-1 text-center">
+                <div class="font-mono font-extrabold text-xs ${p.isPlayerSlot ? 'text-orange-200/45' : 'text-amber-400'} leading-none">${p.overall}</div>
+                <div class="text-[9px] font-mono text-orange-200/40 mt-1">/ 400</div>
+              </div>
+
+              <div class="col-span-1 text-center">${statusPill}</div>
+
+              <div class="col-span-1 text-right">
+                <span class="inline-block px-2 py-0.5 rounded text-[11px] font-mono font-bold border ${tierObj.bg} ${tierObj.border} ${tierObj.color}">
+                  ${tierObj.code}
+                </span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("pageIndicator").innerText = `Page ${currentPage} of ${totalPages}`;
+      document.getElementById("prevBtn").disabled = currentPage <= 1;
+      document.getElementById("nextBtn").disabled = currentPage >= totalPages;
     }
 
-    function openViewModal() {
-      const m = document.getElementById("viewModal");
-      m.classList.remove("hidden");
-      m.classList.add("flex");
+    function changePage(delta) {
+      currentPage += delta;
+      renderTable();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function closeViewModal() {
-      const m = document.getElementById("viewModal");
-      m.classList.add("hidden");
-      m.classList.remove("flex");
+    function openProfile(rank) {
+      const p = PLAYERS.find(x => x.rank === rank);
+      if (!p) return;
+      document.getElementById("profRank").innerText = `#${p.rank}`;
+      document.getElementById("profAvatar").src = getAvatar(p);
+      document.getElementById("profHandle").innerText = p.handle;
+      document.getElementById("profSub").innerText = `(${p.displayName}) • ${p.region} • ${p.platform}`;
+      document.getElementById("profStats").innerHTML = `
+        <div class="rounded-xl bg-[#0e0404] border border-orange-900/60 px-4 py-2 flex justify-between text-xs"><span>Bounce</span><strong class="font-mono">${p.bounce} / 100</strong></div>
+        <div class="rounded-xl bg-[#0e0404] border border-orange-900/60 px-4 py-2 flex justify-between text-xs"><span>No Bounce</span><strong class="font-mono">${p.noBounce} / 100</strong></div>
+        <div class="rounded-xl bg-[#0e0404] border border-orange-900/60 px-4 py-2 flex justify-between text-xs"><span>Consistency</span><strong class="font-mono">${p.consistency} / 100</strong></div>
+        <div class="rounded-xl bg-[#0e0404] border border-orange-900/60 px-4 py-2 flex justify-between text-xs"><span>Cam</span><strong class="font-mono">${p.camera} / 100</strong></div>
+        <div class="rounded-xl bg-orange-950/55 border border-amber-500/40 px-4 py-2.5 flex justify-between text-xs"><span class="font-bold text-amber-300">Overall</span><strong class="font-mono text-amber-400">${p.overall} / 400</strong></div>
+      `;
+      openModal("profileModal");
     }
 
-    function closeViewModalBg(e) {
-      if (e.target.id === "viewModal") closeViewModal();
+    function openViewModal() { openModal("viewModal"); }
+
+    function openCompareModal() {
+      const opts = PLAYERS.slice(0, 20).map(p => `<option value="${p.rank}">#${p.rank} ${p.handle} (${p.overall}/400)</option>`).join("");
+      document.getElementById("cmp1").innerHTML = `<option value="">Select Player 1...</option>` + opts;
+      document.getElementById("cmp2").innerHTML = `<option value="">Select Player 2...</option>` + opts;
+      document.getElementById("cmpOutput").innerText = "Select two players to compare →";
+      openModal("compareModal");
     }
+
+    function updateCompare() {
+      const r1 = Number(document.getElementById("cmp1").value);
+      const r2 = Number(document.getElementById("cmp2").value);
+      if (!r1 || !r2) return;
+      const p1 = PLAYERS.find(x => x.rank === r1);
+      const p2 = PLAYERS.find(x => x.rank === r2);
+      document.getElementById("cmpOutput").innerHTML = `<strong class="text-amber-300">${p1.handle}</strong> (${p1.overall}/400) vs <strong class="text-orange-300">${p2.handle}</strong> (${p2.overall}/400)`;
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+    }
+    function closeBg(e, id) { if (e.target.id === id) closeModal(id); }
 
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") closeViewModal();
+      if (e.key === "Escape") {
+        ["viewModal", "compareModal", "profileModal"].forEach(closeModal);
+      }
     });
 
     renderSparks();
-    renderViewOptions();
+    renderTierBar();
     renderTable();
   </script>
 </body>

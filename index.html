@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TTranking - Speedrun Tier List</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen p-6 font-sans">
+  <div class="max-w-4xl mx-auto">
+    <!-- Header -->
+    <header class="border-b border-zinc-800 pb-6 mb-6 flex justify-between items-center">
+      <div>
+        <h1 class="text-3xl font-bold tracking-tight text-white">TTranking</h1>
+        <p class="text-sm text-zinc-400">Official Speedrun & Tier Leaderboard</p>
+      </div>
+      <span class="px-3 py-1 bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 rounded-full text-xs font-semibold">
+        Season 1
+      </span>
+    </header>
+
+    <!-- Category Buttons -->
+    <div class="flex gap-2 mb-6" id="tabs">
+      <button onclick="switchTab('overall')" id="tab-overall" class="px-4 py-2 rounded-lg text-sm font-medium bg-zinc-100 text-zinc-950">Overall</button>
+      <button onclick="switchTab('main')" id="tab-main" class="px-4 py-2 rounded-lg text-sm font-medium bg-zinc-900 text-zinc-400 hover:bg-zinc-800">Main Course</button>
+      <button onclick="switchTab('bounce')" id="tab-bounce" class="px-4 py-2 rounded-lg text-sm font-medium bg-zinc-900 text-zinc-400 hover:bg-zinc-800">Bounce Tech</button>
+    </div>
+
+    <!-- Search -->
+    <input
+      type="text"
+      id="searchInput"
+      onkeyup="renderTable()"
+      placeholder="Search player..."
+      class="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-2.5 text-sm mb-6 focus:outline-none focus:border-zinc-600"
+    />
+
+    <!-- Table -->
+    <div class="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-zinc-800 text-xs uppercase text-zinc-400 bg-zinc-900/50">
+            <th class="py-3 px-4 w-16">Rank</th>
+            <th class="py-3 px-4">Player</th>
+            <th class="py-3 px-4">Tier</th>
+            <th class="py-3 px-4 text-right" id="scoreHeader">Points</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody" class="divide-y divide-zinc-800/60 text-sm"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // Edit players and times here
+    const data = {
+      overall: [
+        { player: "templezenith", tier: "Tier 1", value: "250 pts" },
+        { player: "SpeedRunner99", tier: "Tier 2", value: "180 pts" },
+        { player: "ObbyMaster", tier: "Tier 3", value: "120 pts" }
+      ],
+      main: [
+        { player: "templezenith", tier: "Tier 1", value: "0:41.500" },
+        { player: "SpeedRunner99", tier: "Tier 2", value: "0:43.120" }
+      ],
+      bounce: [
+        { player: "templezenith", tier: "Tier 1", value: "0:18.240" },
+        { player: "ObbyMaster", tier: "Tier 2", value: "0:19.890" }
+      ]
+    };
+
+    let currentTab = 'overall';
+
+    function switchTab(tab) {
+      currentTab = tab;
+      ['overall', 'main', 'bounce'].forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        btn.className = t === tab
+          ? 'px-4 py-2 rounded-lg text-sm font-medium bg-zinc-100 text-zinc-950'
+          : 'px-4 py-2 rounded-lg text-sm font-medium bg-zinc-900 text-zinc-400 hover:bg-zinc-800';
+      });
+      document.getElementById('scoreHeader').innerText = tab === 'overall' ? 'Points' : 'Time';
+      renderTable();
+    }
+
+    function renderTable() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const tbody = document.getElementById('leaderboardBody');
+      const rows = data[currentTab].filter(item => item.player.toLowerCase().includes(search));
+
+      tbody.innerHTML = rows.map((row, index) => `
+        <tr class="hover:bg-zinc-800/40 transition">
+          <td class="py-3 px-4 font-bold text-zinc-400">#${index + 1}</td>
+          <td class="py-3 px-4 font-medium text-white">${row.player}</td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              ${row.tier}
+            </span>
+          </td>
+          <td class="py-3 px-4 text-right font-mono font-semibold">${row.value}</td>
+        </tr>
+      `).join('');
+    }
+
+    renderTable();
+  </script>
+</body>
+</html>

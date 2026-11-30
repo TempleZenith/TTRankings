@@ -3,149 +3,161 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TTranking - Roblox Speedrunners</title>
+  <title>TTranking - Speedrun Rankings</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    @keyframes floatParticle {
-      0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.25; }
-      50% { transform: translateY(-18px) translateX(8px); opacity: 0.75; }
+    @keyframes driftStar {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.25; }
+      50% { transform: translate3d(10px, -16px, 0) scale(1.25); opacity: 0.85; }
     }
-    @keyframes modalPop {
-      0% { opacity: 0; transform: scale(0.92) translateY(12px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    @keyframes rowSlide {
-      0% { opacity: 0; transform: translateY(8px); }
+    @keyframes rowEnter {
+      0% { opacity: 0; transform: translateY(10px); }
       100% { opacity: 1; transform: translateY(0); }
     }
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 18px rgba(45, 212, 191, 0.28); }
-      50% { box-shadow: 0 0 30px rgba(45, 212, 191, 0.55); }
+    @keyframes cardPop {
+      0% { opacity: 0; transform: scale(0.92) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .animate-modal {
-      animation: modalPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    @keyframes avatarPulse {
+      0%, 100% { box-shadow: 0 0 18px rgba(45, 212, 191, 0.35); }
+      50% { box-shadow: 0 0 32px rgba(45, 212, 191, 0.7); }
     }
-    .animate-row {
-      animation: rowSlide 0.28s ease-out both;
+    .space-bg {
+      background:
+        radial-gradient(ellipse at 50% 10%, rgba(25, 45, 82, 0.65) 0%, rgba(9, 13, 24, 0.96) 55%, #05070e 100%);
     }
-    .avatar-glow {
-      animation: pulseGlow 3s ease-in-out infinite;
+    .row-anim {
+      animation: rowEnter 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    .starfield-bg {
-      background: radial-gradient(circle at 50% 0%, #152238 0%, #090d16 55%, #05070d 100%);
+    .card-anim {
+      animation: cardPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    /* Custom scrollbar */
+    .avatar-ring {
+      animation: avatarPulse 2.8s ease-in-out infinite;
+    }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-track { background: #070a12; }
     ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: #334155; }
   </style>
 </head>
-<body class="starfield-bg text-slate-100 min-h-screen font-sans relative overflow-x-hidden selection:bg-emerald-400 selection:text-slate-950">
+<body class="space-bg text-slate-100 min-h-screen font-sans relative overflow-x-hidden selection:bg-emerald-400 selection:text-slate-950">
 
-  <!-- Animated Star / Particle Background -->
-  <div id="particlesContainer" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+  <!-- Animated Starfield -->
+  <div id="starfield" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
 
-  <!-- Top Bar -->
-  <header class="relative z-20 border-b border-slate-800/70 bg-[#070a12]/75 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-indigo-600/90 border border-indigo-400/40 flex items-center justify-center font-black text-sm text-white shadow-lg shadow-indigo-600/20 transition-transform duration-300 hover:scale-105">
+  <!-- Top Navigation Bar -->
+  <header class="relative z-20 border-b border-slate-800/70 bg-[#060911]/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-indigo-600 border border-indigo-400/40 flex items-center justify-center font-black text-xs text-white shadow-md shadow-indigo-600/30 transition-transform duration-300 hover:scale-105">
           TT
         </div>
         <div>
-          <div class="font-extrabold text-sm tracking-tight text-white">TTranking</div>
-          <div class="text-[10px] uppercase tracking-widest text-slate-400">Speedrun Rankings • Top 100</div>
+          <div class="text-sm font-extrabold tracking-tight text-white leading-none">TTranking</div>
+          <div class="text-[9px] uppercase tracking-[0.18em] text-slate-400 mt-0.5">Speedrun Rankings</div>
         </div>
       </div>
 
+      <!-- Toolbar Buttons -->
       <div class="flex flex-wrap items-center gap-2 text-xs">
         <button
-          id="perfBtn"
+          id="perfToggleBtn"
           onclick="togglePerformanceMode()"
-          class="px-3 py-1.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/70 text-slate-200 font-medium flex items-center gap-1.5 transition"
+          class="px-3 py-1.5 rounded-lg bg-[#0d1220] hover:bg-[#141c30] border border-slate-800 text-slate-200 font-medium flex items-center gap-1.5 transition"
         >
           <span class="text-amber-400">⚡</span>
           <span>Performance Mode</span>
-          <span id="perfState" class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px] font-bold">Off</span>
+          <span id="perfBadge" class="px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-400 text-[10px] font-bold">Off</span>
         </button>
 
         <button
-          onclick="openCompareHint()"
-          class="px-3 py-1.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/70 text-slate-200 font-medium transition"
+          onclick="openCompareModal()"
+          class="px-3 py-1.5 rounded-lg bg-[#0d1220] hover:bg-[#141c30] border border-slate-800 text-slate-200 font-medium flex items-center gap-1.5 transition"
         >
-          ⚖ Compare
+          <span>⚖</span>
+          <span>Compare</span>
         </button>
 
         <button
-          onclick="resetFilters()"
-          class="px-3 py-1.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/70 text-emerald-300 font-medium transition"
+          onclick="resetAllFilters()"
+          class="px-3 py-1.5 rounded-lg bg-[#0d1220] hover:bg-[#141c30] border border-slate-800 text-slate-200 font-medium flex items-center gap-1.5 transition"
         >
-          View All Top 100
+          <span class="text-slate-400">≡ View</span>
+          <span class="px-2 py-0.5 rounded bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 font-bold text-[11px]">
+            All Players
+          </span>
         </button>
 
-        <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/70 text-slate-300 font-semibold">
-          ☰ Leaderboard
+        <span class="px-3 py-1.5 rounded-lg bg-[#0d1220] border border-slate-800 text-slate-300 font-semibold flex items-center gap-1.5">
+          <span>☰</span>
+          <span>Leaderboard</span>
         </span>
 
         <button
           id="activeOnlyBtn"
-          onclick="toggleActiveOnly()"
-          class="px-3 py-1.5 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/70 border border-emerald-500/40 text-emerald-300 font-semibold flex items-center gap-1.5 transition"
+          onclick="toggleActiveOnlyFilter()"
+          class="px-3 py-1.5 rounded-lg bg-[#091c18] hover:bg-[#0d2721] border border-emerald-500/40 text-emerald-300 font-semibold flex items-center gap-1.5 transition"
         >
-          <span id="activeDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="activeBtnLabel">Active Only</span>
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Active Only</span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-16">
-    <!-- Hero Title Section -->
-    <div class="text-center max-w-4xl mx-auto mb-7">
-      <div class="inline-block px-4 py-1 rounded-full bg-indigo-950/80 border border-indigo-500/30 text-[11px] font-bold uppercase tracking-[0.2em] text-indigo-300 mb-4 shadow-sm">
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-9 pb-16">
+    <!-- Hero Section -->
+    <div class="text-center mb-6">
+      <div class="inline-block px-4 py-1 rounded-full bg-[#131934]/90 border border-indigo-500/30 text-[10px] font-extrabold uppercase tracking-[0.22em] text-indigo-300 mb-3.5">
         Top Community Rankings
       </div>
 
-      <h1 class="text-4xl sm:text-6xl font-black tracking-tight mb-3">
-        <span class="text-white drop-shadow-[0_0_24px_rgba(255,255,255,0.12)]">Roblox </span>
-        <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent drop-shadow-[0_0_28px_rgba(52,211,153,0.35)]">
+      <h1 class="text-4xl sm:text-6xl font-black tracking-tight mb-2.5">
+        <span class="text-white">Roblox </span>
+        <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent drop-shadow-[0_0_24px_rgba(45,212,191,0.3)]">
           Speedrunners
         </span>
       </h1>
 
-      <p class="text-xs sm:text-sm text-slate-400 flex flex-wrap items-center justify-center gap-2">
-        <span>Ranked by <strong class="text-slate-200">Bounce</strong>, <strong class="text-slate-200">No Bounce</strong>, <strong class="text-slate-200">Consistency</strong> &amp; <strong class="text-slate-200">Camera Control</strong></span>
-        <span class="inline-flex items-center gap-1 text-emerald-400 font-medium">● Active</span>
-        <span class="inline-flex items-center gap-1 text-rose-400 font-medium">● Inactive</span>
+      <p class="text-xs sm:text-sm text-slate-400 flex flex-wrap items-center justify-center gap-1.5">
+        <span>Ranked by</span>
+        <strong class="text-slate-200 font-semibold">Bounce</strong>,
+        <strong class="text-slate-200 font-semibold">No Bounce</strong>,
+        <strong class="text-slate-200 font-semibold">Consistency</strong> &amp;
+        <strong class="text-slate-200 font-semibold">Camera Control</strong>
+        <span class="inline-flex items-center gap-1 text-emerald-400 ml-1">● Active</span>
+        <span class="inline-flex items-center gap-1 text-rose-400 ml-0.5">● Inactive</span>
       </p>
     </div>
 
-    <!-- Tier Scale Legend & Status Filter Pills -->
-    <div class="flex flex-wrap items-center justify-center gap-1.5 mb-6" id="tierLegend"></div>
+    <!-- Tier Scale Pills + Active / Inactive Pills -->
+    <div class="flex flex-wrap items-center justify-center gap-1.5 mb-5" id="tierPillsRow"></div>
 
     <!-- Search Input -->
     <div class="max-w-5xl mx-auto mb-6">
-      <div class="relative group">
-        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-emerald-400 transition">🔍</span>
+      <div class="relative">
+        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-xs">🔍</span>
         <input
           type="text"
           id="searchInput"
-          oninput="renderLeaderboard()"
-          placeholder="Search runner name or display name (Top 100)..."
-          class="w-full bg-[#0c111d]/90 hover:bg-[#0f1524] focus:bg-[#0f1524] border border-slate-800 focus:border-emerald-500/60 rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition shadow-lg"
+          oninput="renderTable()"
+          onkeydown="if(event.key==='Enter') renderTable()"
+          placeholder="Search runner name... press Enter"
+          class="w-full bg-[#0a0f1c]/90 focus:bg-[#0d1425] border border-slate-800/90 focus:border-emerald-500/50 rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition shadow-lg"
         />
       </div>
     </div>
 
     <!-- Leaderboard Table -->
-    <div class="max-w-5xl mx-auto bg-[#0b101b]/90 border border-slate-800/80 rounded-2xl overflow-hidden shadow-2xl backdrop-blur-sm">
+    <div class="max-w-5xl mx-auto rounded-2xl bg-[#090e1a]/90 border border-slate-800/80 overflow-hidden shadow-2xl backdrop-blur-sm">
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="border-b border-slate-800/90 text-[11px] uppercase tracking-wider text-slate-400 bg-[#0e1422]">
-              <th class="py-3.5 px-4 w-14">#</th>
+            <tr class="border-b border-slate-800/90 text-[10px] uppercase tracking-wider text-slate-400 bg-[#0c1221]">
+              <th class="py-3.5 px-4 w-12">#</th>
               <th class="py-3.5 px-4">Player</th>
               <th class="py-3.5 px-3 text-center">Bounce</th>
               <th class="py-3.5 px-3 text-center">No Bounce</th>
@@ -162,91 +174,70 @@
     </div>
   </main>
 
-  <!-- Player Profile Modal (Styled after screenshot #2) -->
+  <!-- Player Profile Modal -->
   <div id="profileModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50" onclick="closeModalBackdrop(event)">
-    <div id="profileCard" class="animate-modal relative w-full max-w-md rounded-3xl bg-gradient-to-b from-[#131929] via-[#0e1320] to-[#0a0e18] border border-slate-700/70 p-6 shadow-[0_25px_80px_rgba(0,0,0,0.85)]" onclick="event.stopPropagation()">
-      
+    <div id="profileCard" class="card-anim relative w-full max-w-md rounded-3xl bg-gradient-to-b from-[#13192c] via-[#0d1220] to-[#080c16] border border-slate-700/70 p-6 shadow-[0_25px_80px_rgba(0,0,0,0.88)]" onclick="event.stopPropagation()">
+
       <!-- Top Rank Pill -->
-      <div class="flex items-center justify-between mb-2">
-        <span id="modalRankBadge" class="px-3 py-1 rounded-lg bg-amber-950/80 border border-amber-500/40 text-amber-300 font-black text-xs tracking-wide shadow">
+      <div class="flex items-center justify-between mb-1">
+        <span id="modalRank" class="px-3 py-1 rounded-lg bg-amber-950/80 border border-amber-500/40 text-amber-300 font-black text-xs">
           #1
         </span>
-        <button onclick="closeProfileModal()" class="text-slate-400 hover:text-white text-xs px-2.5 py-1 rounded-lg bg-slate-800/60 hover:bg-slate-800 transition">
+        <button onclick="closeProfileModal()" class="text-xs text-slate-400 hover:text-white px-2.5 py-1 rounded-lg bg-slate-800/60 hover:bg-slate-800 transition">
           ESC
         </button>
       </div>
 
       <!-- Avatar & Identity -->
       <div class="flex flex-col items-center text-center mb-4">
-        <div class="relative mb-3">
-          <img
-            id="modalAvatar"
-            src=""
-            alt="Runner Avatar"
-            class="w-24 h-24 rounded-full object-cover bg-slate-800 border-2 border-emerald-400/80 avatar-glow transition-transform duration-300 hover:scale-105"
-          />
-        </div>
+        <img
+          id="modalAvatar"
+          src=""
+          alt="Avatar"
+          class="w-24 h-24 rounded-full object-cover bg-slate-800 border-2 border-emerald-400/80 avatar-ring mb-3 transition-transform duration-300 hover:scale-105"
+        />
+        <h2 id="modalHandle" class="text-xl font-black text-white tracking-tight">@templezenith</h2>
+        <p id="modalDisplayName" class="text-xs text-slate-400 mt-0.5">(TempleZenith)</p>
 
-        <h2 id="modalHandle" class="text-xl font-black tracking-tight text-white">@RunnerHandle</h2>
-        <p id="modalDisplayName" class="text-xs font-medium text-slate-400 mt-0.5">(Display Name)</p>
-
-        <!-- Tags Row: Region, Platform, Tier, Status -->
+        <!-- Tags -->
         <div class="flex flex-wrap items-center justify-center gap-1.5 mt-3">
-          <span id="modalRegion" class="px-2.5 py-1 rounded-md bg-amber-950/70 border border-amber-500/35 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">
-            OCEANIA
+          <span id="modalRegion" class="px-2.5 py-1 rounded-md bg-amber-950/75 border border-amber-500/35 text-amber-300 text-[10px] font-extrabold uppercase">
+            EUROPE
           </span>
-          <span id="modalPlatform" class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-slate-200 text-[10px] font-extrabold uppercase tracking-wider">
+          <span id="modalPlatform" class="px-2.5 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-slate-200 text-[10px] font-extrabold uppercase">
             PC
           </span>
-          <span id="modalTierTag" class="px-2.5 py-1 rounded-md bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 text-[10px] font-extrabold uppercase tracking-wider">
-            SS TIER
+          <span id="modalTier" class="px-2.5 py-1 rounded-md bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 text-[10px] font-extrabold uppercase">
+            Z TIER
           </span>
-          <span id="modalStatusTag" class="px-2.5 py-1 rounded-md bg-rose-950/75 border border-rose-500/40 text-rose-300 text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1">
-            ● INACTIVE
+          <span id="modalStatus" class="px-2.5 py-1 rounded-md bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-[10px] font-extrabold uppercase">
+            ● ACTIVE
           </span>
         </div>
       </div>
 
       <!-- Roblox & YouTube Buttons -->
       <div class="grid grid-cols-2 gap-2.5 mb-4">
-        <a
-          id="modalRobloxBtn"
-          href="#"
-          target="_blank"
-          rel="noreferrer"
-          class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#161e31] hover:bg-[#1e2942] border border-slate-700/70 text-xs font-bold text-white transition transform active:scale-95"
-        >
+        <a id="modalRobloxLink" href="#" target="_blank" rel="noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#151d30] hover:bg-[#1d2842] border border-slate-700/70 text-xs font-bold text-white transition active:scale-95">
           <span class="w-4 h-4 rounded bg-sky-500 text-slate-950 font-black flex items-center justify-center text-[10px]">R</span>
           <span>Roblox</span>
         </a>
-        <a
-          id="modalYoutubeBtn"
-          href="#"
-          target="_blank"
-          rel="noreferrer"
-          class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#161e31] hover:bg-[#1e2942] border border-slate-700/70 text-xs font-bold text-white transition transform active:scale-95"
-        >
+        <a id="modalYoutubeLink" href="#" target="_blank" rel="noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#151d30] hover:bg-[#1d2842] border border-slate-700/70 text-xs font-bold text-white transition active:scale-95">
           <span class="w-4 h-4 rounded bg-red-600 text-white font-black flex items-center justify-center text-[10px]">▶</span>
           <span>YouTube</span>
         </a>
       </div>
 
-      <!-- Score Bars -->
-      <div class="space-y-2 mb-5" id="modalScoresList"></div>
+      <!-- Score Breakdown Bars -->
+      <div id="modalBars" class="space-y-2 mb-5"></div>
 
-      <!-- Bottom Action Buttons -->
+      <!-- Footer Action Buttons -->
       <div class="grid grid-cols-2 gap-2.5">
-        <button
-          onclick="copyCompareSummary()"
-          class="py-2.5 px-3 rounded-xl bg-indigo-950/70 hover:bg-indigo-900/70 border border-indigo-500/40 text-indigo-200 text-xs font-bold flex items-center justify-center gap-1.5 transition transform active:scale-95"
-        >
+        <button onclick="copyPlayerCompare()" class="py-2.5 px-3 rounded-xl bg-indigo-950/75 hover:bg-indigo-900/75 border border-indigo-500/40 text-indigo-200 text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95">
           <span>⚖</span>
-          <span id="compareBtnText">Compare</span>
+          <span id="modalCompareLabel">Compare</span>
         </button>
-        <button
-          onclick="closeProfileModal()"
-          class="py-2.5 px-3 rounded-xl bg-[#141a29] hover:bg-[#1c2438] border border-slate-700/70 text-slate-200 text-xs font-bold transition transform active:scale-95"
-        >
+        <button onclick="closeProfileModal()" class="py-2.5 px-3 rounded-xl bg-[#131929] hover:bg-[#1b2338] border border-slate-700/70 text-slate-200 text-xs font-bold transition active:scale-95">
           Close
         </button>
       </div>
@@ -254,21 +245,21 @@
   </div>
 
   <script>
-    // =========================================================
-    // TIER SCALE DEFINITION (Matches screenshot #1)
-    // =========================================================
+    // =====================================================
+    // TIER SCALE (F .. Z)
+    // =====================================================
     const TIER_SCALE = [
-      { code: 'F',  range: '0–29',  min: 0,  max: 29,  cls: 'text-slate-400 border-slate-700/70 bg-slate-900/70' },
-      { code: 'D',  range: '30–49', min: 30, max: 49,  cls: 'text-amber-400 border-amber-500/35 bg-amber-950/40' },
-      { code: 'C',  range: '50–69', min: 50, max: 69,  cls: 'text-yellow-300 border-yellow-500/35 bg-yellow-950/40' },
-      { code: 'B',  range: '70–79', min: 70, max: 79,  cls: 'text-lime-300 border-lime-500/35 bg-lime-950/40' },
-      { code: 'A',  range: '80–89', min: 80, max: 89,  cls: 'text-emerald-300 border-emerald-500/35 bg-emerald-950/40' },
-      { code: 'S',  range: '90–94', min: 90, max: 94,  cls: 'text-teal-300 border-teal-500/40 bg-teal-950/50' },
-      { code: 'SS', range: '95–99', min: 95, max: 99,  cls: 'text-cyan-300 border-cyan-500/45 bg-cyan-950/55' },
-      { code: 'Z',  range: '100',   min: 100, max: 100, cls: 'text-fuchsia-300 border-fuchsia-500/50 bg-fuchsia-950/60' }
+      { code: 'F',  range: '0-29',  color: 'text-slate-400',   border: 'border-slate-700/70',   bg: 'bg-slate-900/75' },
+      { code: 'D',  range: '30-49', color: 'text-amber-400',   border: 'border-amber-500/35',   bg: 'bg-amber-950/45' },
+      { code: 'C',  range: '50-69', color: 'text-yellow-300',  border: 'border-yellow-500/35',  bg: 'bg-yellow-950/45' },
+      { code: 'B',  range: '70-79', color: 'text-lime-300',    border: 'border-lime-500/35',    bg: 'bg-lime-950/45' },
+      { code: 'A',  range: '80-89', color: 'text-emerald-300', border: 'border-emerald-500/35', bg: 'bg-emerald-950/45' },
+      { code: 'S',  range: '90-94', color: 'text-teal-300',    border: 'border-teal-500/40',    bg: 'bg-teal-950/55' },
+      { code: 'SS', range: '95-99', color: 'text-cyan-300',    border: 'border-cyan-500/45',    bg: 'bg-cyan-950/60' },
+      { code: 'Z',  range: '100',   color: 'text-fuchsia-300', border: 'border-fuchsia-500/50', bg: 'bg-fuchsia-950/60' }
     ];
 
-    function getTierFromScore(score) {
+    function getSubTier(score) {
       if (score >= 100) return 'Z';
       if (score >= 95)  return 'SS';
       if (score >= 90)  return 'S';
@@ -279,22 +270,36 @@
       return 'F';
     }
 
-    function getTierBadgeStyle(tier) {
-      const found = TIER_SCALE.find(t => t.code === tier);
-      return found ? found.cls : 'text-slate-300 border-slate-700 bg-slate-900';
+    function getTierStyle(code) {
+      return TIER_SCALE.find(t => t.code === code) || TIER_SCALE[0];
     }
 
-    // =========================================================
-    // TOP 100 RUNNERS DATASET (Featured top + 100 ranked players)
-    // =========================================================
-    const FEATURED_RUNNERS = [
+    // =====================================================
+    // FEATURED TOP RUNNERS (Customize stats & handles here)
+    // =====================================================
+    const TOP_PLAYERS_SEED = [
+      {
+        handle: "@templezenith",
+        displayName: "TempleZenith",
+        regionCode: "EU",
+        regionFull: "EUROPE",
+        platform: "PC",
+        active: true,
+        robloxId: 4233478729,
+        bounce: 100,
+        noBounce: 100,
+        consistency: 100,
+        camera: 100,
+        youtube: "https://www.youtube.com"
+      },
       {
         handle: "@DD3985666",
         displayName: "Iamsosigma",
-        robloxId: 4233478729,
-        region: "OCEANIA",
+        regionCode: "OC",
+        regionFull: "OCEANIA",
         platform: "PC",
         active: false,
+        robloxId: 101,
         bounce: 100,
         noBounce: 98,
         consistency: 96,
@@ -303,11 +308,12 @@
       },
       {
         handle: "@jorma28",
-        displayName: "SpeedJorma",
-        robloxId: 156,
-        region: "EU",
+        displayName: "SpeedJorma1562",
+        regionCode: "EU",
+        regionFull: "EUROPE",
         platform: "PC",
         active: false,
+        robloxId: 156,
         bounce: 99,
         noBounce: 99,
         consistency: 94,
@@ -317,10 +323,11 @@
       {
         handle: "@imverygodatobbies",
         displayName: "GodObby",
-        robloxId: 261,
-        region: "NA",
+        regionCode: "NA",
+        regionFull: "NORTH AMERICA",
         platform: "PC",
         active: false,
+        robloxId: 261,
         bounce: 97,
         noBounce: 100,
         consistency: 98,
@@ -329,108 +336,107 @@
       }
     ];
 
-    const REGIONS = ["EU", "NA", "OCEANIA", "ASIA"];
-    const PLATFORMS = ["PC", "MOBILE", "CONSOLE"];
+    function buildTop100() {
+      const regions = [
+        { code: "EU", full: "EUROPE" },
+        { code: "NA", full: "NORTH AMERICA" },
+        { code: "OC", full: "OCEANIA" },
+        { code: "AS", full: "ASIA" }
+      ];
+      const platforms = ["PC", "MOBILE", "CONSOLE"];
 
-    function generateTop100() {
-      const list = FEATURED_RUNNERS.map(r => {
-        const overall = r.bounce + r.noBounce + r.consistency + r.camera;
+      const all = TOP_PLAYERS_SEED.map(p => {
+        const overall = p.bounce + p.noBounce + p.consistency + p.camera;
         const avg = overall / 4;
         return {
-          ...r,
+          ...p,
           overall,
-          avg,
-          tier: getTierFromScore(avg),
-          robloxUrl: `https://www.roblox.com/users/${r.robloxId}/profile`
+          tier: getSubTier(avg),
+          robloxUrl: `https://www.roblox.com/users/${p.robloxId}/profile`
         };
       });
 
-      for (let i = list.length + 1; i <= 100; i++) {
-        // Deterministic descending skill curve for Top 100
-        const base = Math.max(28, Math.min(99, Math.round(97 - (i * 0.62) + ((i * 7) % 9) - 4)));
-        const bounce = Math.min(100, Math.max(15, base + ((i * 3) % 7) - 3));
-        const noBounce = Math.min(100, Math.max(15, base + ((i * 5) % 7) - 3));
-        const consistency = Math.min(100, Math.max(15, base + ((i * 2) % 7) - 3));
-        const camera = Math.min(100, Math.max(15, base + ((i * 11) % 7) - 3));
+      for (let i = all.length + 1; i <= 100; i++) {
+        const base = Math.max(25, Math.min(97, Math.round(95 - (i * 0.65) + ((i * 7) % 8) - 3)));
+        const bounce = Math.min(100, Math.max(10, base + ((i * 3) % 7) - 3));
+        const noBounce = Math.min(100, Math.max(10, base + ((i * 5) % 7) - 3));
+        const consistency = Math.min(100, Math.max(10, base + ((i * 2) % 7) - 3));
+        const camera = Math.min(100, Math.max(10, base + ((i * 11) % 7) - 3));
         const overall = bounce + noBounce + consistency + camera;
         const avg = overall / 4;
-        const robloxId = 1000000 + i * 7919;
+        const reg = regions[i % regions.length];
+        const robloxId = 2000000 + i * 6133;
 
-        list.push({
-          handle: `@runner_${String(i).padStart(3, '0')}`,
-          displayName: `ObbyRunner${i}`,
-          robloxId,
-          region: REGIONS[i % REGIONS.length],
-          platform: PLATFORMS[i % PLATFORMS.length],
+        all.push({
+          handle: `@runner${String(i).padStart(2, '0')}`,
+          displayName: `SpeedRunner${i}`,
+          regionCode: reg.code,
+          regionFull: reg.full,
+          platform: platforms[i % platforms.length],
           active: i % 3 !== 0,
+          robloxId,
           bounce,
           noBounce,
           consistency,
           camera,
           overall,
-          avg,
-          tier: getTierFromScore(avg),
+          tier: getSubTier(avg),
           youtube: "https://www.youtube.com",
           robloxUrl: `https://www.roblox.com/users/${robloxId}/profile`
         });
       }
 
-      return list
+      return all
         .sort((a, b) => b.overall - a.overall)
         .slice(0, 100)
-        .map((player, index) => ({ ...player, rank: index + 1 }));
+        .map((p, idx) => ({ ...p, rank: idx + 1 }));
     }
 
-    const TOP_100 = generateTop100();
+    const TOP_100 = buildTop100();
 
     // State
-    let selectedTierFilter = 'ALL';
-    let selectedStatusFilter = 'ALL'; // 'ALL', 'ACTIVE', 'INACTIVE'
+    let activeTierFilter = null;
+    let activeStatusFilter = null; // null | 'ACTIVE' | 'INACTIVE'
     let performanceMode = false;
-    let currentModalPlayer = null;
+    let selectedPlayer = null;
 
-    function getAvatarSrc(player) {
+    function getAvatar(player) {
       if (player.robloxId === 4233478729) {
         return `https://www.roblox.com/headshot-thumbnail/image?userId=${player.robloxId}&width=150&height=150&format=png`;
       }
       return `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${encodeURIComponent(player.handle)}`;
     }
 
-    function renderParticles() {
-      const container = document.getElementById('particlesContainer');
+    function renderStars() {
+      const box = document.getElementById('starfield');
       if (performanceMode) {
-        container.innerHTML = '';
+        box.innerHTML = '';
         return;
       }
-      let html = '';
-      for (let i = 0; i < 42; i++) {
-        const left = (i * 23) % 100;
-        const top = (i * 37) % 100;
-        const size = (i % 3) + 2;
-        const delay = (i % 7) * 0.6;
-        const duration = 4 + (i % 5);
-        html += `
-          <span
-            style="left:${left}%; top:${top}%; width:${size}px; height:${size}px; animation: floatParticle ${duration}s ease-in-out ${delay}s infinite;"
-            class="absolute rounded-full bg-cyan-300/60"
-          ></span>
-        `;
+      let stars = '';
+      for (let i = 0; i < 48; i++) {
+        const left = (i * 19) % 100;
+        const top = (i * 31) % 100;
+        const size = (i % 3) + 1.5;
+        const dur = 4 + (i % 5);
+        const delay = (i % 8) * 0.5;
+        stars += `<span style="left:${left}%;top:${top}%;width:${size}px;height:${size}px;animation:driftStar ${dur}s ease-in-out ${delay}s infinite;" class="absolute rounded-full bg-cyan-200/60"></span>`;
       }
-      container.innerHTML = html;
+      box.innerHTML = stars;
     }
 
-    function renderLegend() {
-      const container = document.getElementById('tierLegend');
-      const pills = TIER_SCALE.map(item => {
-        const active = selectedTierFilter === item.code;
+    function renderTierPills() {
+      const container = document.getElementById('tierPillsRow');
+      const pills = TIER_SCALE.map(t => {
+        const isSelected = activeTierFilter === t.code;
         return `
           <button
-            onclick="setTierFilter('${item.code}')"
-            class="px-2.5 py-1 rounded-md text-[11px] font-mono font-bold border transition transform hover:-translate-y-0.5 ${item.cls} ${
-              active ? 'ring-2 ring-white/80 scale-105' : 'opacity-85 hover:opacity-100'
+            onclick="selectTierFilter('${t.code}')"
+            class="px-2.5 py-1 rounded-md text-[11px] font-mono font-bold border transition transform hover:-translate-y-0.5 ${t.bg} ${t.border} ${t.color} ${
+              isSelected ? 'ring-2 ring-white/80 scale-105' : 'opacity-90 hover:opacity-100'
             }"
           >
-            ${item.code} <span class="opacity-70 font-sans font-normal">${item.range}</span>
+            ${t.code} <span class="opacity-65 font-sans font-normal">${t.range}</span>
           </button>
         `;
       }).join('');
@@ -439,21 +445,21 @@
         ${pills}
         <span class="mx-1 text-slate-700">|</span>
         <button
-          onclick="setStatusFilter('ACTIVE')"
+          onclick="selectStatusFilter('ACTIVE')"
           class="px-2.5 py-1 rounded-md text-[11px] font-bold border transition ${
-            selectedStatusFilter === 'ACTIVE'
-              ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200'
-              : 'bg-emerald-950/40 border-emerald-500/25 text-emerald-400/80 hover:text-emerald-300'
+            activeStatusFilter === 'ACTIVE'
+              ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200 ring-1 ring-emerald-300'
+              : 'bg-emerald-950/45 border-emerald-500/25 text-emerald-400/85 hover:text-emerald-300'
           }"
         >
           ● Active
         </button>
         <button
-          onclick="setStatusFilter('INACTIVE')"
+          onclick="selectStatusFilter('INACTIVE')"
           class="px-2.5 py-1 rounded-md text-[11px] font-bold border transition ${
-            selectedStatusFilter === 'INACTIVE'
-              ? 'bg-rose-500/25 border-rose-400 text-rose-200'
-              : 'bg-rose-950/40 border-rose-500/25 text-rose-400/80 hover:text-rose-300'
+            activeStatusFilter === 'INACTIVE'
+              ? 'bg-rose-500/25 border-rose-400 text-rose-200 ring-1 ring-rose-300'
+              : 'bg-rose-950/45 border-rose-500/25 text-rose-400/85 hover:text-rose-300'
           }"
         >
           ● Inactive
@@ -461,126 +467,132 @@
       `;
     }
 
-    function setTierFilter(code) {
-      selectedTierFilter = selectedTierFilter === code ? 'ALL' : code;
-      renderLegend();
-      renderLeaderboard();
+    function selectTierFilter(code) {
+      activeTierFilter = activeTierFilter === code ? null : code;
+      renderTierPills();
+      renderTable();
     }
 
-    function setStatusFilter(status) {
-      selectedStatusFilter = selectedStatusFilter === status ? 'ALL' : status;
-      updateActiveOnlyButtonUI();
-      renderLegend();
-      renderLeaderboard();
+    function selectStatusFilter(status) {
+      activeStatusFilter = activeStatusFilter === status ? null : status;
+      renderTierPills();
+      renderTable();
     }
 
-    function toggleActiveOnly() {
-      selectedStatusFilter = selectedStatusFilter === 'ACTIVE' ? 'ALL' : 'ACTIVE';
-      updateActiveOnlyButtonUI();
-      renderLegend();
-      renderLeaderboard();
+    function toggleActiveOnlyFilter() {
+      activeStatusFilter = activeStatusFilter === 'ACTIVE' ? null : 'ACTIVE';
+      renderTierPills();
+      renderTable();
     }
 
-    function updateActiveOnlyButtonUI() {
-      const btn = document.getElementById('activeOnlyBtn');
-      if (selectedStatusFilter === 'ACTIVE') {
-        btn.className = "px-3 py-1.5 rounded-lg bg-emerald-500/25 border border-emerald-400 text-emerald-200 font-semibold flex items-center gap-1.5 transition";
-      } else {
-        btn.className = "px-3 py-1.5 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/70 border border-emerald-500/40 text-emerald-300 font-semibold flex items-center gap-1.5 transition";
-      }
-    }
-
-    function resetFilters() {
-      selectedTierFilter = 'ALL';
-      selectedStatusFilter = 'ALL';
+    function resetAllFilters() {
+      activeTierFilter = null;
+      activeStatusFilter = null;
       document.getElementById('searchInput').value = '';
-      updateActiveOnlyButtonUI();
-      renderLegend();
-      renderLeaderboard();
+      renderTierPills();
+      renderTable();
     }
 
     function togglePerformanceMode() {
       performanceMode = !performanceMode;
-      document.getElementById('perfState').innerText = performanceMode ? 'On' : 'Off';
-      document.getElementById('perfState').className = performanceMode
+      const badge = document.getElementById('perfBadge');
+      badge.innerText = performanceMode ? 'On' : 'Off';
+      badge.className = performanceMode
         ? 'px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold'
-        : 'px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px] font-bold';
-      renderParticles();
+        : 'px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-400 text-[10px] font-bold';
+      renderStars();
     }
 
-    function renderLeaderboard() {
-      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+    function subStatCell(score) {
+      const code = getSubTier(score);
+      const st = getTierStyle(code);
+      return `
+        <td class="py-3 px-3 text-center">
+          <div class="font-mono font-extrabold text-sm text-white leading-none">${score}</div>
+          <div class="text-[10px] font-mono font-bold mt-1 ${st.color}">${code}</div>
+        </td>
+      `;
+    }
+
+    function renderTable() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
       const tbody = document.getElementById('leaderboardBody');
 
-      const filtered = TOP_100.filter(p => {
-        const matchesQuery =
-          !query ||
-          p.handle.toLowerCase().includes(query) ||
-          p.displayName.toLowerCase().includes(query);
-        const matchesTier = selectedTierFilter === 'ALL' || p.tier === selectedTierFilter;
-        const matchesStatus =
-          selectedStatusFilter === 'ALL' ||
-          (selectedStatusFilter === 'ACTIVE' && p.active) ||
-          (selectedStatusFilter === 'INACTIVE' && !p.active);
-
-        return matchesQuery && matchesTier && matchesStatus;
+      const rows = TOP_100.filter(p => {
+        const matchSearch =
+          !q ||
+          p.handle.toLowerCase().includes(q) ||
+          p.displayName.toLowerCase().includes(q);
+        const matchTier = !activeTierFilter || p.tier === activeTierFilter;
+        const matchStatus =
+          !activeStatusFilter ||
+          (activeStatusFilter === 'ACTIVE' && p.active) ||
+          (activeStatusFilter === 'INACTIVE' && !p.active);
+        return matchSearch && matchTier && matchStatus;
       });
 
-      if (!filtered.length) {
+      if (!rows.length) {
         tbody.innerHTML = `
           <tr>
             <td colspan="9" class="py-10 text-center text-slate-500">
-              No runners found in Top 100 for current filters.
+              No runners found in Top 100.
             </td>
           </tr>
         `;
         return;
       }
 
-      tbody.innerHTML = filtered.map((p, i) => {
+      tbody.innerHTML = rows.map((p, idx) => {
         const rankColor =
           p.rank === 1 ? 'text-amber-400' :
-          p.rank === 2 ? 'text-slate-200' :
-          p.rank === 3 ? 'text-orange-400' : 'text-slate-400';
+          p.rank === 2 ? 'text-slate-300' :
+          p.rank === 3 ? 'text-orange-400' : 'text-slate-500';
 
-        const statusBadge = p.active
-          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-950/70 text-emerald-300 border border-emerald-500/30">● Active</span>`
-          : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-950/70 text-rose-300 border border-rose-500/30">● Inactive</span>`;
+        const tierStyle = getTierStyle(p.tier);
+        const statusHtml = p.active
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-950/60 text-emerald-400 border border-emerald-500/25">● Active</span>`
+          : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-950/60 text-rose-400 border border-rose-500/25">● Inactive</span>`;
 
-        const animStyle = performanceMode ? '' : `style="animation-delay: ${Math.min(i * 18, 450)}ms"`;
-        const rowAnimClass = performanceMode ? '' : 'animate-row';
+        const animAttr = performanceMode ? '' : `style="animation-delay:${Math.min(idx * 16, 420)}ms"`;
+        const animCls = performanceMode ? '' : 'row-anim';
 
         return `
           <tr
-            ${animStyle}
+            ${animAttr}
             onclick="openPlayerProfile(${p.rank})"
-            class="${rowAnimClass} group hover:bg-[#141d31] cursor-pointer transition-all duration-150"
+            class="${animCls} group hover:bg-[#11192e] cursor-pointer transition-colors duration-150"
           >
-            <td class="py-3.5 px-4 font-black ${rankColor}">${p.rank}</td>
-            <td class="py-3.5 px-4">
+            <td class="py-3 px-4 font-bold text-xs ${rankColor}">${p.rank}</td>
+            <td class="py-3 px-4">
               <div class="flex items-center gap-3">
                 <img
-                  src="${getAvatarSrc(p)}"
+                  src="${getAvatar(p)}"
                   alt="${p.handle}"
                   class="w-9 h-9 rounded-full bg-slate-800 border border-slate-700/80 object-cover group-hover:scale-105 group-hover:border-emerald-400/70 transition"
                 />
                 <div>
-                  <div class="font-bold text-white group-hover:text-emerald-300 transition leading-tight">${p.handle}</div>
-                  <div class="text-[11px] text-slate-400 flex items-center gap-1.5 mt-0.5">
-                    <span class="px-1.5 py-0.2 rounded bg-slate-800/90 text-[10px] font-bold text-slate-300">${p.region}</span>
-                    <span>${p.displayName}</span>
+                  <div class="flex items-center gap-1.5 font-bold text-white group-hover:text-emerald-300 transition leading-tight">
+                    <span class="text-amber-400 text-xs">👑</span>
+                    <span>${p.handle}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 mt-1">
+                    <span class="px-1.5 py-0.2 rounded bg-slate-800 text-[10px] font-bold text-slate-300">${p.regionCode}</span>
+                    <span class="text-[11px] text-slate-400 truncate max-w-[140px]">${p.displayName}</span>
                   </div>
                 </div>
               </div>
             </td>
-            <td class="py-3.5 px-3 text-center font-mono font-bold text-sky-300">${p.bounce}</td>
-            <td class="py-3.5 px-3 text-center font-mono font-bold text-indigo-300">${p.noBounce}</td>
-            <td class="py-3.5 px-3 text-center font-mono font-bold text-emerald-300">${p.consistency}</td>
-            <td class="py-3.5 px-3 text-center font-mono font-bold text-cyan-300">${p.camera}</td>
-            <td class="py-3.5 px-4 text-center font-mono font-black text-emerald-400">${p.overall}</td>
-            <td class="py-3.5 px-4 text-center">${statusBadge}</td>
-            <td class="py-3.5 px-4 text-center">
-              <span class="inline-block px-2.5 py-1 rounded-md text-xs font-black border ${getTierBadgeStyle(p.tier)}">
+            ${subStatCell(p.bounce)}
+            ${subStatCell(p.noBounce)}
+            ${subStatCell(p.consistency)}
+            ${subStatCell(p.camera)}
+            <td class="py-3 px-4 text-center">
+              <div class="font-mono font-extrabold text-sm text-sky-400 leading-none">${p.overall}</div>
+              <div class="text-[10px] font-mono text-slate-500 mt-1">/ 400</div>
+            </td>
+            <td class="py-3 px-4 text-center">${statusHtml}</td>
+            <td class="py-3 px-4 text-center">
+              <span class="inline-block px-2.5 py-1 rounded-md text-xs font-extrabold border ${tierStyle.bg} ${tierStyle.border} ${tierStyle.color}">
                 ${p.tier}
               </span>
             </td>
@@ -590,67 +602,64 @@
     }
 
     function openPlayerProfile(rank) {
-      const player = TOP_100.find(p => p.rank === rank);
-      if (!player) return;
-      currentModalPlayer = player;
+      const p = TOP_100.find(item => item.rank === rank);
+      if (!p) return;
+      selectedPlayer = p;
 
-      document.getElementById('modalRankBadge').innerText = `#${player.rank}`;
-      document.getElementById('modalAvatar').src = getAvatarSrc(player);
-      document.getElementById('modalHandle').innerText = player.handle;
-      document.getElementById('modalDisplayName').innerText = `(${player.displayName})`;
-      document.getElementById('modalRegion').innerText = player.region;
-      document.getElementById('modalPlatform').innerText = player.platform;
-      document.getElementById('modalTierTag').innerText = `${player.tier} TIER`;
+      document.getElementById('modalRank').innerText = `#${p.rank}`;
+      document.getElementById('modalAvatar').src = getAvatar(p);
+      document.getElementById('modalHandle').innerText = p.handle;
+      document.getElementById('modalDisplayName').innerText = `(${p.displayName})`;
+      document.getElementById('modalRegion').innerText = p.regionFull;
+      document.getElementById('modalPlatform').innerText = p.platform;
+      document.getElementById('modalTier').innerText = `${p.tier} TIER`;
 
-      const statusEl = document.getElementById('modalStatusTag');
-      if (player.active) {
-        statusEl.className = "px-2.5 py-1 rounded-md bg-emerald-950/75 border border-emerald-500/40 text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1";
-        statusEl.innerText = "● ACTIVE";
+      const stEl = document.getElementById('modalStatus');
+      if (p.active) {
+        stEl.className = "px-2.5 py-1 rounded-md bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-[10px] font-extrabold uppercase";
+        stEl.innerText = "● ACTIVE";
       } else {
-        statusEl.className = "px-2.5 py-1 rounded-md bg-rose-950/75 border border-rose-500/40 text-rose-300 text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1";
-        statusEl.innerText = "● INACTIVE";
+        stEl.className = "px-2.5 py-1 rounded-md bg-rose-950/80 border border-rose-500/40 text-rose-300 text-[10px] font-extrabold uppercase";
+        stEl.innerText = "● INACTIVE";
       }
 
-      document.getElementById('modalRobloxBtn').href = player.robloxUrl;
-      document.getElementById('modalYoutubeBtn').href = player.youtube;
+      document.getElementById('modalRobloxLink').href = p.robloxUrl;
+      document.getElementById('modalYoutubeLink').href = p.youtube;
 
-      const metrics = [
-        { label: "BOUNCE", value: player.bounce, color: "bg-sky-400", textColor: "text-sky-300" },
-        { label: "NO BOUNCE", value: player.noBounce, color: "bg-indigo-400", textColor: "text-indigo-300" },
-        { label: "CONSISTENCY", value: player.consistency, color: "bg-emerald-400", textColor: "text-emerald-300" },
-        { label: "CAMERA CONTROL", value: player.camera, color: "bg-cyan-400", textColor: "text-cyan-300" }
+      const items = [
+        { label: "BOUNCE", val: p.bounce, bar: "bg-sky-400", labelCol: "text-sky-300" },
+        { label: "NO BOUNCE", val: p.noBounce, bar: "bg-indigo-400", labelCol: "text-indigo-300" },
+        { label: "CONSISTENCY", val: p.consistency, bar: "bg-emerald-400", labelCol: "text-emerald-300" },
+        { label: "CAMERA CONTROL", val: p.camera, bar: "bg-cyan-400", labelCol: "text-cyan-300" }
       ];
 
-      const barsHtml = metrics.map(m => `
-        <div class="rounded-xl bg-[#0b101c] border border-slate-800/90 px-4 py-2.5">
+      const barsHtml = items.map(it => `
+        <div class="rounded-xl bg-[#0a0f1c] border border-slate-800/90 px-4 py-2.5">
           <div class="flex items-center justify-between mb-1.5">
-            <span class="text-[11px] font-bold uppercase tracking-wider ${m.textColor}">${m.label}</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider ${it.labelCol}">${it.label}</span>
             <div class="font-mono text-sm">
-              <strong class="text-white font-black">${m.value}</strong>
-              <span class="text-slate-500 text-xs">/ 100</span>
+              <strong class="text-white font-black">${it.val}</strong>
+              <span class="text-slate-500 text-xs"> / 100</span>
             </div>
           </div>
           <div class="w-full h-1.5 rounded-full bg-slate-800/90 overflow-hidden">
-            <div
-              style="width: ${m.value}%; transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);"
-              class="h-full rounded-full ${m.color}"
-            ></div>
+            <div style="width:${it.val}%;transition:width 0.55s cubic-bezier(0.22,1,0.36,1);" class="h-full rounded-full ${it.bar}"></div>
           </div>
         </div>
       `).join('');
 
-      const overallBox = `
+      const overallCard = `
         <div class="rounded-xl bg-emerald-950/35 border border-emerald-500/35 px-4 py-3 flex items-center justify-between">
           <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">OVERALL</span>
           <div class="font-mono">
-            <span class="text-xl font-black text-emerald-400">${player.overall}</span>
-            <span class="text-xs text-slate-400">/ 400</span>
+            <span class="text-xl font-black text-emerald-400">${p.overall}</span>
+            <span class="text-xs text-slate-400"> / 400</span>
           </div>
         </div>
       `;
 
-      document.getElementById('modalScoresList').innerHTML = barsHtml + overallBox;
-      document.getElementById('compareBtnText').innerText = "Compare";
+      document.getElementById('modalBars').innerHTML = barsHtml + overallCard;
+      document.getElementById('modalCompareLabel').innerText = "Compare";
 
       const modal = document.getElementById('profileModal');
       modal.classList.remove('hidden');
@@ -667,19 +676,19 @@
       if (e.target.id === 'profileModal') closeProfileModal();
     }
 
-    function copyCompareSummary() {
-      if (!currentModalPlayer) return;
-      const p = currentModalPlayer;
-      const summary = `${p.handle} (#${p.rank}, ${p.tier} Tier) — Bounce: ${p.bounce}/100, No Bounce: ${p.noBounce}/100, Consistency: ${p.consistency}/100, Cam: ${p.camera}/100 | Overall: ${p.overall}/400`;
-      navigator.clipboard?.writeText(summary).catch(() => {});
-      document.getElementById('compareBtnText').innerText = "Copied!";
+    function copyPlayerCompare() {
+      if (!selectedPlayer) return;
+      const p = selectedPlayer;
+      const txt = `${p.handle} (#${p.rank}, ${p.tier} Tier) | Bounce ${p.bounce}/100, No Bounce ${p.noBounce}/100, Consistency ${p.consistency}/100, Cam ${p.camera}/100 | Overall ${p.overall}/400`;
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      document.getElementById('modalCompareLabel').innerText = "Copied!";
       setTimeout(() => {
-        document.getElementById('compareBtnText').innerText = "Compare";
+        document.getElementById('modalCompareLabel').innerText = "Compare";
       }, 1500);
     }
 
-    function openCompareHint() {
-      alert("Click any runner in the Top 100 table to open their profile card, then click Compare to copy their full stat breakdown.");
+    function openCompareModal() {
+      openPlayerProfile(1);
     }
 
     document.addEventListener('keydown', e => {
@@ -687,9 +696,9 @@
     });
 
     // Init
-    renderParticles();
-    renderLegend();
-    renderLeaderboard();
+    renderStars();
+    renderTierPills();
+    renderTable();
   </script>
 </body>
 </html>

@@ -3,103 +3,102 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TTranking - Lava Speedrun Leaderboards</title>
+  <title>TTranking - Speedrun Leaderboards</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    @keyframes magmaMove {
-      0% { transform: translate3d(-3%, -2%, 0) scale(1.05); }
-      50% { transform: translate3d(3%, 2%, 0) scale(1.12); }
-      100% { transform: translate3d(-3%, -2%, 0) scale(1.05); }
+    @keyframes swirlA {
+      0% { transform: translate3d(-6%, -4%, 0) rotate(0deg) scale(1); }
+      33% { transform: translate3d(7%, 4%, 0) rotate(12deg) scale(1.15); }
+      66% { transform: translate3d(-3%, 8%, 0) rotate(-9deg) scale(1.08); }
+      100% { transform: translate3d(-6%, -4%, 0) rotate(0deg) scale(1); }
     }
-    @keyframes magmaGlow {
-      0%, 100% { opacity: 0.72; }
-      50% { opacity: 1; }
+    @keyframes swirlB {
+      0% { transform: translate3d(6%, 5%, 0) rotate(0deg) scale(1.1); }
+      50% { transform: translate3d(-8%, -5%, 0) rotate(-15deg) scale(1.2); }
+      100% { transform: translate3d(6%, 5%, 0) rotate(0deg) scale(1.1); }
     }
-    @keyframes sparkUp {
-      0% { transform: translate3d(0, 0, 0) scale(0.8); opacity: 0; }
+    @keyframes magmaWave {
+      0%, 100% { transform: translateY(0px) scaleY(1); opacity: 0.55; }
+      50% { transform: translateY(-22px) scaleY(1.18); opacity: 0.9; }
+    }
+    @keyframes emberFloat {
+      0% { transform: translate3d(0, 0, 0) scale(0.7) rotate(0deg); opacity: 0; }
       15% { opacity: 1; }
       85% { opacity: 0.85; }
-      100% { transform: translate3d(22px, -160px, 0) scale(1.25); opacity: 0; }
+      100% { transform: translate3d(var(--dx, 28px), -190px, 0) scale(1.35) rotate(90deg); opacity: 0; }
     }
-    @keyframes rowFadeIn {
-      0% { opacity: 0; transform: translateY(8px); }
+    @keyframes rowSlide {
+      0% { opacity: 0; transform: translateY(10px); }
       100% { opacity: 1; transform: translateY(0); }
     }
-    @keyframes modalPopIn {
+    @keyframes modalPop {
       0% { opacity: 0; transform: scale(0.92) translateY(14px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
-    @keyframes avatarFlame {
+    @keyframes avatarPulse {
       0%, 100% { box-shadow: 0 0 20px rgba(251, 146, 60, 0.55), 0 0 38px rgba(239, 68, 68, 0.35); }
-      50% { box-shadow: 0 0 32px rgba(249, 115, 22, 0.9), 0 0 54px rgba(220, 38, 38, 0.6); }
+      50% { box-shadow: 0 0 34px rgba(249, 115, 22, 0.92), 0 0 58px rgba(220, 38, 38, 0.65); }
     }
 
-    .lava-canvas {
+    .dynamic-bg {
       background:
-        radial-gradient(circle at 15% 15%, rgba(255, 94, 0, 0.42) 0%, transparent 42%),
-        radial-gradient(circle at 85% 20%, rgba(239, 68, 68, 0.38) 0%, transparent 45%),
-        radial-gradient(circle at 50% 85%, rgba(234, 88, 12, 0.45) 0%, transparent 50%),
-        linear-gradient(180deg, #240904 0%, #160504 52%, #0c0303 100%);
+        radial-gradient(circle at 20% 20%, rgba(255, 90, 0, 0.38) 0%, transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(225, 29, 72, 0.32) 0%, transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(234, 88, 12, 0.42) 0%, transparent 52%),
+        linear-gradient(180deg, #210804 0%, #120404 55%, #080202 100%);
     }
-    .lava-river-top {
-      background: linear-gradient(90deg,
-        rgba(127, 29, 29, 0.15) 0%,
-        rgba(234, 88, 12, 0.55) 25%,
-        rgba(251, 146, 60, 0.65) 50%,
-        rgba(220, 38, 38, 0.55) 75%,
-        rgba(127, 29, 29, 0.15) 100%
-      );
-      filter: blur(36px);
-      animation: magmaMove 12s ease-in-out infinite, magmaGlow 5s ease-in-out infinite;
+    .blob-1 {
+      background: radial-gradient(circle, rgba(251, 146, 60, 0.55) 0%, rgba(234, 88, 12, 0.25) 45%, transparent 72%);
+      filter: blur(42px);
+      animation: swirlA 13s ease-in-out infinite;
     }
-    .lava-river-mid {
-      background: linear-gradient(105deg,
-        rgba(153, 27, 27, 0.2) 0%,
-        rgba(249, 115, 22, 0.5) 35%,
-        rgba(239, 68, 68, 0.6) 65%,
-        rgba(124, 45, 18, 0.2) 100%
-      );
-      filter: blur(44px);
-      animation: magmaMove 16s ease-in-out infinite reverse, magmaGlow 7s ease-in-out infinite;
+    .blob-2 {
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.52) 0%, rgba(153, 27, 27, 0.24) 48%, transparent 74%);
+      filter: blur(48px);
+      animation: swirlB 16s ease-in-out infinite;
     }
-    .lava-pool-bottom {
-      background: radial-gradient(ellipse at 50% 100%,
-        rgba(255, 106, 0, 0.62) 0%,
-        rgba(185, 28, 28, 0.38) 45%,
-        transparent 75%
-      );
-      filter: blur(28px);
-      animation: magmaGlow 4.5s ease-in-out infinite;
+    .blob-3 {
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.42) 0%, rgba(194, 65, 12, 0.18) 50%, transparent 75%);
+      filter: blur(54px);
+      animation: swirlA 20s ease-in-out infinite reverse;
+    }
+    .lava-horizon {
+      background: linear-gradient(180deg, transparent 0%, rgba(234, 88, 12, 0.18) 55%, rgba(255, 85, 0, 0.48) 100%);
+      filter: blur(24px);
+      animation: magmaWave 5.5s ease-in-out infinite;
     }
 
     .row-anim {
-      animation: rowFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: rowSlide 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .modal-anim {
-      animation: modalPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    .avatar-lava-ring {
-      animation: avatarFlame 2.6s ease-in-out infinite;
+    .avatar-glow {
+      animation: avatarPulse 2.6s ease-in-out infinite;
     }
 
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #120504; }
+    ::-webkit-scrollbar-track { background: #100404; }
     ::-webkit-scrollbar-thumb { background: #7c2d12; border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: #ea580c; }
   </style>
 </head>
-<body class="lava-canvas text-orange-50 min-h-screen font-sans relative overflow-x-hidden selection:bg-orange-500 selection:text-white">
+<body class="dynamic-bg text-orange-50 min-h-screen font-sans relative overflow-x-hidden selection:bg-orange-500 selection:text-white">
 
-  <!-- Vivid Lava Layers & Sparks -->
-  <div id="lavaBackdrop" class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-    <div class="lava-river-top absolute -top-20 -left-16 right-0 h-64"></div>
-    <div class="lava-river-mid absolute top-1/3 -left-24 -right-24 h-72"></div>
-    <div class="lava-pool-bottom absolute -bottom-16 left-0 right-0 h-72"></div>
-    <div id="sparksBox" class="absolute inset-0"></div>
+  <!-- Animated Moving Background -->
+  <div id="bgLayer" class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div id="parallaxWrap" class="w-full h-full transition-transform duration-300 ease-out">
+      <div class="blob-1 absolute -top-24 -left-24 w-[620px] h-[620px] rounded-full"></div>
+      <div class="blob-2 absolute top-1/4 -right-28 w-[660px] h-[660px] rounded-full"></div>
+      <div class="blob-3 absolute bottom-0 left-1/4 w-[700px] h-[520px] rounded-full"></div>
+    </div>
+    <div class="lava-horizon absolute bottom-0 inset-x-0 h-56"></div>
+    <div id="sparksLayer" class="absolute inset-0"></div>
   </div>
 
   <!-- Top Navigation -->
-  <header class="relative z-20 border-b border-orange-700/40 bg-[#140504]/80 backdrop-blur-md">
+  <header class="relative z-20 border-b border-orange-700/40 bg-[#130504]/80 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
         <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 via-orange-600 to-red-700 border border-amber-200/40 flex items-center justify-center font-black text-xs text-white shadow-lg shadow-orange-600/40">
@@ -107,7 +106,7 @@
         </div>
         <div>
           <div class="text-sm font-extrabold tracking-tight text-white leading-none">TTranking</div>
-          <div class="text-[9px] uppercase tracking-[0.18em] text-amber-300/80 mt-0.5">Lava Leaderboards • Top 100</div>
+          <div class="text-[9px] uppercase tracking-[0.18em] text-amber-300/80 mt-0.5">Speedrun Leaderboards • Top 100</div>
         </div>
       </div>
 
@@ -141,7 +140,7 @@
         </button>
 
         <span class="px-3 py-1.5 rounded-lg bg-[#1d0806]/90 border border-orange-700/50 text-amber-200 font-semibold flex items-center gap-1.5">
-          <span>🌋</span>
+          <span>🔥</span>
           <span>Leaderboards</span>
         </span>
       </div>
@@ -149,16 +148,16 @@
   </header>
 
   <!-- Main Content -->
-  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-16">
-    <!-- Hero Section -->
+  <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-16">
+    <!-- Hero -->
     <div class="text-center mb-6">
       <div class="inline-block px-4 py-1 rounded-full bg-orange-950/85 border border-orange-500/45 text-[10px] font-extrabold uppercase tracking-[0.22em] text-amber-300 mb-3 shadow-md shadow-orange-950">
-        Magma Speedrun Rankings
+        Dynamic Magma Rankings
       </div>
 
       <h1 class="text-4xl sm:text-6xl font-black tracking-tight mb-2.5">
-        <span class="text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.8)]">Roblox </span>
-        <span class="bg-gradient-to-r from-amber-300 via-orange-500 to-red-500 bg-clip-text text-transparent drop-shadow-[0_0_28px_rgba(249,115,22,0.55)]">
+        <span class="text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.85)]">Roblox </span>
+        <span class="bg-gradient-to-r from-amber-300 via-orange-500 to-red-500 bg-clip-text text-transparent drop-shadow-[0_0_28px_rgba(249,115,22,0.6)]">
           Speedrunners
         </span>
       </h1>
@@ -166,11 +165,11 @@
       <p id="lbSubtitle" class="text-xs sm:text-sm text-orange-100/80"></p>
     </div>
 
-    <!-- Category Leaderboard Tabs -->
+    <!-- Category Buttons -->
     <div class="flex flex-wrap items-center justify-center gap-2 mb-5" id="categoryTabs"></div>
 
-    <!-- Search Input -->
-    <div class="max-w-5xl mx-auto mb-6">
+    <!-- Search -->
+    <div class="mb-6">
       <div class="relative">
         <span class="absolute left-4 top-1/2 -translate-y-1/2 text-amber-300/70 text-xs">🔍</span>
         <input
@@ -184,8 +183,8 @@
       </div>
     </div>
 
-    <!-- Leaderboard Table -->
-    <div class="max-w-5xl mx-auto rounded-2xl bg-[#140504]/80 border border-orange-700/45 overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.75)] backdrop-blur-md">
+    <!-- Table (Shows ONLY the active category's points!) -->
+    <div class="rounded-2xl bg-[#140504]/80 border border-orange-700/45 overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.78)] backdrop-blur-md">
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead id="tableHead"></thead>
@@ -197,7 +196,7 @@
 
   <!-- Player Profile Modal -->
   <div id="profileModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50" onclick="closeModalBackdrop(event)">
-    <div class="modal-anim relative w-full max-w-md rounded-3xl bg-gradient-to-b from-[#280b07] via-[#170605] to-[#0c0303] border border-orange-500/50 p-6 shadow-[0_25px_85px_rgba(234,88,12,0.28)]" onclick="event.stopPropagation()">
+    <div class="modal-anim relative w-full max-w-md rounded-3xl bg-gradient-to-b from-[#280b07] via-[#170605] to-[#0c0303] border border-orange-500/50 p-6 shadow-[0_25px_85px_rgba(234,88,12,0.3)]" onclick="event.stopPropagation()">
 
       <div class="flex items-center justify-between mb-1">
         <span id="modalRank" class="px-3 py-1 rounded-lg bg-amber-950/90 border border-amber-400/45 text-amber-300 font-black text-xs">
@@ -213,7 +212,7 @@
           id="modalAvatar"
           src=""
           alt="Avatar"
-          class="w-24 h-24 rounded-full object-cover bg-orange-950 border-2 border-amber-400/90 avatar-lava-ring mb-3 transition-transform duration-300 hover:scale-105"
+          class="w-24 h-24 rounded-full object-cover bg-orange-950 border-2 border-amber-400/90 avatar-glow mb-3 transition-transform duration-300 hover:scale-105"
         />
         <h2 id="modalHandle" class="text-xl font-black text-white tracking-tight">@templezenith</h2>
         <p id="modalDisplayName" class="text-xs text-orange-200/70 mt-0.5">(TempleZenith)</p>
@@ -246,11 +245,11 @@
 
   <script>
     const CATEGORIES = [
-      { id: 'overall',     name: 'Overall',     icon: '🌋', subtitle: 'Top 100 • #1 @templezenith (295 / 400 pts) • Ranks #2–#100 = 0' },
-      { id: 'bounce',      name: 'Bounce',      icon: '⚡', subtitle: 'Bounce Top 100 • #1 @templezenith (80) • Ranks #2–#100 = 0' },
-      { id: 'noBounce',    name: 'No Bounce',   icon: '🚫', subtitle: 'No Bounce Top 100 • #1 @templezenith (70) • Ranks #2–#100 = 0' },
-      { id: 'consistency', name: 'Consistency', icon: '🎯', subtitle: 'Consistency Top 100 • #1 @templezenith (75) • Ranks #2–#100 = 0' },
-      { id: 'camera',      name: 'Cam',         icon: '🎥', subtitle: 'Camera Control Top 100 • #1 @templezenith (70) • Ranks #2–#100 = 0' }
+      { id: 'overall',     name: 'Overall',     label: 'Overall Points',     subtitle: 'Overall Top 100 • #1 @templezenith = 295 / 400 • #2–#100 = 0' },
+      { id: 'bounce',      name: 'Bounce',      label: 'Bounce Points',      subtitle: 'Bounce Top 100 • Showing only Bounce points (#1 = 80, #2–#100 = 0)' },
+      { id: 'noBounce',    name: 'No Bounce',   label: 'No Bounce Points',   subtitle: 'No Bounce Top 100 • Showing only No Bounce points (#1 = 70, #2–#100 = 0)' },
+      { id: 'consistency', name: 'Consistency', label: 'Consistency Points', subtitle: 'Consistency Top 100 • Showing only Consistency points (#1 = 75, #2–#100 = 0)' },
+      { id: 'camera',      name: 'Cam',         label: 'Camera Points',      subtitle: 'Camera Top 100 • Showing only Camera points (#1 = 70, #2–#100 = 0)' }
     ];
 
     const ME_PLAYER = {
@@ -274,8 +273,15 @@
           ...ME_PLAYER,
           rank: 1,
           overall: meOverall,
-          categoryScore: meScore,
-          robloxUrl: `https://www.roblox.com/users/${ME_PLAYER.robloxId}/profile` } ];  for (let r = 2; r <= 100; r++) { list.push({ rank: r, handle: `@player_${String(r).padStart(2, '0')}`,
+          points: meScore,
+          robloxUrl: `https://www.roblox.com/users/${ME_PLAYER.robloxId}/profile`
+        }
+      ];
+
+      for (let r = 2; r <= 100; r++) {
+        list.push({
+          rank: r,
+          handle: `@player_${String(r).padStart(2, '0')}`,
           displayName: "Player",
           isNobody: true,
           robloxId: null,
@@ -284,7 +290,7 @@
           consistency: 0,
           camera: 0,
           overall: 0,
-          categoryScore: 0,
+          points: 0,
           youtube: "https://www.youtube.com",
           robloxUrl: "https://www.roblox.com"
         });
@@ -304,27 +310,40 @@
 
     function getAvatar(player) {
       if (!player.isNobody && player.robloxId) {
-        return `https://www.roblox.com/headshot-thumbnail/image?userId=${player.robloxId}&width=150&height=150&format=png`; } return `https://api.dicebear.com/7.x/shapes/svg?seed=${encodeURIComponent('zero-' + player.rank)}`;
+        return `https://www.roblox.com/headshot-thumbnail/image?userId=${player.robloxId}&width=150&height=150&format=png`;
+      }
+      return `https://api.dicebear.com/7.x/shapes/svg?seed=${encodeURIComponent('zero-' + player.rank)}`;
     }
 
     function renderSparks() {
-      const box = document.getElementById('sparksBox');
+      const box = document.getElementById('sparksLayer');
       if (perfMode) {
         box.innerHTML = '';
         return;
       }
       let html = '';
-      for (let i = 0; i < 45; i++) {
-        const left = (i * 23) % 100;
-        const bottom = (i * 19) % 60;
-        const size = (i % 3) + 2;
-        const dur = 3.5 + (i % 4);
-        const delay = (i % 7) * 0.55;
-        const bg = i % 2 === 0 ? 'bg-orange-400' : 'bg-amber-300';
-        html += `<span style="left:${left}\%;bottom:${bottom}%;width:${size}px;height:${size}px;animation:sparkUp ${dur}s ease-out${delay}s infinite;" class="absolute rounded-full ${bg}"></span>`;
+      for (let i = 0; i < 55; i++) {
+        const left = (i * 19) % 100;
+        const bottom = (i * 13) % 65;
+        const size = (i % 4) + 2;
+        const dx = ((i % 7) - 3) * 14;
+        const dur = 3.2 + (i % 5);
+        const delay = (i % 8) * 0.5;
+        const color = i % 3 === 0 ? 'bg-amber-300' : i % 2 === 0 ? 'bg-orange-400' : 'bg-red-400';
+        html += `<span style="left:${left}%;bottom:${bottom}%;width:${size}px;height:${size}px;--dx:${dx}px;animation:emberFloat ${dur}s ease-out ${delay}s infinite;" class="absolute rounded-full ${color}"></span>`;
       }
       box.innerHTML = html;
     }
+
+    // Subtle mouse parallax on moving background blobs
+    document.addEventListener('mousemove', e => {
+      if (perfMode) return;
+      const wrap = document.getElementById('parallaxWrap');
+      if (!wrap) return;
+      const x = (e.clientX / window.innerWidth - 0.5) * -28;
+      const y = (e.clientY / window.innerHeight - 0.5) * -28;
+      wrap.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    });
 
     function renderTabs() {
       const el = document.getElementById('categoryTabs');
@@ -333,14 +352,13 @@
         return `
           <button
             onclick="selectCategory('${cat.id}')"
-            class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition transform ${
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition transform ${
               isActive
                 ? 'bg-gradient-to-r from-amber-500 via-orange-600 to-red-600 text-white border-amber-300/60 shadow-lg shadow-orange-600/35 scale-[1.02]'
                 : 'bg-[#180706]/85 text-orange-200/75 border-orange-800/50 hover:bg-[#240b08] hover:text-white'
             }"
           >
-            <span>${cat.icon}</span>
-            <span>${cat.name}</span>
+            ${cat.name}
           </button>
         `;
       }).join('');
@@ -373,17 +391,12 @@
     function renderHead() {
       const head = document.getElementById('tableHead');
       const catObj = CATEGORIES.find(c => c.id === activeCategory);
-      const totalLabel = activeCategory === 'overall' ? 'Total (400)' : catObj.name;
 
       head.innerHTML = `
         <tr class="border-b border-orange-700/45 text-[10px] uppercase tracking-wider text-orange-200/70 bg-[#1d0806]">
-          <th class="py-3.5 px-4 w-12">#</th>
+          <th class="py-3.5 px-4 w-14">#</th>
           <th class="py-3.5 px-4">Player</th>
-          <th class="py-3.5 px-3 text-center">Bounce</th>
-          <th class="py-3.5 px-3 text-center">No Bounce</th>
-          <th class="py-3.5 px-3 text-center">Consist.</th>
-          <th class="py-3.5 px-3 text-center">Cam</th>
-          <th class="py-3.5 px-4 text-center">${totalLabel}</th>
+          <th class="py-3.5 px-4 text-right">${catObj.label}</th>
         </tr>
       `;
     }
@@ -403,7 +416,7 @@
       if (!rows.length) {
         body.innerHTML = `
           <tr>
-            <td colspan="7" class="py-10 text-center text-orange-200/45">
+            <td colspan="3" class="py-10 text-center text-orange-200/45">
               No player found.
             </td>
           </tr>
@@ -413,9 +426,11 @@
 
       body.innerHTML = rows.map((p, idx) => {
         const rankColor = p.rank === 1 ? 'text-amber-400' : 'text-orange-200/40';
-        const mainScore = activeCategory === 'overall'
-          ? (p.isNobody ? '0' : `${p.overall} / 400`)
-          : `${p.categoryScore}`;  const animStyle = perfMode ? '' : `style="animation-delay:${Math.min(idx * 10, 350)}ms"`;
+        const scoreText = activeCategory === 'overall'
+          ? (p.isNobody ? '0' : `${p.points} / 400`)
+          : `${p.points}`;
+
+        const animStyle = perfMode ? '' : `style="animation-delay:${Math.min(idx * 10, 350)}ms"`;
         const animCls = perfMode ? '' : 'row-anim';
         const crown = p.rank === 1 ? `<span class="text-amber-400 text-xs">👑</span>` : '';
 
@@ -442,11 +457,9 @@
                 </div>
               </div>
             </td>
-            <td class="py-3 px-3 text-center font-mono font-bold ${p.isNobody ? 'text-orange-200/40' : 'text-white'}">${p.bounce}</td>
-            <td class="py-3 px-3 text-center font-mono font-bold ${p.isNobody ? 'text-orange-200/40' : 'text-white'}">${p.noBounce}</td>
-            <td class="py-3 px-3 text-center font-mono font-bold ${p.isNobody ? 'text-orange-200/40' : 'text-white'}">${p.consistency}</td>
-            <td class="py-3 px-3 text-center font-mono font-bold ${p.isNobody ? 'text-orange-200/40' : 'text-white'}">${p.camera}</td>
-            <td class="py-3 px-4 text-center font-mono font-extrabold ${p.isNobody ? 'text-orange-200/40' : 'text-amber-400'}">${mainScore}</td>
+            <td class="py-3 px-4 text-right font-mono font-extrabold ${p.isNobody ? 'text-orange-200/40' : 'text-amber-400'}">
+              ${scoreText}
+            </td>
           </tr>
         `;
       }).join('');
@@ -458,7 +471,10 @@
       if (!p) return;
       activeProfile = p;
 
-      document.getElementById('modalRank').innerText = `#${p.rank}`; document.getElementById('modalAvatar').src = getAvatar(p); document.getElementById('modalHandle').innerText = p.handle; document.getElementById('modalDisplayName').innerText = `(${p.displayName})`;
+      document.getElementById('modalRank').innerText = `#${p.rank}`;
+      document.getElementById('modalAvatar').src = getAvatar(p);
+      document.getElementById('modalHandle').innerText = p.handle;
+      document.getElementById('modalDisplayName').innerText = `(${p.displayName})`;
       document.getElementById('modalRobloxBtn').href = p.robloxUrl;
       document.getElementById('modalYoutubeBtn').href = p.youtube;
 
@@ -470,4 +486,66 @@
       ];
 
       const barsHtml = items.map(it => `
-        <div
+        <div class="rounded-xl bg-[#100404] border border-orange-800/55 px-4 py-2.5">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider ${it.text}">${it.label}</span>
+            <div class="font-mono text-sm">
+              <strong class="text-white font-black">${it.val}</strong>
+              <span class="text-orange-200/45 text-xs"> / 100</span>
+            </div>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-orange-950 overflow-hidden">
+            <div style="width:${it.val}%;transition:width 0.55s cubic-bezier(0.22,1,0.36,1);" class="h-full rounded-full ${it.bar}"></div>
+          </div>
+        </div>
+      `).join('');
+
+      const overallHtml = `
+        <div class="rounded-xl bg-orange-950/50 border border-amber-500/40 px-4 py-3 flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">OVERALL</span>
+          <div class="font-mono">
+            <span class="text-xl font-black text-amber-400">${p.overall}</span>
+            <span class="text-xs text-orange-200/55"> / 400</span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('modalBars').innerHTML = barsHtml + overallHtml;
+      document.getElementById('modalCompareText').innerText = "Compare";
+
+      const modal = document.getElementById('profileModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProfile() {
+      const modal = document.getElementById('profileModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeModalBackdrop(e) {
+      if (e.target.id === 'profileModal') closeProfile();
+    }
+
+    function copyProfileSummary() {
+      if (!activeProfile) return;
+      const p = activeProfile;
+      const text = `${p.displayName} (${p.handle}) #${p.rank} — Bounce: ${p.bounce}, No Bounce: ${p.noBounce}, Consistency: ${p.consistency}, Cam: ${p.camera} | Total: ${p.overall} / 400`;
+      navigator.clipboard?.writeText(text).catch(() => {});
+      document.getElementById('modalCompareText').innerText = "Copied!";
+      setTimeout(() => {
+        document.getElementById('modalCompareText').innerText = "Compare";
+      }, 1500);
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeProfile();
+    });
+
+    renderSparks();
+    renderTabs();
+    renderTable();
+  </script>
+</body>
+</html>

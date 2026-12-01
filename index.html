@@ -1,493 +1,310 @@
 
-const TIERS = [
-  { code: "F", range: "0-29", color: "text-orange-200/45", border: "border-orange-900/60", bg: "bg-[#160706]/85" },
-  { code: "D", range: "30-49", color: "text-amber-500", border: "border-amber-600/40", bg: "bg-amber-950/45" },
-  { code: "C", range: "50-69", color: "text-yellow-300", border: "border-yellow-500/40", bg: "bg-yellow-950/45" },
-  { code: "B", range: "70-79", color: "text-lime-300", border: "border-lime-500/40", bg: "bg-lime-950/45" },
-  { code: "A", range: "80-89", color: "text-emerald-300", border: "border-emerald-500/40", bg: "bg-emerald-950/45" },
-  { code: "S", range: "90-94", color: "text-orange-300", border: "border-orange-400/50", bg: "bg-orange-950/60" },
-  { code: "SS", range: "95-99", color: "text-amber-200", border: "border-amber-400/55", bg: "bg-red-950/70" },
-  { code: "Z", range: "100", color: "text-rose-300", border: "border-rose-400/60", bg: "bg-rose-950/70" }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>People Database</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0b0e14;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    letter-spacing: 3px;
+}
+
+.overall {
+    background: #171d29;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    margin: 25px 0;
+}
+
+.overall h2 {
+    font-size: 45px;
+    margin: 10px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.category {
+    background: #171d29;
+    border: 1px solid #293447;
+    padding: 20px;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+    text-align: center;
+    transition: .2s;
+}
+
+.category:hover,
+.category.active {
+    background: #263d60;
+    border-color: #5599ff;
+}
+
+.category h3 {
+    margin: 0 0 10px;
+}
+
+.category span {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.result {
+    margin-top: 20px;
+    padding: 20px;
+    background: #171d29;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.result h2 {
+    font-size: 35px;
+    margin: 8px;
+}
+
+.admin {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    background: #171d29;
+    border-radius: 10px;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 7px;
+    border: none;
+}
+
+input, select {
+    background: #252e3d;
+    color: white;
+}
+
+button {
+    background: #3478e5;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #5595ff;
+}
+
+#status {
+    text-align: center;
+    color: #8dbaff;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>PEOPLE DATABASE</h1>
+
+<div class="overall">
+    <p>OVERALL</p>
+    <h2 id="overallCount">0</h2>
+    <small>Total registered people</small>
+</div>
+
+<div class="categories" id="categories"></div>
+
+<div class="result">
+    <p id="selectedName">OVERALL</p>
+    <h2 id="selectedCount">0</h2>
+    <small>Selected category count</small>
+</div>
+
+<div class="admin" id="adminPanel">
+    <h2>ADMIN PANEL</h2>
+    <p>TempleZenith</p>
+
+    <input id="adminPassword" type="password"
+           placeholder="Admin password">
+
+    <input id="personName" type="text"
+           placeholder="Roblox username">
+
+    <select id="personCategory">
+        <option>Members</option>
+        <option>Staff</option>
+        <option>VIP</option>
+        <option>Other</option>
+    </select>
+
+    <button onclick="addPerson()">ADD PERSON</button>
+    <p id="status"></p>
+</div>
+
+</div>
+
+<script>
+const ADMIN_NAME = "TempleZenith";
+
+// Change this password before publishing.
+// For real security, use a server-side GitHub Action/API.
+const ADMIN_PASSWORD = "CHANGE_THIS_PASSWORD";
+
+const categoryNames = [
+    "Members",
+    "Staff",
+    "VIP",
+    "Other"
 ];
 
-function getTier(value) {
-  if (value >= 100) return TIERS[7];
-  if (value >= 95) return TIERS[6];
-  if (value >= 90) return TIERS[5];
-  if (value >= 80) return TIERS[4];
-  if (value >= 70) return TIERS[3];
-  if (value >= 50) return TIERS[2];
-  if (value >= 30) return TIERS[1];
-  return TIERS[0];
+let people = [];
+let selectedCategory = "Overall";
+
+const categoriesElement =
+    document.getElementById("categories");
+
+function render() {
+    categoriesElement.innerHTML = "";
+
+    const counts = {
+        Overall: people.length
+    };
+
+    categoryNames.forEach(category => {
+        counts[category] = people.filter(
+            person => person.category === category
+        ).length;
+    });
+
+    document.getElementById("overallCount").textContent =
+        counts.Overall;
+
+    categoryNames.forEach(category => {
+        const button = document.createElement("button");
+
+        button.className = "category" +
+            (selectedCategory === category ? " active" : "");
+
+        button.innerHTML = `
+            <h3>${category}</h3>
+            <span>${counts[category]}</span>
+        `;
+
+        button.onclick = () => {
+            selectedCategory = category;
+            render();
+        };
+
+        categoriesElement.appendChild(button);
+    });
+
+    const selectedCount =
+        selectedCategory === "Overall"
+        ? people.length
+        : counts[selectedCategory];
+
+    document.getElementById("selectedName").textContent =
+        selectedCategory.toUpperCase();
+
+    document.getElementById("selectedCount").textContent =
+        selectedCount;
 }
 
-function clampStat(value) {
-  const number = Number(value);
-  if (!Number.isFinite(number)) return 0;
-  return Math.max(0, Math.min(100, Math.round(number)));
+function addPerson() {
+    const password =
+        document.getElementById("adminPassword").value;
+
+    const name =
+        document.getElementById("personName").value.trim();
+
+    const category =
+        document.getElementById("personCategory").value;
+
+    const status = document.getElementById("status");
+
+    if (password !== ADMIN_PASSWORD) {
+        status.textContent = "Access denied!";
+        return;
+    }
+
+    if (!name) {
+        status.textContent = "Enter a username!";
+        return;
+    }
+
+    const exists = people.some(
+        person => person.name.toLowerCase() === name.toLowerCase()
+    );
+
+    if (exists) {
+        status.textContent = "Person already exists!";
+        return;
+    }
+
+    people.push({
+        name: name,
+        category: category,
+        addedBy: ADMIN_NAME
+    });
+
+    savePeople();
+
+    document.getElementById("personName").value = "";
+    status.textContent = "Person added successfully!";
+
+    render();
 }
 
-// PLAYER DATABASE
-let PLAYERS = [
-  {
-    rank: 1,
-    handle: "@templezenith",
-    displayName: "TempleZenith",
-    region: "EU",
-    platform: "PC",
-    active: true,
-    isPlayerSlot: false,
-    robloxId: 4233478729,
-    bounce: 80,
-    noBounce: 70,
-    consistency: 75,
-    camera: 70,
-    overall: 0
-  }
-];
-
-// AUTOMATIC RANKING
-function refreshRankings() {
-  PLAYERS.forEach(player => {
-    player.bounce = clampStat(player.bounce);
-    player.noBounce = clampStat(player.noBounce);
-    player.consistency = clampStat(player.consistency);
-    player.camera = clampStat(player.camera);
-
-    player.overall =
-      player.bounce +
-      player.noBounce +
-      player.consistency +
-      player.camera;
-  });
-
-  PLAYERS.sort((a, b) =>
-    b.overall - a.overall ||
-    a.handle.localeCompare(b.handle)
-  );
-
-  PLAYERS.forEach((player, index) => {
-    player.rank = index + 1;
-  });
-
-  return PLAYERS;
+// Local demo storage
+function savePeople() {
+    localStorage.setItem(
+        "peopleDatabase",
+        JSON.stringify(people)
+    );
 }
 
-const PAGE_SIZE = 20;
-let currentPage = 1;
-let selectedTier = null;
-let statusFilter = null;
-let viewFilter = "ALL";
-let perfMode = false;
+function loadPeople() {
+    try {
+        people = JSON.parse(
+            localStorage.getItem("peopleDatabase")
+        ) || [];
+    } catch {
+        people = [];
+    }
 
-// PLAYER AVATAR
-function getAvatar(player) {
-  if (!player.isPlayerSlot && player.robloxId) {
-    return `https://www.roblox.com/headshot-thumbnail/image?userId=${player.robloxId}&width=150&height=150&format=png`;
-  }
-
-  return `https://api.dicebear.com/7.x/shapes/svg?seed=${encodeURIComponent(player.handle)}`;
+    render();
 }
 
-// BACKGROUND PARTICLES
-function renderSparks() {
-  const box = document.getElementById("sparksLayer");
-  if (!box) return;
+// Show admin panel
+document.getElementById("adminPanel").style.display = "block";
 
-  if (perfMode) {
-    box.innerHTML = "";
-    return;
-  }
+loadPeople();
+</script>
 
-  let html = "";
-
-  for (let i = 0; i < 42; i++) {
-    const left = (i * 21) % 100;
-    const bottom = (i * 17) % 60;
-    const size = (i % 3) + 2;
-    const dx = ((i % 5) - 2) * 14;
-    const dur = 3.5 + (i % 4);
-    const delay = (i % 7) * 0.55;
-
-    html += `
-      <span
-        style="left:${left}%;bottom:${bottom}%;width:${size}px;height:${size}px;--dx:${dx}px;animation:sparkRise ${dur}s ease-out ${delay}s infinite;"
-        class="absolute rounded-full bg-orange-400/75">
-      </span>
-    `;
-  }
-
-  box.innerHTML = html;
-}
-
-// PARALLAX BACKGROUND
-document.addEventListener("mousemove", event => {
-  if (perfMode) return;
-
-  const layer = document.getElementById("parallaxLayer");
-  if (!layer) return;
-
-  const x = (event.clientX / window.innerWidth - 0.5) * -24;
-  const y = (event.clientY / window.innerHeight - 0.5) * -24;
-
-  layer.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-});
-
-// TIER FILTERS
-function renderTierBar() {
-  const bar = document.getElementById("tierBar");
-  if (!bar) return;
-
-  const buttons = TIERS.map(tier => {
-    const active = selectedTier === tier.code;
-
-    return `
-      <button
-        onclick="toggleTier('${tier.code}')"
-        class="px-2.5 py-1 rounded text-[11px] font-mono font-bold border transition ${tier.bg} ${tier.border} ${tier.color} ${active ? "ring-2 ring-amber-300" : "opacity-90 hover:opacity-100"}">
-        ${tier.code}
-        <span class="opacity-65 font-sans font-normal">${tier.range}</span>
-      </button>
-    `;
-  }).join("");
-
-  bar.innerHTML = `
-    ${buttons}
-    <span class="mx-1 text-orange-900/70">|</span>
-
-    <button onclick="toggleStatus('ACTIVE')"
-      class="px-2.5 py-1 rounded text-[11px] font-bold border ${
-        statusFilter === "ACTIVE"
-          ? "bg-emerald-950 border-emerald-400 text-emerald-200"
-          : "bg-emerald-950/40 border-emerald-500/25 text-emerald-400"
-      }">
-      ● Active
-    </button>
-
-    <button onclick="toggleStatus('INACTIVE')"
-      class="px-2.5 py-1 rounded text-[11px] font-bold border ${
-        statusFilter === "INACTIVE"
-          ? "bg-rose-950 border-rose-400 text-rose-200"
-          : "bg-rose-950/40 border-rose-500/25 text-rose-400"
-      }">
-      ● Inactive
-    </button>
-  `;
-}
-
-function toggleTier(code) {
-  selectedTier = selectedTier === code ? null : code;
-  currentPage = 1;
-  renderTierBar();
-  renderTable();
-}
-
-function toggleStatus(status) {
-  statusFilter = statusFilter === status ? null : status;
-  currentPage = 1;
-  renderTierBar();
-  renderTable();
-}
-
-function toggleActiveFilter() {
-  toggleStatus("ACTIVE");
-}
-
-// VIEW FILTERS
-function setViewFilter(value, label) {
-  viewFilter = value;
-
-  document.getElementById("viewBadge").innerText = label;
-
-  if (value === "ACTIVE") statusFilter = "ACTIVE";
-  else if (value === "INACTIVE") statusFilter = "INACTIVE";
-  else statusFilter = null;
-
-  currentPage = 1;
-  closeModal("viewModal");
-  renderTierBar();
-  renderTable();
-}
-
-function resetFilters() {
-  selectedTier = null;
-  statusFilter = null;
-  viewFilter = "ALL";
-  currentPage = 1;
-
-  document.getElementById("viewBadge").innerText = "All Players";
-  document.getElementById("searchInput").value = "";
-
-  renderTierBar();
-  renderTable();
-}
-
-// PERFORMANCE MODE
-function togglePerf() {
-  perfMode = !perfMode;
-
-  const tag = document.getElementById("perfTag");
-
-  tag.innerText = perfMode ? "On" : "Off";
-
-  tag.className = perfMode
-    ? "px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-200 text-[10px] font-bold"
-    : "px-1.5 py-0.5 rounded bg-orange-950 text-orange-300 text-[10px] font-bold";
-
-  renderSparks();
-}
-
-// FILTER PLAYERS
-function getFiltered() {
-  refreshRankings();
-
-  const q = document.getElementById("searchInput").value.trim().toLowerCase();
-
-  return PLAYERS.filter(player => {
-    const matchSearch =
-      !q ||
-      player.handle.toLowerCase().includes(q) ||
-      player.displayName.toLowerCase().includes(q);
-
-    if (!matchSearch) return false;
-
-    const tier = getTier(Math.round(player.overall / 4));
-
-    if (selectedTier && tier.code !== selectedTier) return false;
-    if (viewFilter === "PC" && player.platform !== "PC") return false;
-    if (viewFilter === "MOBILE" && player.platform !== "MOBILE") return false;
-    if (statusFilter === "ACTIVE" && !player.active) return false;
-    if (statusFilter === "INACTIVE" && player.active) return false;
-
-    return true;
-  });
-}
-
-// STAT DISPLAY
-function statBlock(value) {
-  const tier = getTier(value);
-
-  return `
-    <div class="col-span-1 text-center">
-      <div class="font-mono font-bold text-xs text-white">${value}</div>
-      <div class="text-[9px] font-mono font-bold mt-1 ${tier.color}">
-        ${tier.code}
-      </div>
-    </div>
-  `;
-}
-
-// MAIN LEADERBOARD
-function renderTable() {
-  const players = getFiltered();
-
-  const totalPages = Math.max(1, Math.ceil(players.length / PAGE_SIZE));
-
-  if (currentPage > totalPages) currentPage = totalPages;
-
-  const start = (currentPage - 1) * PAGE_SIZE;
-  const pageRows = players.slice(start, start + PAGE_SIZE);
-
-  const container = document.getElementById("rowsContainer");
-
-  if (!container) return;
-
-  if (!pageRows.length) {
-    container.innerHTML = `
-      <div class="rounded-2xl bg-[#130605]/90 border border-orange-900/55 py-10 text-center text-xs text-orange-200/50">
-        No players match your filter.
-      </div>
-    `;
-  } else {
-    container.innerHTML = pageRows.map(player => {
-      const tier = getTier(Math.round(player.overall / 4));
-
-      const status = player.active
-        ? `<span class="text-emerald-400 text-[10px]">● Active</span>`
-        : `<span class="text-rose-400 text-[10px]">● Inactive</span>`;
-
-      return `
-        <div
-          onclick="openProfile(${player.rank})"
-          class="rounded-2xl bg-[#130605]/90 hover:bg-[#1e0907] border border-orange-900/55 ${player.rank === 1 ? "border-l-4 border-l-amber-400" : ""} px-5 py-3.5 grid grid-cols-12 items-center cursor-pointer transition shadow-md">
-
-          <div class="col-span-1 font-mono font-bold text-xs ${player.rank === 1 ? "text-amber-400" : "text-orange-200/40"}">
-            ${player.rank}
-          </div>
-
-          <div class="col-span-4 flex items-center gap-3 min-w-0">
-            <img src="${getAvatar(player)}"
-              class="w-9 h-9 rounded-full bg-orange-950 border border-orange-800/60 object-cover shrink-0"
-              alt="${player.handle}">
-
-            <div class="min-w-0">
-              <div class="text-xs font-bold text-white truncate">
-                ${player.rank === 1 ? "👑 " : ""}
-                ${player.platform === "PC" ? "🖥️" : "📱"}
-                ${player.handle}
-              </div>
-
-              <div class="text-[11px] text-orange-200/45 truncate">
-                ${player.region} (${player.displayName})
-              </div>
-            </div>
-          </div>
-
-          ${statBlock(player.bounce)}
-          ${statBlock(player.noBounce)}
-          ${statBlock(player.consistency)}
-          ${statBlock(player.camera)}
-
-          <div class="col-span-1 text-center">
-            <div class="font-mono font-extrabold text-xs text-amber-400">
-              ${player.overall}
-            </div>
-            <div class="text-[9px] text-orange-200/40">/ 400</div>
-          </div>
-
-          <div class="col-span-1 text-center">${status}</div>
-
-          <div class="col-span-1 text-right">
-            <span class="inline-block px-2 py-0.5 rounded text-[11px] font-mono font-bold border ${tier.bg} ${tier.border} ${tier.color}">
-              ${tier.code}
-            </span>
-          </div>
-        </div>
-      `;
-    }).join("");
-  }
-
-  document.getElementById("pageIndicator").innerText =
-    `Page ${currentPage} of ${totalPages}`;
-
-  document.getElementById("prevBtn").disabled = currentPage <= 1;
-  document.getElementById("nextBtn").disabled = currentPage >= totalPages;
-}
-
-// PAGINATION
-function changePage(delta) {
-  currentPage += delta;
-  renderTable();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-// PLAYER PROFILE
-function openProfile(rank) {
-  const player = PLAYERS.find(p => p.rank === rank);
-  if (!player) return;
-
-  document.getElementById("profRank").innerText = `#${player.rank}`;
-  document.getElementById("profAvatar").src = getAvatar(player);
-  document.getElementById("profHandle").innerText = player.handle;
-
-  document.getElementById("profSub").innerText =
-    `(${player.displayName}) • ${player.region} • ${player.platform} • ${player.active ? "Active" : "Inactive"}`;
-
-  document.getElementById("profStats").innerHTML = `
-    <div class="rounded-xl bg-[#0e0404] border border-orange-900/60 px-4 py-2 flex justify-between text-xs">
-      <span>Bounce</span><strong>${player.bounce} / 100</strong>
-    </div>
-
-    <div class="rounded-xl bg-[#0e0404] border border-orange-900/60 px-4 py-2 flex justify-between text-xs">
-      <span>No Bounce</span><strong>${player.noBounce} / 100</strong>
-    </div>
-
-    <div class="rounded-xl bg-[#0e0404] border border-orange-900/60 px-4 py-2 flex justify-between text-xs">
-      <span>Consistency</span><strong>${player.consistency} / 100</strong>
-    </div>
-
-    <div class="rounded-xl bg-[#0e0404] border border-orange-900/60 px-4 py-2 flex justify-between text-xs">
-      <span>Camera</span><strong>${player.camera} / 100</strong>
-    </div>
-
-    <div class="rounded-xl bg-orange-950/55 border border-amber-500/40 px-4 py-2.5 flex justify-between text-xs">
-      <span class="font-bold text-amber-300">Overall</span>
-      <strong class="text-amber-400">${player.overall} / 400</strong>
-    </div>
-  `;
-
-  openModal("profileModal");
-}
-
-// COMPARE PLAYERS
-function openCompareModal() {
-  refreshRankings();
-
-  const options = PLAYERS.map(player =>
-    `<option value="${player.rank}">#${player.rank} ${player.handle} (${player.overall}/400)</option>`
-  ).join("");
-
-  document.getElementById("cmp1").innerHTML =
-    `<option value="">Select Player 1...</option>${options}`;
-
-  document.getElementById("cmp2").innerHTML =
-    `<option value="">Select Player 2...</option>${options}`;
-
-  document.getElementById("cmpOutput").innerText =
-    "Select two players to compare →";
-
-  openModal("compareModal");
-}
-
-function updateCompare() {
-  const rank1 = Number(document.getElementById("cmp1").value);
-  const rank2 = Number(document.getElementById("cmp2").value);
-
-  if (!rank1 || !rank2) return;
-
-  const p1 = PLAYERS.find(p => p.rank === rank1);
-  const p2 = PLAYERS.find(p => p.rank === rank2);
-
-  if (!p1 || !p2) return;
-
-  document.getElementById("cmpOutput").innerHTML = `
-    <div class="grid grid-cols-2 gap-3">
-      <div>
-        <strong class="text-amber-300">${p1.handle}</strong>
-        <div>${p1.overall} / 400</div>
-      </div>
-      <div>
-        <strong class="text-orange-300">${p2.handle}</strong>
-        <div>${p2.overall} / 400</div>
-      </div>
-    </div>
-  `;
-}
-
-// MODALS
-function openViewModal() {
-  openModal("viewModal");
-}
-
-function openModal(id) {
-  const element = document.getElementById(id);
-  if (!element) return;
-
-  element.classList.remove("hidden");
-  element.classList.add("flex");
-}
-
-function closeModal(id) {
-  const element = document.getElementById(id);
-  if (!element) return;
-
-  element.classList.add("hidden");
-  element.classList.remove("flex");
-}
-
-function closeBg(event, id) {
-  if (event.target.id === id) closeModal(id);
-}
-
-// KEYBOARD
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    ["viewModal", "compareModal", "profileModal"].forEach(closeModal);
-  }
-});
-
-// INITIALIZE
-refreshRankings();
-renderSparks();
-renderTierBar();
-renderTable();
+</body>
+</html>

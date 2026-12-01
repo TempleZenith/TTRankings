@@ -3,308 +3,179 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>People Database</title>
-
 <style>
-* {
-    box-sizing: border-box;
-}
-
 body {
-    margin: 0;
-    background: #0b0e14;
-    color: white;
-    font-family: Arial, sans-serif;
-    padding: 30px 15px;
+    background:#0b0e14;
+    color:white;
+    font-family:Arial,sans-serif;
+    padding:25px;
 }
-
-.container {
-    max-width: 650px;
-    margin: auto;
+.container {max-width:650px;margin:auto}
+h1{text-align:center;letter-spacing:3px}
+.overall,.result,.admin {
+    background:#171d29;
+    padding:22px;
+    border-radius:12px;
+    margin:20px 0;
+    text-align:center;
 }
-
-h1 {
-    text-align: center;
-    letter-spacing: 3px;
-}
-
-.overall {
-    background: #171d29;
-    padding: 25px;
-    border-radius: 12px;
-    text-align: center;
-    margin: 25px 0;
-}
-
-.overall h2 {
-    font-size: 45px;
-    margin: 10px;
-}
-
+.overall h2,.result h2 {font-size:42px}
 .categories {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
 }
-
+button,input,select {
+    padding:14px;
+    border:0;
+    border-radius:8px;
+    width:100%;
+    box-sizing:border-box;
+}
 .category {
-    background: #171d29;
-    border: 1px solid #293447;
-    padding: 20px;
-    border-radius: 10px;
-    color: white;
-    cursor: pointer;
-    text-align: center;
-    transition: .2s;
+    background:#202b3d;
+    color:white;
+    cursor:pointer;
 }
-
-.category:hover,
-.category.active {
-    background: #263d60;
-    border-color: #5599ff;
+.category.active {background:#3478e5}
+input,select {
+    background:#252e3d;
+    color:white;
+    margin:6px 0;
 }
-
-.category h3 {
-    margin: 0 0 10px;
-}
-
-.category span {
-    font-size: 25px;
-    font-weight: bold;
-}
-
-.result {
-    margin-top: 20px;
-    padding: 20px;
-    background: #171d29;
-    border-radius: 10px;
-    text-align: center;
-}
-
-.result h2 {
-    font-size: 35px;
-    margin: 8px;
-}
-
-.admin {
-    display: none;
-    margin-top: 25px;
-    padding: 20px;
-    background: #171d29;
-    border-radius: 10px;
-}
-
-input, select, button {
-    width: 100%;
-    padding: 12px;
-    margin-top: 10px;
-    border-radius: 7px;
-    border: none;
-}
-
-input, select {
-    background: #252e3d;
-    color: white;
-}
-
-button {
-    background: #3478e5;
-    color: white;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-button:hover {
-    background: #5595ff;
-}
-
-#status {
-    text-align: center;
-    color: #8dbaff;
-}
+.add {background:#3478e5;color:white;cursor:pointer}
+#status {color:#8dbaff}
 </style>
 </head>
-
 <body>
 <div class="container">
-
 <h1>PEOPLE DATABASE</h1>
 
 <div class="overall">
-    <p>OVERALL</p>
-    <h2 id="overallCount">0</h2>
-    <small>Total registered people</small>
+OVERALL
+<h2 id="overall">0</h2>
 </div>
 
 <div class="categories" id="categories"></div>
 
 <div class="result">
-    <p id="selectedName">OVERALL</p>
-    <h2 id="selectedCount">0</h2>
-    <small>Selected category count</small>
+<div id="selectedName">OVERALL</div>
+<h2 id="selectedCount">0</h2>
 </div>
 
-<div class="admin" id="adminPanel">
-    <h2>ADMIN PANEL</h2>
-    <p>TempleZenith</p>
-
-    <input id="adminPassword" type="password"
-           placeholder="Admin password">
-
-    <input id="personName" type="text"
-           placeholder="Roblox username">
-
-    <select id="personCategory">
-        <option>Members</option>
-        <option>Staff</option>
-        <option>VIP</option>
-        <option>Other</option>
-    </select>
-
-    <button onclick="addPerson()">ADD PERSON</button>
-    <p id="status"></p>
+<div class="admin">
+<h2>ADMIN PANEL</h2>
+<input id="username" placeholder="Roblox username">
+<select id="category">
+<option>Members</option>
+<option>Staff</option>
+<option>VIP</option>
+<option>Other</option>
+</select>
+<button class="add" onclick="addPerson()">ADD PERSON</button>
+<p id="status"></p>
 </div>
-
 </div>
 
 <script>
-const ADMIN_NAME = "TempleZenith";
+const API = "/api";
 
-// Change this password before publishing.
-// For real security, use a server-side GitHub Action/API.
-const ADMIN_PASSWORD = "CHANGE_THIS_PASSWORD";
-
-const categoryNames = [
-    "Members",
-    "Staff",
-    "VIP",
-    "Other"
-];
-
+const categoryNames = ["Members","Staff","VIP","Other"];
+let selected = "Overall";
 let people = [];
-let selectedCategory = "Overall";
 
-const categoriesElement =
-    document.getElementById("categories");
+async function loadPeople() {
+    try {
+        const response = await fetch(API + "/people");
+        if (!response.ok) throw new Error("Load failed");
+
+        const data = await response.json();
+        people = data.people || [];
+        render();
+    } catch(error) {
+        document.getElementById("status").textContent =
+            "Database connection error.";
+    }
+}
 
 function render() {
-    categoriesElement.innerHTML = "";
+    document.getElementById("overall").textContent =
+        people.length;
 
-    const counts = {
-        Overall: people.length
-    };
+    const container = document.getElementById("categories");
+    container.innerHTML = "";
 
-    categoryNames.forEach(category => {
-        counts[category] = people.filter(
-            person => person.category === category
+    const counts = {};
+
+    categoryNames.forEach(cat => {
+        counts[cat] = people.filter(
+            p => p.category === cat
         ).length;
     });
 
-    document.getElementById("overallCount").textContent =
-        counts.Overall;
-
-    categoryNames.forEach(category => {
+    categoryNames.forEach(cat => {
         const button = document.createElement("button");
-
         button.className = "category" +
-            (selectedCategory === category ? " active" : "");
+            (selected === cat ? " active" : "");
 
-        button.innerHTML = `
-            <h3>${category}</h3>
-            <span>${counts[category]}</span>
-        `;
+        button.textContent = cat + " (" + counts[cat] + ")";
 
         button.onclick = () => {
-            selectedCategory = category;
+            selected = cat;
             render();
         };
 
-        categoriesElement.appendChild(button);
+        container.appendChild(button);
     });
 
-    const selectedCount =
-        selectedCategory === "Overall"
-        ? people.length
-        : counts[selectedCategory];
-
     document.getElementById("selectedName").textContent =
-        selectedCategory.toUpperCase();
+        selected.toUpperCase();
 
     document.getElementById("selectedCount").textContent =
-        selectedCount;
+        selected === "Overall"
+        ? people.length
+        : counts[selected];
 }
 
-function addPerson() {
-    const password =
-        document.getElementById("adminPassword").value;
-
-    const name =
-        document.getElementById("personName").value.trim();
+async function addPerson() {
+    const username =
+        document.getElementById("username").value.trim();
 
     const category =
-        document.getElementById("personCategory").value;
+        document.getElementById("category").value;
 
     const status = document.getElementById("status");
 
-    if (password !== ADMIN_PASSWORD) {
-        status.textContent = "Access denied!";
+    if (!username) {
+        status.textContent = "Enter username!";
         return;
     }
 
-    if (!name) {
-        status.textContent = "Enter a username!";
-        return;
-    }
+    status.textContent = "Adding...";
 
-    const exists = people.some(
-        person => person.name.toLowerCase() === name.toLowerCase()
-    );
-
-    if (exists) {
-        status.textContent = "Person already exists!";
-        return;
-    }
-
-    people.push({
-        name: name,
-        category: category,
-        addedBy: ADMIN_NAME
-    });
-
-    savePeople();
-
-    document.getElementById("personName").value = "";
-    status.textContent = "Person added successfully!";
-
-    render();
-}
-
-// Local demo storage
-function savePeople() {
-    localStorage.setItem(
-        "peopleDatabase",
-        JSON.stringify(people)
-    );
-}
-
-function loadPeople() {
     try {
-        people = JSON.parse(
-            localStorage.getItem("peopleDatabase")
-        ) || [];
-    } catch {
-        people = [];
+        const response = await fetch(API + "/people", {
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({username,category})
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) throw new Error(result.error);
+
+        status.textContent = "Successfully added!";
+        document.getElementById("username").value = "";
+        await loadPeople();
+
+    } catch(error) {
+        status.textContent = error.message || "Error adding person.";
     }
-
-    render();
 }
-
-// Show admin panel
-document.getElementById("adminPanel").style.display = "block";
 
 loadPeople();
 </script>
-
 </body>
 </html>

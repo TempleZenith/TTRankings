@@ -3,356 +3,415 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TTRanking - Lava Edition</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Tiers</title>
+
 <style>
-:root{
- --bg:#0b0807;--panel:#17100e;--panel2:#24140f;
- --orange:#ff7417;--gold:#ffb13b;--red:#a92d12;
- --text:#fff4ed;--muted:#a9988f;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-*{box-sizing:border-box}
-body{
- margin:0;background:radial-gradient(ellipse at top,#571c0b,#0b0807 65%);
- color:var(--text);font-family:Arial,sans-serif
+
+body {
+    background: #080b12;
+    color: #f1f5f9;
+    font-family: Arial, sans-serif;
+    padding: 35px 7%;
 }
-header{
- padding:20px 5%;display:flex;justify-content:space-between;
- align-items:center;flex-wrap:wrap;gap:15px;
- background:#100b09;border-bottom:1px solid #78300e
+
+.container {
+    max-width: 1200px;
+    margin: auto;
 }
-.logo{font-size:29px;font-weight:900}
-.logo span{color:var(--orange)}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-button{cursor:pointer}
-nav button,.filter{
- background:#21130f;color:white;border:1px solid #63321d;
- padding:11px 16px;border-radius:8px
+
+.header {
+    margin-bottom: 30px;
 }
-nav button:hover,.filter.active{
- background:var(--orange);color:#160900
+
+.header small {
+    color: #818cf8;
+    font-weight: bold;
+    letter-spacing: 2px;
 }
-main{width:min(1150px,94%);margin:30px auto}
-.hero{
- text-align:center;padding:30px;
- background:linear-gradient(130deg,#30170e,#120b09);
- border:1px solid #a74817;border-radius:15px;
- box-shadow:0 0 30px #ff5b1020
+
+h1 {
+    font-size: 38px;
+    margin: 12px 0;
 }
-.hero small{color:var(--gold);letter-spacing:3px}
-.big{font-size:65px;font-weight:900;margin:10px}
-h2{letter-spacing:1px}
-.grid{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:12px;margin:18px 0
+
+.subtitle {
+    color: #94a3b8;
+    font-size: 14px;
 }
-.card{
- background:linear-gradient(145deg,#28170f,#120c0a);
- border:1px solid #69371e;border-bottom:3px solid var(--orange);
- padding:20px 10px;text-align:center;border-radius:10px;
- color:white
+
+.status-dot {
+    color: #22c55e;
 }
-.card.active,.card:hover{
- background:#57240f;border-color:var(--gold)
+
+.tiers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 10px;
+    margin: 30px 0;
 }
-.card strong{display:block;font-size:30px;margin-top:8px}
-.toolbar{
- display:flex;gap:10px;flex-wrap:wrap;margin:20px 0
+
+.tier {
+    padding: 16px 8px;
+    text-align: center;
+    background: #111827;
+    border: 1px solid #263244;
+    border-radius: 10px;
 }
-input,select{
- padding:13px;background:#1c110e;color:white;
- border:1px solid #69371e;border-radius:8px
+
+.tier strong {
+    display: block;
+    font-size: 23px;
+    margin-bottom: 5px;
 }
-#search{flex:1;min-width:180px}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{padding:14px;text-align:left;border-bottom:1px solid #43251a}
-th{color:var(--gold);background:#20120e}
-tr:hover td{background:#24140f}
-.table-wrap{overflow-x:auto;background:#150e0b;border-radius:10px}
-.tier{
- display:inline-block;padding:6px 12px;border-radius:6px;
- background:#55230e;color:#ffb13b;font-weight:bold
+
+.tier span {
+    font-size: 12px;
+    color: #94a3b8;
 }
-.status-active{color:#67e69b}
-.status-inactive{color:#ff7373}
-.section{
- background:#17100e;border:1px solid #63321d;
- padding:20px;border-radius:12px;margin-top:25px
+
+.F { color: #64748b; }
+.D { color: #60a5fa; }
+.C { color: #34d399; }
+.B { color: #a3e635; }
+.A { color: #facc15; }
+.S { color: #fb923c; }
+.SS { color: #f472b6; }
+.Z { color: #c084fc; }
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
 }
-.action{
- width:100%;padding:13px;background:linear-gradient(90deg,#ff6500,#ffae19);
- border:0;border-radius:8px;font-weight:bold;color:#180900;margin-top:10px
+
+input {
+    flex: 1;
+    min-width: 200px;
+    background: #111827;
+    color: white;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 13px;
+    outline: none;
 }
-.secondary{background:#382018;color:white}
-.admin input,.admin select{width:100%;margin:5px 0}
-#message{color:var(--gold);min-height:20px}
-.pagination{display:flex;justify-content:center;gap:8px;margin:20px}
-.pagination button{padding:10px 16px;background:#28170f;color:white;border:1px solid #75401e;border-radius:7px}
-.hidden{display:none!important}
-footer{text-align:center;padding:30px;color:#87746a}
-@media(max-width:700px){
- .grid{grid-template-columns:repeat(2,1fr)}
- header{justify-content:center}
- .big{font-size:50px}
+
+input:focus {
+    border-color: #818cf8;
+}
+
+button {
+    background: #6366f1;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #4f46e5;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    background: #111827;
+    border: 1px solid #263244;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th {
+    color: #94a3b8;
+    text-align: left;
+    font-size: 12px;
+    padding: 17px 14px;
+    background: #151e2e;
+}
+
+td {
+    padding: 17px 14px;
+    border-top: 1px solid #263244;
+    font-size: 14px;
+}
+
+tr:hover td {
+    background: #192437;
+}
+
+.player {
+    font-weight: bold;
+}
+
+.score {
+    color: #a5b4fc;
+    font-weight: bold;
+}
+
+.badge {
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: #202b40;
+    font-weight: bold;
+}
+
+.active {
+    color: #4ade80;
+}
+
+.inactive {
+    color: #f87171;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+    color: #94a3b8;
+}
+
+.pagination button {
+    background: #1e293b;
+    border: 1px solid #334155;
+}
+
+.pagination button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: #94a3b8;
+}
+
+footer {
+    margin-top: 35px;
+    text-align: center;
+    color: #475569;
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    body {
+        padding: 25px 15px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
 }
 </style>
 </head>
+
 <body>
+<div class="container">
 
-<header>
- <div class="logo">TT<span>Ranking</span> 🔥</div>
- <nav>
-  <button onclick="page('ranking')">Ranking</button>
-  <button onclick="page('tiers')">Tiers</button>
-  <button onclick="page('admin')">Admin</button>
- </nav>
-</header>
+    <div class="header">
+        <small>TOP COMMUNITY RANKINGS</small>
+        <h1>Community Leaderboard</h1>
+        <p class="subtitle">
+            Ranked by Bounce, No Bounce, Consistency & Camera Control.
+            <span class="status-dot"> ● Active</span>
+            <span style="color:#f87171"> ● Inactive</span>
+        </p>
+    </div>
 
-<main>
-<section id="ranking">
- <div class="hero">
-  <small>🔥 OVERALL RANKING</small>
-  <div class="big" id="overall">0</div>
-  Registered Players
- </div>
+    <div class="tiers">
+        <div class="tier"><strong class="F">F</strong><span>0–29</span></div>
+        <div class="tier"><strong class="D">D</strong><span>30–49</span></div>
+        <div class="tier"><strong class="C">C</strong><span>50–69</span></div>
+        <div class="tier"><strong class="B">B</strong><span>70–79</span></div>
+        <div class="tier"><strong class="A">A</strong><span>80–89</span></div>
+        <div class="tier"><strong class="S">S</strong><span>90–94</span></div>
+        <div class="tier"><strong class="SS">SS</strong><span>95–99</span></div>
+        <div class="tier"><strong class="Z">Z</strong><span>100</span></div>
+    </div>
 
- <h2>PLAYER CATEGORIES</h2>
- <div class="grid" id="categories"></div>
+    <div class="toolbar">
+        <input
+            id="search"
+            type="text"
+            placeholder="Search player name..."
+        >
+    </div>
 
- <h2>PLAYER LEADERBOARD</h2>
- <div class="toolbar">
-  <input id="search" placeholder="Search players..." oninput="renderTable()">
-  <button class="filter active" onclick="setStatus('All',this)">All</button>
-  <button class="filter" onclick="setStatus('Active',this)">Active</button>
-  <button class="filter" onclick="setStatus('Inactive',this)">Inactive</button>
- </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Player</th>
+                    <th>Bounce</th>
+                    <th>No Bounce</th>
+                    <th>Consist.</th>
+                    <th>Cam</th>
+                    <th>Overall</th>
+                    <th>Status</th>
+                    <th>Tier</th>
+                </tr>
+            </thead>
+            <tbody id="players"></tbody>
+        </table>
+    </div>
 
- <div class="table-wrap">
- <table>
-  <thead>
-   <tr>
-    <th>#</th><th>Player</th><th>Category</th>
-    <th>Score</th><th>Tier</th><th>Status</th>
-   </tr>
-  </thead>
-  <tbody id="players"></tbody>
- </table>
- </div>
- <div class="pagination" id="pagination"></div>
-</section>
+    <div class="pagination">
+        <button id="prev">← Prev</button>
+        <span id="page">Page 1</span>
+        <button id="next">Next →</button>
+    </div>
 
-<section id="tiers" class="hidden">
- <div class="section">
-  <h2>🔥 TIER SYSTEM</h2>
-  <div id="tierList"></div>
- </div>
-</section>
+    <footer>
+        COMMUNITY TIER LIST • 2026
+    </footer>
 
-<section id="admin" class="hidden">
- <div class="section admin">
-  <h2>🔥 TEMPLEZENITH ADMIN</h2>
-  <p>Admin login</p>
-  <input id="adminPassword" type="password" placeholder="Admin password">
-  <button class="action" onclick="login()">LOGIN</button>
-
-  <div id="controls" class="hidden">
-   <h3>Add / Edit Player</h3>
-   <input id="playerName" placeholder="Roblox username">
-   <input id="score" type="number" min="0" max="100" placeholder="Score (0-100)">
-   <select id="category">
-    <option>Members</option><option>Staff</option>
-    <option>VIP</option><option>Other</option>
-   </select>
-   <select id="playerStatus">
-    <option>Active</option><option>Inactive</option>
-   </select>
-   <button class="action" onclick="addPlayer()">ADD PLAYER</button>
-   <button class="action secondary" onclick="logout()">LOGOUT</button>
-  </div>
-  <p id="message"></p>
- </div>
-</section>
-</main>
-
-<footer>TTRanking • Lava Edition</footer>
+</div>
 
 <script>
-const ADMIN_NAME="TempleZenith";
 
-// DEMO MODE: data stays in this browser only.
-// Do not use a public client-side password for real admin security.
-const STORAGE="ttranking_players_v1";
-
-const tiers=[
- {name:"F",min:0,max:29},
- {name:"D",min:30,max:49},
- {name:"C",min:50,max:69},
- {name:"B",min:70,max:79},
- {name:"A",min:80,max:89},
- {name:"S",min:90,max:94},
- {name:"SS",min:95,max:99},
- {name:"Z",min:100,max:100}
+// PLAYER DATA
+const players = [
+    {name:"PlayerOne", bounce:95, noBounce:90, consistency:92, cam:96, active:true},
+    {name:"PlayerTwo", bounce:85, noBounce:88, consistency:90, cam:80, active:true},
+    {name:"PlayerThree", bounce:75, noBounce:70, consistency:78, cam:80, active:false},
+    {name:"PlayerFour", bounce:100, noBounce:100, consistency:100, cam:100, active:true},
+    {name:"PlayerFive", bounce:55, noBounce:60, consistency:65, cam:50, active:true},
+    {name:"PlayerSix", bounce:40, noBounce:45, consistency:35, cam:40, active:false},
+    {name:"PlayerSeven", bounce:90, noBounce:92, consistency:95, cam:93, active:true},
+    {name:"PlayerEight", bounce:80, noBounce:82, consistency:85, cam:80, active:true},
+    {name:"PlayerNine", bounce:25, noBounce:20, consistency:25, cam:30, active:false},
+    {name:"PlayerTen", bounce:98, noBounce:95, consistency:97, cam:99, active:true},
+    {name:"PlayerEleven", bounce:65, noBounce:62, consistency:60, cam:68, active:true},
+    {name:"PlayerTwelve", bounce:72, noBounce:75, consistency:70, cam:76, active:false},
 ];
 
-const categories=["Members","Staff","VIP","Other"];
+const perPage = 8;
+let currentPage = 1;
 
-let people=JSON.parse(localStorage.getItem(STORAGE)||"[]");
-let selected="Overall";
-let statusFilter="All";
-let currentPage=1;
-let loggedIn=false;
-const perPage=10;
-
-// Demo login only. Replace with server-side authentication
-// before publishing a real administrator panel.
-const DEMO_PASSWORD="CHANGE_ME";
-
-function tier(score){
- return tiers.find(t=>score>=t.min&&score<=t.max)?.name||"F";
+function getOverall(p) {
+    return Math.round(
+        (p.bounce + p.noBounce + p.consistency + p.cam) / 4
+    );
 }
 
-function page(name){
- ["ranking","tiers","admin"].forEach(id=>
-  document.getElementById(id).classList.toggle("hidden",id!==name)
- );
+function getTier(score) {
+    if(score === 100) return "Z";
+    if(score >= 95) return "SS";
+    if(score >= 90) return "S";
+    if(score >= 80) return "A";
+    if(score >= 70) return "B";
+    if(score >= 50) return "C";
+    if(score >= 30) return "D";
+    return "F";
 }
 
-function save(){
- localStorage.setItem(STORAGE,JSON.stringify(people));
+function render() {
+    const search = document
+        .getElementById("search")
+        .value.toLowerCase();
+
+    const filtered = players
+        .map(p => ({...p, overall:getOverall(p)}))
+        .filter(p => p.name.toLowerCase().includes(search))
+        .sort((a,b) => b.overall - a.overall);
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+
+    if(currentPage > totalPages) currentPage = totalPages;
+
+    const start = (currentPage - 1) * perPage;
+    const visible = filtered.slice(start, start + perPage);
+
+    const tbody = document.getElementById("players");
+
+    if(visible.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="9" class="empty">
+                    Runner not found 😅<br><br>
+                    No one by that name is on the leaderboard.
+                </td>
+            </tr>
+        `;
+    } else {
+        tbody.innerHTML = visible.map((p,i) => {
+            const tier = getTier(p.overall);
+
+            return `
+                <tr>
+                    <td>${start + i + 1}</td>
+                    <td class="player">${escapeHTML(p.name)}</td>
+                    <td>${p.bounce}</td>
+                    <td>${p.noBounce}</td>
+                    <td>${p.consistency}</td>
+                    <td>${p.cam}</td>
+                    <td class="score">${p.overall}</td>
+                    <td class="${p.active ? 'active':'inactive'}">
+                        ${p.active ? '● Active':'● Inactive'}
+                    </td>
+                    <td>
+                        <span class="badge ${tier}">
+                            ${tier}
+                        </span>
+                    </td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+    document.getElementById("page").textContent =
+        `Page ${currentPage} of ${totalPages}`;
+
+    document.getElementById("prev").disabled =
+        currentPage === 1;
+
+    document.getElementById("next").disabled =
+        currentPage === totalPages;
 }
 
-function render(){
- document.getElementById("overall").textContent=people.length;
- const box=document.getElementById("categories");
- box.innerHTML="";
-
- const all={Overall:people.length};
- categories.forEach(c=>all[c]=people.filter(p=>p.category===c).length);
-
- ["Overall",...categories].forEach(c=>{
-  const btn=document.createElement("button");
-  btn.className="card"+(selected===c?" active":"");
-  btn.innerHTML="<b>"+c+"</b><strong>"+all[c]+"</strong>";
-  btn.onclick=()=>{selected=c;currentPage=1;render()};
-  box.appendChild(btn);
- });
-
- renderTable();
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        '"':'&quot;',
+        "'":'&#39;'
+    })[char]);
 }
 
-function setStatus(value,button){
- statusFilter=value;
- currentPage=1;
- document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- renderTable();
-}
+document.getElementById("search").addEventListener("input", () => {
+    currentPage = 1;
+    render();
+});
 
-function renderTable(){
- const search=document.getElementById("search").value.toLowerCase();
- let filtered=people.filter(p=>{
-  const categoryOK=selected==="Overall"||p.category===selected;
-  const statusOK=statusFilter==="All"||p.status===statusFilter;
-  return categoryOK&&statusOK&&p.name.toLowerCase().includes(search);
- });
+document.getElementById("prev").addEventListener("click", () => {
+    if(currentPage > 1) {
+        currentPage--;
+        render();
+    }
+});
 
- filtered.sort((a,b)=>b.score-a.score);
+document.getElementById("next").addEventListener("click", () => {
+    currentPage++;
+    render();
+});
 
- const pages=Math.max(1,Math.ceil(filtered.length/perPage));
- currentPage=Math.min(currentPage,pages);
- const start=(currentPage-1)*perPage;
- const rows=filtered.slice(start,start+perPage);
-
- const tbody=document.getElementById("players");
- tbody.innerHTML="";
-
- rows.forEach((p,i)=>{
-  const tr=document.createElement("tr");
-  const values=[
-   start+i+1,p.name,p.category,p.score,tier(p.score),p.status
-  ];
-  values.forEach((v,j)=>{
-   const td=document.createElement("td");
-   td.textContent=v;
-   if(j===4){
-    const badge=document.createElement("span");
-    badge.className="tier";
-    badge.textContent=v;
-    td.textContent="";
-    td.appendChild(badge);
-   }
-   if(j===5)td.className=p.status==="Active"?"status-active":"status-inactive";
-   tr.appendChild(td);
-  });
-  tbody.appendChild(tr);
- });
-
- const pagination=document.getElementById("pagination");
- pagination.innerHTML="";
- for(let i=1;i<=pages;i++){
-  const b=document.createElement("button");
-  b.textContent=i;
-  b.onclick=()=>{currentPage=i;renderTable()};
-  pagination.appendChild(b);
- }
-}
-
-function renderTiers(){
- const box=document.getElementById("tierList");
- box.innerHTML="";
- tiers.forEach(t=>{
-  const div=document.createElement("div");
-  div.className="person";
-  div.innerHTML="<b>"+t.name+"</b><span>"+t.min+" - "+t.max+"</span>";
-  box.appendChild(div);
- });
-}
-
-function login(){
- const pass=document.getElementById("adminPassword").value;
- if(pass!==DEMO_PASSWORD){
-  document.getElementById("message").textContent="Access denied!";
-  return;
- }
- loggedIn=true;
- document.getElementById("controls").classList.remove("hidden");
- document.getElementById("message").textContent="Welcome, "+ADMIN_NAME;
-}
-
-function logout(){
- loggedIn=false;
- document.getElementById("controls").classList.add("hidden");
- document.getElementById("adminPassword").value="";
-}
-
-function addPlayer(){
- if(!loggedIn)return;
-
- const name=document.getElementById("playerName").value.trim();
- const score=Number(document.getElementById("score").value);
- const category=document.getElementById("category").value;
- const status=document.getElementById("playerStatus").value;
-
- if(!name||name.length>20||!Number.isInteger(score)||score<0||score>100){
-  document.getElementById("message").textContent="Enter a valid name and score (0-100).";
-  return;
- }
-
- if(people.some(p=>p.name.toLowerCase()===name.toLowerCase())){
-  document.getElementById("message").textContent="Player already exists!";
-  return;
- }
-
- people.push({name,score,category,status});
- save();
- document.getElementById("message").textContent="Player added!";
- document.getElementById("playerName").value="";
- document.getElementById("score").value="";
- render();
-}
-
-renderTiers();
 render();
+
 </script>
 </body>
 </html>

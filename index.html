@@ -1,23 +1,30 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Community Tiers</title>
+<title>TTTiers — Leaderboard</title>
 
 <style>
+:root {
+    --bg: #090d16;
+    --panel: #111827;
+    --line: #263449;
+    --text: #edf2fb;
+    --muted: #91a0b7;
+    --accent: #818cf8;
+}
+
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    background: #080b12;
-    color: #f1f5f9;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
     font-family: Arial, sans-serif;
-    padding: 35px 7%;
+    padding: 35px 5%;
 }
 
 .container {
@@ -25,92 +32,77 @@ body {
     margin: auto;
 }
 
-.header {
+header {
     margin-bottom: 30px;
 }
 
-.header small {
-    color: #818cf8;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
 h1 {
-    font-size: 38px;
-    margin: 12px 0;
+    font-size: 40px;
+    margin-bottom: 5px;
 }
 
 .subtitle {
-    color: #94a3b8;
-    font-size: 14px;
-}
-
-.status-dot {
-    color: #22c55e;
+    color: var(--muted);
 }
 
 .tiers {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    grid-template-columns: repeat(8, 1fr);
     gap: 10px;
-    margin: 30px 0;
+    margin: 25px 0;
 }
 
 .tier {
-    padding: 16px 8px;
-    text-align: center;
-    background: #111827;
-    border: 1px solid #263244;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 15px 5px;
     border-radius: 10px;
+    text-align: center;
 }
 
 .tier strong {
     display: block;
-    font-size: 23px;
-    margin-bottom: 5px;
+    font-size: 25px;
 }
 
-.tier span {
-    font-size: 12px;
-    color: #94a3b8;
+.tier small {
+    color: var(--muted);
 }
 
-.F { color: #64748b; }
-.D { color: #60a5fa; }
-.C { color: #34d399; }
-.B { color: #a3e635; }
-.A { color: #facc15; }
-.S { color: #fb923c; }
-.SS { color: #f472b6; }
-.Z { color: #c084fc; }
+.F {color:#94a3b8}
+.D {color:#60a5fa}
+.C {color:#34d399}
+.B {color:#a3e635}
+.A {color:#facc15}
+.S {color:#fb923c}
+.SS {color:#f472b6}
+.Z {color:#c084fc}
 
 .toolbar {
     display: flex;
-    gap: 12px;
-    margin-bottom: 20px;
+    gap: 10px;
+    margin-bottom: 18px;
     flex-wrap: wrap;
 }
 
-input {
-    flex: 1;
-    min-width: 200px;
-    background: #111827;
+input, select {
+    background: #0d1523;
+    border: 1px solid #34435b;
     color: white;
-    border: 1px solid #334155;
+    padding: 12px;
     border-radius: 8px;
-    padding: 13px;
-    outline: none;
 }
 
-input:focus {
-    border-color: #818cf8;
+#search {
+    flex: 1;
+    min-width: 180px;
 }
 
 button {
     background: #6366f1;
     color: white;
     border: none;
-    padding: 12px 18px;
+    padding: 11px 16px;
     border-radius: 8px;
     cursor: pointer;
 }
@@ -119,39 +111,37 @@ button:hover {
     background: #4f46e5;
 }
 
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
 .table-wrap {
     overflow-x: auto;
-    background: #111827;
-    border: 1px solid #263244;
-    border-radius: 12px;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 750px;
+    min-width: 850px;
 }
 
 th {
-    color: #94a3b8;
+    background: #172235;
+    color: var(--muted);
+    padding: 15px;
     text-align: left;
-    font-size: 12px;
-    padding: 17px 14px;
-    background: #151e2e;
 }
 
 td {
-    padding: 17px 14px;
-    border-top: 1px solid #263244;
-    font-size: 14px;
+    padding: 15px;
+    border-top: 1px solid var(--line);
 }
 
 tr:hover td {
-    background: #192437;
-}
-
-.player {
-    font-weight: bold;
+    background: #1a2639;
 }
 
 .score {
@@ -162,7 +152,7 @@ tr:hover td {
 .badge {
     padding: 5px 10px;
     border-radius: 6px;
-    background: #202b40;
+    background: #253249;
     font-weight: bold;
 }
 
@@ -171,7 +161,20 @@ tr:hover td {
 }
 
 .inactive {
-    color: #f87171;
+    color: #fb7185;
+}
+
+.actions {
+    display: flex;
+    gap: 5px;
+}
+
+.actions button {
+    padding: 6px 9px;
+}
+
+.delete {
+    background: #9f354b;
 }
 
 .pagination {
@@ -179,13 +182,7 @@ tr:hover td {
     justify-content: center;
     align-items: center;
     gap: 15px;
-    margin-top: 25px;
-    color: #94a3b8;
-}
-
-.pagination button {
-    background: #1e293b;
-    border: 1px solid #334155;
+    padding: 20px;
 }
 
 .pagination button:disabled {
@@ -193,118 +190,167 @@ tr:hover td {
     cursor: not-allowed;
 }
 
-.empty {
-    text-align: center;
-    padding: 35px;
-    color: #94a3b8;
-}
-
 footer {
-    margin-top: 35px;
     text-align: center;
-    color: #475569;
-    font-size: 12px;
+    color: #64748b;
+    padding: 25px;
 }
 
-@media(max-width:600px) {
-    body {
-        padding: 25px 15px;
+dialog {
+    background: #111827;
+    color: white;
+    border: 1px solid #34435b;
+    border-radius: 12px;
+    padding: 20px;
+    width: min(420px, 90%);
+}
+
+dialog::backdrop {
+    background: #000b;
+}
+
+form {
+    display: grid;
+    gap: 12px;
+}
+
+form input, form select {
+    width: 100%;
+}
+
+@media(max-width:700px) {
+    .tiers {
+        grid-template-columns: repeat(4,1fr);
     }
 
     h1 {
-        font-size: 29px;
+        font-size: 30px;
     }
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
-    <div class="header">
-        <small>TOP COMMUNITY RANKINGS</small>
-        <h1>Community Leaderboard</h1>
-        <p class="subtitle">
-            Ranked by Bounce, No Bounce, Consistency & Camera Control.
-            <span class="status-dot"> ● Active</span>
-            <span style="color:#f87171"> ● Inactive</span>
-        </p>
-    </div>
+<header>
+    <h1>TTTiers <span style="color:#818cf8">.</span></h1>
+    <p class="subtitle">Community Player Leaderboard</p>
+</header>
 
-    <div class="tiers">
-        <div class="tier"><strong class="F">F</strong><span>0–29</span></div>
-        <div class="tier"><strong class="D">D</strong><span>30–49</span></div>
-        <div class="tier"><strong class="C">C</strong><span>50–69</span></div>
-        <div class="tier"><strong class="B">B</strong><span>70–79</span></div>
-        <div class="tier"><strong class="A">A</strong><span>80–89</span></div>
-        <div class="tier"><strong class="S">S</strong><span>90–94</span></div>
-        <div class="tier"><strong class="SS">SS</strong><span>95–99</span></div>
-        <div class="tier"><strong class="Z">Z</strong><span>100</span></div>
-    </div>
+<div class="tiers">
+    <div class="tier"><strong class="F">F</strong><small>0–29</small></div>
+    <div class="tier"><strong class="D">D</strong><small>30–49</small></div>
+    <div class="tier"><strong class="C">C</strong><small>50–69</small></div>
+    <div class="tier"><strong class="B">B</strong><small>70–79</small></div>
+    <div class="tier"><strong class="A">A</strong><small>80–89</small></div>
+    <div class="tier"><strong class="S">S</strong><small>90–94</small></div>
+    <div class="tier"><strong class="SS">SS</strong><small>95–99</small></div>
+    <div class="tier"><strong class="Z">Z</strong><small>100</small></div>
+</div>
 
-    <div class="toolbar">
-        <input
-            id="search"
-            type="text"
-            placeholder="Search player name..."
-        >
-    </div>
+<div class="toolbar">
+    <input id="search" placeholder="Search player...">
 
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>#</th>
-                    <th>Player</th>
-                    <th>Bounce</th>
-                    <th>No Bounce</th>
-                    <th>Consist.</th>
-                    <th>Cam</th>
-                    <th>Overall</th>
-                    <th>Status</th>
-                    <th>Tier</th>
-                </tr>
-            </thead>
-            <tbody id="players"></tbody>
-        </table>
-    </div>
+    <select id="filter">
+        <option value="">All tiers</option>
+        <option>F</option>
+        <option>D</option>
+        <option>C</option>
+        <option>B</option>
+        <option>A</option>
+        <option>S</option>
+        <option>SS</option>
+        <option>Z</option>
+    </select>
 
-    <div class="pagination">
-        <button id="prev">← Prev</button>
-        <span id="page">Page 1</span>
-        <button id="next">Next →</button>
-    </div>
+    <button onclick="openForm()">+ Add player</button>
+</div>
 
-    <footer>
-        COMMUNITY TIER LIST • 2026
-    </footer>
+<div class="panel">
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+    <th>#</th>
+    <th>Player</th>
+    <th>Bounce</th>
+    <th>No Bounce</th>
+    <th>Consistency</th>
+    <th>Camera</th>
+    <th>Overall</th>
+    <th>Status</th>
+    <th>Tier</th>
+    <th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="players"></tbody>
+</table>
+</div>
+
+<div class="pagination">
+    <button id="prev" onclick="changePage(-1)">← Prev</button>
+    <span id="page">1 / 1</span>
+    <button id="next" onclick="changePage(1)">Next →</button>
+</div>
 
 </div>
 
+<footer>TTTIERS COMMUNITY LEADERBOARD</footer>
+
+</div>
+
+<dialog id="modal">
+<form id="playerForm">
+
+<h2 id="modalTitle">Add player</h2>
+
+<input type="hidden" id="playerId">
+
+<input id="name" placeholder="Player name" maxlength="32" required>
+
+<label>Bounce</label>
+<input id="bounce" type="number" min="0" max="100" value="50" required>
+
+<label>No Bounce</label>
+<input id="noBounce" type="number" min="0" max="100" value="50" required>
+
+<label>Consistency</label>
+<input id="consistency" type="number" min="0" max="100" value="50" required>
+
+<label>Camera</label>
+<input id="camera" type="number" min="0" max="100" value="50" required>
+
+<label>Status</label>
+<select id="status">
+    <option value="active">Active</option>
+    <option value="inactive">Inactive</option>
+</select>
+
+<button type="submit">Save player</button>
+<button type="button" onclick="modal.close()">Cancel</button>
+
+</form>
+</dialog>
+
 <script>
 
-// PLAYER DATA
-const players = [
-    {name:"PlayerOne", bounce:95, noBounce:90, consistency:92, cam:96, active:true},
-    {name:"PlayerTwo", bounce:85, noBounce:88, consistency:90, cam:80, active:true},
-    {name:"PlayerThree", bounce:75, noBounce:70, consistency:78, cam:80, active:false},
-    {name:"PlayerFour", bounce:100, noBounce:100, consistency:100, cam:100, active:true},
-    {name:"PlayerFive", bounce:55, noBounce:60, consistency:65, cam:50, active:true},
-    {name:"PlayerSix", bounce:40, noBounce:45, consistency:35, cam:40, active:false},
-    {name:"PlayerSeven", bounce:90, noBounce:92, consistency:95, cam:93, active:true},
-    {name:"PlayerEight", bounce:80, noBounce:82, consistency:85, cam:80, active:true},
-    {name:"PlayerNine", bounce:25, noBounce:20, consistency:25, cam:30, active:false},
-    {name:"PlayerTen", bounce:98, noBounce:95, consistency:97, cam:99, active:true},
-    {name:"PlayerEleven", bounce:65, noBounce:62, consistency:60, cam:68, active:true},
-    {name:"PlayerTwelve", bounce:72, noBounce:75, consistency:70, cam:76, active:false},
-];
+const STORAGE = "tttiers_players";
 
-const perPage = 8;
+let players = JSON.parse(localStorage.getItem(STORAGE) || "[]");
 let currentPage = 1;
+const perPage = 10;
 
-function getOverall(p) {
+function save() {
+    localStorage.setItem(STORAGE, JSON.stringify(players));
+}
+
+function overall(p) {
     return Math.round(
-        (p.bounce + p.noBounce + p.consistency + p.cam) / 4
+        (p.bounce + p.noBounce + p.consistency + p.camera) / 4
     );
 }
 
@@ -319,78 +365,156 @@ function getTier(score) {
     return "F";
 }
 
-function render() {
-    const search = document
-        .getElementById("search")
-        .value.toLowerCase();
-
-    const filtered = players
-        .map(p => ({...p, overall:getOverall(p)}))
-        .filter(p => p.name.toLowerCase().includes(search))
-        .sort((a,b) => b.overall - a.overall);
-
-    const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
-
-    if(currentPage > totalPages) currentPage = totalPages;
-
-    const start = (currentPage - 1) * perPage;
-    const visible = filtered.slice(start, start + perPage);
-
-    const tbody = document.getElementById("players");
-
-    if(visible.length === 0) {
-        tbody.innerHTML = `
-            <tr>
-                <td colspan="9" class="empty">
-                    Runner not found 😅<br><br>
-                    No one by that name is on the leaderboard.
-                </td>
-            </tr>
-        `;
-    } else {
-        tbody.innerHTML = visible.map((p,i) => {
-            const tier = getTier(p.overall);
-
-            return `
-                <tr>
-                    <td>${start + i + 1}</td>
-                    <td class="player">${escapeHTML(p.name)}</td>
-                    <td>${p.bounce}</td>
-                    <td>${p.noBounce}</td>
-                    <td>${p.consistency}</td>
-                    <td>${p.cam}</td>
-                    <td class="score">${p.overall}</td>
-                    <td class="${p.active ? 'active':'inactive'}">
-                        ${p.active ? '● Active':'● Inactive'}
-                    </td>
-                    <td>
-                        <span class="badge ${tier}">
-                            ${tier}
-                        </span>
-                    </td>
-                </tr>
-            `;
-        }).join("");
-    }
-
-    document.getElementById("page").textContent =
-        `Page ${currentPage} of ${totalPages}`;
-
-    document.getElementById("prev").disabled =
-        currentPage === 1;
-
-    document.getElementById("next").disabled =
-        currentPage === totalPages;
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, c => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[c]);
 }
 
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-        '&':'&amp;',
-        '<':'&lt;',
-        '>':'&gt;',
-        '"':'&quot;',
-        "'":'&#39;'
-    })[char]);
+function render() {
+
+    const query = document.getElementById("search").value.toLowerCase();
+    const filter = document.getElementById("filter").value;
+
+    let filtered = players
+        .map(p => ({...p, score:overall(p)}))
+        .filter(p =>
+            p.name.toLowerCase().includes(query) &&
+            (!filter || getTier(p.score) === filter)
+        )
+        .sort((a,b) => b.score-a.score);
+
+    const pages = Math.max(1, Math.ceil(filtered.length/perPage));
+
+    currentPage = Math.min(currentPage,pages);
+
+    const start = (currentPage-1)*perPage;
+
+    const visible = filtered.slice(start,start+perPage);
+
+    document.getElementById("players").innerHTML =
+        visible.length ? visible.map((p,i) => {
+
+            const tier = getTier(p.score);
+
+            return `
+            <tr>
+                <td>${start+i+1}</td>
+                <td><b>${escapeHTML(p.name)}</b></td>
+                <td>${p.bounce}</td>
+                <td>${p.noBounce}</td>
+                <td>${p.consistency}</td>
+                <td>${p.camera}</td>
+                <td class="score">${p.score}</td>
+                <td class="${p.status}">
+                    ● ${p.status}
+                </td>
+                <td>
+                    <span class="badge ${tier}">${tier}</span>
+                </td>
+                <td>
+                    <div class="actions">
+                        <button onclick="editPlayer('${p.id}')">Edit</button>
+                        <button class="delete" onclick="deletePlayer('${p.id}')">Delete</button>
+                    </div>
+                </td>
+            </tr>
+            `;
+        }).join("") :
+        `<tr><td colspan="10" style="text-align:center;padding:35px">
+        No players found.
+        </td></tr>`;
+
+    document.getElementById("page").textContent =
+        `${currentPage} / ${pages}`;
+
+    document.getElementById("prev").disabled = currentPage <= 1;
+    document.getElementById("next").disabled = currentPage >= pages;
+}
+
+function openForm(player=null) {
+
+    document.getElementById("playerForm").reset();
+
+    document.getElementById("playerId").value = player ? player.id : "";
+
+    document.getElementById("modalTitle").textContent =
+        player ? "Edit player" : "Add player";
+
+    document.getElementById("name").value =
+        player ? player.name : "";
+
+    ["bounce","noBounce","consistency","camera"].forEach(key => {
+        document.getElementById(key).value =
+            player ? player[key] : 50;
+    });
+
+    document.getElementById("status").value =
+        player ? player.status : "active";
+
+    document.getElementById("modal").showModal();
+}
+
+function editPlayer(id) {
+    const player = players.find(p => p.id === id);
+    if(player) openForm(player);
+}
+
+function deletePlayer(id) {
+
+    const player = players.find(p => p.id === id);
+
+    if(!player) return;
+
+    if(confirm("Delete " + player.name + "?")) {
+        players = players.filter(p => p.id !== id);
+        save();
+        render();
+    }
+}
+
+document.getElementById("playerForm").addEventListener("submit", e => {
+
+    e.preventDefault();
+
+    const id = document.getElementById("playerId").value;
+
+    const player = {
+        id: id || crypto.randomUUID(),
+        name: document.getElementById("name").value.trim(),
+        bounce: Number(document.getElementById("bounce").value),
+        noBounce: Number(document.getElementById("noBounce").value),
+        consistency: Number(document.getElementById("consistency").value),
+        camera: Number(document.getElementById("camera").value),
+        status: document.getElementById("status").value
+    };
+
+    if(!player.name) return;
+
+    if(Object.values(player).some(v =>
+        ["bounce","noBounce","consistency","camera"].includes(v) ? false : false
+    )) {}
+
+    if(id) {
+        const index = players.findIndex(p => p.id === id);
+        if(index !== -1) players[index] = player;
+    } else {
+        players.push(player);
+    }
+
+    save();
+    currentPage = 1;
+    render();
+    document.getElementById("modal").close();
+});
+
+function changePage(amount) {
+    currentPage += amount;
+    render();
 }
 
 document.getElementById("search").addEventListener("input", () => {
@@ -398,15 +522,8 @@ document.getElementById("search").addEventListener("input", () => {
     render();
 });
 
-document.getElementById("prev").addEventListener("click", () => {
-    if(currentPage > 1) {
-        currentPage--;
-        render();
-    }
-});
-
-document.getElementById("next").addEventListener("click", () => {
-    currentPage++;
+document.getElementById("filter").addEventListener("change", () => {
+    currentPage = 1;
     render();
 });
 

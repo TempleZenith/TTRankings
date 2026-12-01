@@ -1,108 +1,69 @@
-html = r'''<!DOCTYPE html>
-<html lang="cs">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TTTiers — Roblox Speedrunner Rankings</title>
-<style>
-*{box-sizing:border-box} :root{--bg:#070914;--panel:#0b0e1e;--line:#252943;--muted:#75809f;--text:#e9edff;--green:#29d1a5}
-body{margin:0;background:#070914;color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
-body:before{content:"";position:fixed;inset:-10%;z-index:-2;background:radial-gradient(ellipse at 12% 20%,#29205f 0,transparent 35%),radial-gradient(ellipse at 85% 40%,#102d35 0,transparent 35%),radial-gradient(ellipse at 50% 100%,#321b35 0,transparent 45%),#070914;animation:lava 18s infinite alternate}
-body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(2px 2px at 10% 20%,#fff8 50%,transparent),radial-gradient(2px 2px at 70% 40%,#fff7 50%,transparent),radial-gradient(1px 1px at 40% 80%,#fff9 50%,transparent);background-size:230px 190px}
-@keyframes lava{to{filter:hue-rotate(15deg);transform:scale(1.08)}}
-button,input,select{font:inherit}button{cursor:pointer}.nav{min-height:74px;padding:12px max(calc((100% - 1320px)/2),4%);background:#080918ed;border-bottom:1px solid #ffffff17;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,#a855f7,#24d6aa);display:grid;place-items:center;font-weight:900;box-shadow:0 0 25px #a855f755}.brand b{font-size:21px}.brand small{display:block;color:#747b9c;font-size:10px;letter-spacing:2px;margin-top:3px}
-.nav-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{padding:10px 13px;background:#111426;border:1px solid #343953;border-radius:9px;color:#dce1ff;font-size:11px;font-weight:bold}.btn:hover,.btn.active{border-color:#2ed4a7;color:#40e0b5}
-main{width:min(1320px,96%);margin:auto}.hero{text-align:center;padding:47px 10px 20px}.tag{display:inline-block;padding:8px 17px;border-radius:30px;border:1px solid #9c68d877;background:#40245a44;color:#d1b7ff;font-size:11px;letter-spacing:2px;font-weight:bold}
-h1{font-size:clamp(38px,6vw,70px);margin:17px 0;letter-spacing:-2px}h1 span{color:#2bd2a7}.desc{color:#8589a9;font-size:13px;line-height:1.8}
-.ranks{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:23px 0}.rank{padding:6px 11px;border:1px solid currentColor;border-radius:6px;background:#111322bb;font-size:10px;font-weight:bold}
-.F{color:#ff7373}.D{color:#ffad59}.C{color:#f5dc57}.B{color:#70aaff}.A{color:#50d9b0}.S{color:#e9a34b}.SS{color:#c6a9ff}.Z{color:#f47ac5}
-.search{margin:18px 0 15px}.search input{width:100%;padding:15px 17px;background:#0b0d1bcc;border:1px solid #302f4b;border-radius:11px;color:white;outline:none}.search input:focus{border-color:#2ed4a7}
-.panel{background:#080b19ef;border:1px solid #292b46;border-radius:16px;overflow:hidden}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:separate;border-spacing:0 7px;min-width:1050px;padding:0 8px}th{padding:15px 10px;text-align:center;background:#111426;color:#777e9f;font-size:10px;letter-spacing:1px}th:nth-child(2){text-align:left}td{padding:14px 10px;text-align:center;border-top:1px solid #25283e;border-bottom:1px solid #25283e;font-size:13px;background:#0b0e1bcf}td:first-child{border-left:1px solid #25283e;border-radius:10px 0 0 10px}td:last-child{border-right:1px solid #25283e;border-radius:0 10px 10px 0}tbody tr{cursor:pointer}tbody tr:hover td{filter:brightness(1.25)}
-.player-cell{text-align:left;min-width:220px}.player-flex{display:flex;align-items:center;gap:11px}.avatar{width:42px;height:42px;border-radius:50%;border:2px solid #526d8c;background:linear-gradient(135deg,#37335d,#163e4d);display:grid;place-items:center;font-weight:bold;flex-shrink:0;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.player-name{font-weight:bold;font-size:13px}.player-info{font-size:10px;color:#717894;margin-top:5px}.region{display:inline-block;padding:3px 6px;background:#153c3a;color:#53d9bd;border-radius:4px;margin-right:5px;font-size:9px}.score{font-weight:900;color:#32d6a5;font-size:16px}.score small{display:block;color:#646b8a;font-size:9px;margin-top:3px}.pill{display:inline-block;padding:4px 8px;border-radius:5px;background:#27243b;font-size:10px;font-weight:bold}.status-active{color:#5ce59b}.status-inactive{color:#fb7185}.small-btn{padding:7px 10px;background:#1a1b31;border:1px solid #393650;color:white;border-radius:6px;font-size:10px}.position{width:35px;height:35px;display:inline-grid;place-items:center;border-radius:10px;background:#191d31;font-weight:bold;color:#aab5e8}
-tbody tr.top1 td{background:linear-gradient(100deg,rgba(218,169,48,.17),rgba(20,19,29,.96),rgba(218,169,48,.07));border-top:1px solid #d6a63c88;border-bottom:1px solid #d6a63c88;box-shadow:0 0 17px #e6b43b12}
-tbody tr.top1 td:first-child{border-left:1px solid #e7b943;box-shadow:inset 4px 0 0 #e7b943,0 0 18px #e6b43b18}
-tbody tr.top1 .position{background:linear-gradient(135deg,#72551d,#302514);color:#ffe18a;border:1px solid #d6a63c;box-shadow:0 0 18px #e6b43b66}
-tbody tr.top1 .avatar{border:2px solid #e8bd4d;box-shadow:0 0 13px #e8bd4d77}
-tbody tr.top2 td{background:linear-gradient(100deg,rgba(170,185,205,.14),rgba(15,18,30,.97),rgba(170,185,205,.05));border-top:1px solid #b9c9dd66;border-bottom:1px solid #b9c9dd66}
-tbody tr.top2 td:first-child{border-left:1px solid #b9c9dd;box-shadow:inset 4px 0 0 #aebdce}
-tbody tr.top2 .position{background:#283344;color:#e0e9f5;border:1px solid #aebdce}
-tbody tr.top2 .avatar{border:2px solid #b9c9dd;box-shadow:0 0 13px #b9c9dd66}
-tbody tr.top3 td{background:linear-gradient(100deg,rgba(190,112,62,.16),rgba(20,17,25,.97),rgba(190,112,62,.05));border-top:1px solid #c7865666;border-bottom:1px solid #c7865666}
-tbody tr.top3 td:first-child{border-left:1px solid #c78656;box-shadow:inset 4px 0 0 #bd7849}
-tbody tr.top3 .position{background:#38271e;color:#e9ad7d;border:1px solid #bd7849}
-tbody tr.top3 .avatar{border:2px solid #c78656;box-shadow:0 0 13px #c7865677}
-tbody tr.top1:hover td,tbody tr.top2:hover td,tbody tr.top3:hover td{filter:brightness(1.3);transition:.2s}
-.bottom{display:flex;justify-content:space-between;align-items:center;padding:15px;color:#8586a8;font-size:12px}.bottom button{padding:8px 13px;border:1px solid #393650;background:#1a1b31;color:white;border-radius:7px}.bottom button:disabled{opacity:.3}
-footer{text-align:center;color:#626581;padding:30px;font-size:11px}
-.overlay{display:none;position:fixed;inset:0;z-index:20;background:#000b;align-items:center;justify-content:center;padding:15px;backdrop-filter:blur(7px)}.overlay.show{display:flex}.modal{width:min(440px,100%);background:#080a19;border:1px solid #292b4b;border-radius:21px;padding:22px;max-height:90vh;overflow:auto;box-shadow:0 20px 80px #000b}
-.modal label{display:block;margin:11px 0 5px;color:#a6a8c3;font-size:12px}.modal input,.modal select{width:100%;padding:11px;background:#090d1a;color:white;border:1px solid #393751;border-radius:7px}.modal-actions{display:flex;gap:8px;margin-top:17px}.modal-actions button{flex:1;padding:12px;border:0;border-radius:8px;background:#168d76;color:white;font-weight:bold}.modal-actions .secondary{background:#22223a;color:#9da5c7}
-.profile{text-align:center;width:min(370px,100%);padding:24px 22px}.profile-avatar{width:70px;height:70px;margin:2px auto 15px;border-radius:50%;border:2px solid #35d7b1;box-shadow:0 0 20px #2dd8ad55;overflow:hidden;display:grid;place-items:center;font-weight:bold;background:#222440}.profile-avatar img{width:100%;height:100%;object-fit:cover}.profile-name{font-size:16px;font-weight:bold}.profile-display{font-size:12px;color:#777f9e;margin:8px 0}.profile-tags{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:15px 0}.profile-tag{padding:6px 10px;border-radius:6px;background:#161a30;color:#a6b0d0;font-size:10px;border:1px solid #282d49}.profile-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.profile-links a{text-decoration:none;color:#8490bc;background:#0b0d1c;border:1px solid #222642;border-radius:10px;padding:11px;font-size:12px}.stat-line{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #202440;border-radius:9px;margin:6px 0;background:#0a0c1b}.stat-line span:first-child{font-size:11px;letter-spacing:1px;color:#777fa9;font-weight:bold}.stat-line strong{font-size:16px}.stat-line.overall{border-color:#246b60;background:#0b211f}.stat-line.overall span:first-child,.stat-line.overall strong{color:#36d4ac}.profile-actions{display:flex;gap:8px;margin-top:13px}.profile-actions button{flex:1;padding:12px 7px;border:1px solid #393650;border-radius:10px;background:#17172c;color:white;font-weight:bold}.profile-actions .compare-btn{background:#1b1732;border-color:#554276;color:#d1bcff}
-.view-modal{width:min(440px,100%);padding:14px}.view-option{width:100%;display:flex;align-items:center;gap:13px;padding:13px 15px;margin-bottom:8px;text-align:left;border:1px solid #20243e;background:#090c1c;color:#dbe2ff;border-radius:13px}.view-option.selected{background:#0d282b;border-color:#159b82}.view-icon{width:40px;height:40px;border-radius:10px;background:#171c32;display:grid;place-items:center;font-size:17px;flex-shrink:0}.view-option b{display:block;font-size:13px}.view-option small{display:block;color:#65759f;margin-top:5px;font-size:11px}.apply-view{width:100%;padding:14px;border:0;border-radius:10px;background:#29cda4;color:#06251f;font-weight:bold;margin-top:5px}.view-separator{border:0;border-top:1px solid #20243e;margin:13px 0}
-.stat-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px 0}.stat-tab{background:#101629;border:1px solid #27324a;border-radius:10px;padding:11px 17px;color:#8da0c0;font-size:11px;font-weight:bold}.stat-tab.active{background:#193345;border-color:#4b91a9;color:#d4edff}.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(230px,1fr));gap:2px;border:1px solid #28354b;border-radius:16px;overflow:hidden;background:#28354b}.stat-column{background:#09111e;min-width:0}.stat-head{padding:17px 15px;border-top:3px solid #d5b13a;background:#101b2a}.stat-head h3{margin:0;font-size:14px;color:#e3c04b}.stat-head p{font-size:10px;color:#7184a5;margin:6px 0 0}.stat-player{width:100%;display:flex;align-items:center;gap:9px;padding:13px 10px;background:#09111e;border:0;border-top:1px solid #1b2b3d;color:white;text-align:left}.stat-player:hover{background:#132034}.stat-number{width:30px;height:30px;flex-shrink:0;display:grid;place-items:center;background:#162337;border-radius:8px;color:#8ba3c5;font-size:11px}.stat-avatar{width:35px;height:35px;border-radius:50%;border:2px solid #40556f;background:#243451;display:grid;place-items:center;overflow:hidden;flex-shrink:0;font-size:11px}.stat-avatar img{width:100%;height:100%;object-fit:cover}.stat-player-name{flex:1;min-width:0}.stat-player-name b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}.stat-player-name small{display:block;color:#7483a0;font-size:9px;margin-top:4px}.stat-points{font-size:14px;font-weight:bold;color:#d8b94f}
-@media(max-width:1050px){.stat-grid{grid-template-columns:repeat(2,minmax(230px,1fr))}}@media(max-width:560px){.nav{justify-content:center}.nav-actions{justify-content:center}.stat-grid{grid-template-columns:1fr}.hero{padding-top:30px}}
-</style></head>
-<body>
-<nav class="nav"><div class="brand"><div class="logo">TT</div><div><b>TTTiers</b><small>SPEEDRUN RANKINGS</small></div></div>
-<div class="nav-actions"><button class="btn" id="performance">⚡ Performance Mode　Off</button><button class="btn" id="compare">◈ Compare</button><button class="btn" id="view">☰ View　All Players</button><button class="btn active" id="leaderboard">☷ Leaderboard</button><button class="btn" id="activeOnly">● Active Only</button></div></nav>
-<main><section class="hero"><div class="tag">TOP COMMUNITY RANKINGS</div><h1>Roblox <span>Speedrunners</span></h1><p class="desc">Ranked by Bounce, No Bounce, Consistency & Camera Control.<br>🟢 Active · 🔴 Inactive</p></section>
-<div class="ranks"><span class="rank F">F · 0–29</span><span class="rank D">D · 30–49</span><span class="rank C">C · 50–69</span><span class="rank B">B · 70–79</span><span class="rank A">A · 80–89</span><span class="rank S">S · 90–94</span><span class="rank SS">SS · 95–99</span><span class="rank Z">Z · 100</span><span class="rank" style="color:#50d98c">● Active</span><span class="rank" style="color:#fb7185">● Inactive</span></div>
-<div id="normalView"><div class="search"><input id="search" placeholder="⌕  Search runner name..."></div><div class="panel"><div class="table-scroll"><table><thead><tr><th>#</th><th>PLAYER</th><th>BOUNCE</th><th>NO BOUNCE</th><th>CONSIST.</th><th>CAM</th><th>OVERALL</th><th>STATUS</th><th>TIER</th></tr></thead><tbody id="players"></tbody></table></div><div class="bottom"><span id="count">0 players</span><div><button id="prev">←</button> <span id="page">1 / 1</span> <button id="next">→</button></div></div></div></div>
-<div id="statsView" style="display:none"><div class="stat-tabs"><button class="stat-tab active" data-stat="all">🏆 All Stats</button><button class="stat-tab" data-stat="bounce">🟡 Bounce</button><button class="stat-tab" data-stat="consistency">🟢 Consistency</button><button class="stat-tab" data-stat="camera">🟠 Cam Control</button><button class="stat-tab" data-stat="noBounce">🟣 No Bounce</button></div><div id="statGrid" class="stat-grid"></div></div>
-<div style="text-align:center;margin:20px"><button class="small-btn" onclick="openEditor()">＋ Add Player</button> <button class="small-btn" onclick="exportData()">↓ Export JSON</button> <button class="small-btn" onclick="$('importFile').click()">↑ Import JSON</button> <button class="small-btn" onclick="resetDemo()">Reset Demo</button><input id="importFile" type="file" accept=".json" hidden></div>
-</main><footer>TTTIERS · ROBLOX SPEEDRUNNERS · COMMUNITY RANKINGS</footer>
-<div class="overlay" id="profileOverlay"><div class="modal profile"><div id="profileContent"></div></div></div>
-<div class="overlay" id="viewOverlay"><div class="modal view-modal"><div style="padding:8px 8px 14px"><b style="font-size:17px">Choose View</b><span style="float:right;cursor:pointer;color:#777" onclick="closeView()">✕</span></div>
-<button class="view-option selected" data-view="all"><span class="view-icon">🏆</span><span><b>All Players</b><small>Everyone ranked by overall score</small></span></button>
-<button class="view-option" data-view="pc"><span class="view-icon">🖥️</span><span><b>PC Only</b><small>Desktop / keyboard players only</small></span></button>
-<button class="view-option" data-view="mobile"><span class="view-icon">📱</span><span><b>Mobile Only</b><small>Touchscreen players only</small></span></button><hr class="view-separator">
-<button class="view-option" data-view="active"><span class="view-icon">🟢</span><span><b>Active Only</b><small>Players still running time trials</small></span></button>
-<button class="view-option" data-view="inactive"><span class="view-icon">🔴</span><span><b>Inactive Only</b><small>Players who have stopped</small></span></button><hr class="view-separator">
-<button class="view-option" data-view="region"><span class="view-icon">🌍</span><span><b>Region</b><small>Filter by player region</small></span></button>
-<button class="view-option" data-view="stats"><span class="view-icon">📊</span><span><b>Stat Rankings</b><small>Top players per individual stat</small></span></button>
-<div id="regionChoice" style="display:none;padding:8px"><label>Choose region</label><select id="regionFilter"><option value="EU">Europe (EU)</option><option value="NA">North America (NA)</option><option value="AS">Asia (AS)</option><option value="SA">South America (SA)</option><option value="OC">Oceania (OC)</option></select></div><button class="apply-view" onclick="applyView()">Apply View</button></div></div>
-<div class="overlay" id="editorOverlay"><div class="modal"><h2 id="editorTitle">Add Player</h2><input id="editId" type="hidden">
-<label>Roblox username</label><input id="name" maxlength="32" placeholder="Username"><label>Display name</label><input id="display" maxlength="32" placeholder="Display name"><label>Avatar image URL</label><input id="avatar" placeholder="https://..."><label>Region</label><select id="region"><option>EU</option><option>NA</option><option>AS</option><option>SA</option><option>OC</option></select><label>Device</label><select id="device"><option value="PC">PC</option><option value="Mobile">Mobile</option></select><label>Roblox profile URL</label><input id="roblox" placeholder="https://www.roblox.com/users/..."><label>YouTube URL</label><input id="youtube" placeholder="https://youtube.com/@..."><label>Bounce</label><input id="bounce" type="number" min="0" max="100" value="90"><label>No Bounce</label><input id="noBounce" type="number" min="0" max="100" value="90"><label>Consistency</label><input id="consistency" type="number" min="0" max="100" value="90"><label>Camera Control</label><input id="camera" type="number" min="0" max="100" value="90"><label>Status</label><select id="status"><option value="active">Active</option><option value="inactive">Inactive</option></select><div class="modal-actions"><button onclick="savePlayer()">SAVE</button><button class="secondary" onclick="closeEditor()">CANCEL</button></div></div></div>
-<script>
-const KEY="tttiers_final_players", $=id=>document.getElementById(id);
-const demo=[["DD3985666","lamsosigma","OC","PC",100,98,96,97,"inactive"],["jorma28","Space_Walrus1562","EU","PC",99,99,94,96,"inactive"],["imverygodatobbies","Egg2","NA","PC",97,100,90,100,"inactive"],["imranZXD","imranZXD","EU","PC",98,100,92,93,"active"],["RainbowTexturePack","RainbowTexturePack","NA","PC",98,98,87,99,"inactive"],["SanderKingOfRoblox","Sander","EU","PC",97,98,88,98,"active"],["Larcanic","authwaghhshdbhiophdu","EU","PC",97,99,87,95,"inactive"],["ThePersonYouMetNow","chill","NA","Mobile",98,97,86,91,"active"],["ILLUMINIZE","Egg1","EU","PC",96,88,88,95,"active"],["ecotism","eco","NA","PC",95,97,90,96,"active"],["90gdan","bogdan","EU","Mobile",95,96,88,94,"active"],["1panjm1","Random","NA","PC",94,96,89,96,"active"]];
-function uid(){return crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random())}
-function defaultPlayers(){return demo.map(x=>({id:uid(),name:x[0],display:x[1],region:x[2],device:x[3],bounce:x[4],noBounce:x[5],consistency:x[6],camera:x[7],status:x[8],avatar:"",roblox:"",youtube:""}))}
-function load(){try{let d=localStorage.getItem(KEY);return d===null?defaultPlayers():JSON.parse(d)}catch(e){return defaultPlayers()}}
-let players=load(),page=1,pageSize=10,currentView="all",pendingView="all",region="EU",compareMode=false,compared=[],statMode="all",performance=false;
-function save(){localStorage.setItem(KEY,JSON.stringify(players))}function total(p){return p.bounce+p.noBounce+p.consistency+p.camera}
-function tier(n){if(n>=100)return"Z";if(n>=95)return"SS";if(n>=90)return"S";if(n>=80)return"A";if(n>=70)return"B";if(n>=50)return"C";if(n>=30)return"D";return"F"}
-function overallTier(n){if(n>=400)return"Z";if(n>=380)return"SS";if(n>=360)return"S";if(n>=320)return"A";if(n>=280)return"B";if(n>=200)return"C";if(n>=120)return"D";return"F"}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function avatarHTML(p,small=false){let cls=small?"stat-avatar":"avatar",fallback=esc((p.name||"??").slice(0,2).toUpperCase());return `<div class="${cls}">${p.avatar?`<img src="${esc(p.avatar)}" onerror="this.remove();this.parentElement.textContent='${fallback}'">`:fallback}</div>`}
-function filtered(){let q=$("search").value.toLowerCase().trim();return players.filter(p=>{if(q&&!p.name.toLowerCase().includes(q)&&!(p.display||"").toLowerCase().includes(q))return false;if(currentView==="pc"&&p.device!=="PC")return false;if(currentView==="mobile"&&p.device!=="Mobile")return false;if(currentView==="active"&&p.status!=="active")return false;if(currentView==="inactive"&&p.status!=="inactive")return false;if(currentView==="region"&&p.region!==region)return false;return true})}
-function render(){ $("normalView").style.display=currentView==="stats"?"none":"block";$("statsView").style.display=currentView==="stats"?"block":"none";$("view").textContent="☰ View　"+({all:"All Players",pc:"PC Only",mobile:"Mobile Only",active:"Active Only",inactive:"Inactive Only",region:"Region: "+region,stats:"Stat Rankings"}[currentView]);if(currentView==="stats"){renderStats();return}
-let list=filtered().sort((a,b)=>total(b)-total(a)).slice(0,100);if(compareMode)list=list.filter(p=>compared.includes(p.id));let pages=Math.max(1,Math.ceil(list.length/pageSize));page=Math.min(page,pages);let start=(page-1)*pageSize;
-$("players").innerHTML=list.slice(start,start+pageSize).map((p,i)=>{let pos=start+i+1;return `<tr class="${pos<=3?"top"+pos:""}" onclick="openProfile('${p.id}')"><td><span class="position">${pos}</span></td><td class="player-cell"><div class="player-flex">${avatarHTML(p)}<div><div class="player-name">${esc(p.display||p.name)}</div><div class="player-info"><span class="region">${esc(p.region)}</span>${p.device==="PC"?"▣":"📱"}　@${esc(p.name)}</div></div></div></td>${["bounce","noBounce","consistency","camera"].map(k=>`<td><b>${p[k]}</b><br><span class="pill ${tier(p[k])}">${tier(p[k])}</span></td>`).join("")}<td class="score">${total(p)}<small>/400</small></td><td class="${p.status==="active"?"status-active":"status-inactive"}"><span class="pill">${p.status==="active"?"● Active":"● Inactive"}</span></td><td><span class="pill ${overallTier(total(p))}">${overallTier(total(p))}</span></td></tr>`}).join("")||`<tr><td colspan="9" style="padding:40px;color:#8990ad">No players found</td></tr>`;
-$("count").textContent=`${list.length} / 100 players`;$("page").textContent=page+" / "+pages;$("prev").disabled=page===1;$("next").disabled=page===pages}
-$("prev").onclick=()=>{page--;render()};$("next").onclick=()=>{page++;render()};$("search").oninput=()=>{page=1;render()};
-function openProfile(id){let p=players.find(x=>x.id===id);if(!p)return;let pos=[...players].sort((a,b)=>total(b)-total(a)).findIndex(x=>x.id===id)+1;
-$("profileContent").innerHTML=`<div style="text-align:left;color:#7681a5;font-size:12px">#${pos}</div><div class="profile-avatar">${p.avatar?`<img src="${esc(p.avatar)}" onerror="this.remove()">`:esc(p.name.slice(0,2).toUpperCase())}</div><div class="profile-name">@${esc(p.name)}</div><div class="profile-display">(${esc(p.display||p.name)})</div><div class="profile-tags"><span class="profile-tag">${esc(p.region==="EU"?"EUROPE":p.region)}</span><span class="profile-tag">${esc(p.device)}</span><span class="profile-tag">${overallTier(total(p))} TIER</span><span class="profile-tag" style="color:${p.status==="active"?"#4de5a0":"#fa7185"}">● ${p.status.toUpperCase()}</span></div><div class="profile-links"><a target="_blank" rel="noopener" href="${esc(p.roblox||"https://www.roblox.com/search/users?keyword="+encodeURIComponent(p.name))}">▣ Roblox</a><a target="_blank" rel="noopener" href="${esc(p.youtube||"https://www.youtube.com/results?search_query="+encodeURIComponent(p.name))}">▶ YouTube</a></div>${[["BOUNCE",p.bounce],["NO BOUNCE",p.noBounce],["CONSISTENCY",p.consistency],["CAMERA CONTROL",p.camera]].map(x=>`<div class="stat-line"><span>${x[0]}</span><strong>${x[1]} <small style="font-size:10px;color:#69728e">/ 100</small></strong></div>`).join("")}<div class="stat-line overall"><span>OVERALL</span><strong>${total(p)} <small style="font-size:10px;color:#699b94">/ 400</small></strong></div><div class="profile-actions"><button class="compare-btn" onclick="toggleCompare('${p.id}');closeProfile()">⚔ Compare</button><button onclick="editPlayer('${p.id}')">✎ Edit</button><button onclick="closeProfile()">Close</button></div>`;$("profileOverlay").classList.add("show")}
-function closeProfile(){$("profileOverlay").classList.remove("show")}
-function toggleCompare(id){if(compared.includes(id))compared=compared.filter(x=>x!==id);else if(compared.length<4)compared.push(id);else return alert("Maximum 4 players");compareMode=true;$("compare").classList.add("active");render()}
-$("compare").onclick=()=>{compareMode=!compareMode;$("compare").classList.toggle("active",compareMode);page=1;render()};
-function renderStats(){let cols=[["bounce","Bounce","Ball control & bounce skill","B"],["consistency","Consistency","Reliability across runs","C"],["camera","Cam Control","Camera movement mastery","CM"],["noBounce","No Bounce","Performance without bounce","NB"]],chosen=statMode==="all"?cols:cols.filter(x=>x[0]===statMode);$("statGrid").style.gridTemplateColumns=`repeat(${chosen.length},minmax(230px,1fr))`;$("statGrid").innerHTML=chosen.map(c=>{let sorted=[...players].filter(p=>currentView==="active"?p.status==="active":currentView==="inactive"?p.status==="inactive":currentView==="pc"?p.device==="PC":currentView==="mobile"?p.device==="Mobile":currentView==="region"?p.region===region:true).sort((a,b)=>b[c[0]]-a[c[0]]).slice(0,100);return `<section class="stat-column"><div class="stat-head"><h3>${c[3]}　${c[1]}</h3><p>${c[2]}</p></div>${sorted.map((p,i)=>`<button class="stat-player" onclick="openProfile('${p.id}')"><span class="stat-number">${i+1}</span>${avatarHTML(p,true)}<span class="stat-player-name"><b>@${esc(p.name)}</b><small>(${esc(p.display||p.name)})</small></span><span class="stat-points">${p[c[0]]}</span><span class="pill ${tier(p[c[0]])}">${tier(p[c[0]])}</span></button>`).join("")}</section>`}).join("")}
-document.querySelectorAll(".stat-tab").forEach(b=>b.onclick=()=>{statMode=b.dataset.stat;document.querySelectorAll(".stat-tab").forEach(x=>x.classList.toggle("active",x===b));renderStats()});
-$("view").onclick=()=>{pendingView=currentView;$("regionChoice").style.display=pendingView==="region"?"block":"none";document.querySelectorAll(".view-option").forEach(b=>b.classList.toggle("selected",b.dataset.view===pendingView));$("viewOverlay").classList.add("show")};
-document.querySelectorAll(".view-option").forEach(b=>b.onclick=()=>{pendingView=b.dataset.view;document.querySelectorAll(".view-option").forEach(x=>x.classList.toggle("selected",x===b));$("regionChoice").style.display=pendingView==="region"?"block":"none"});
-function closeView(){$("viewOverlay").classList.remove("show")}function applyView(){currentView=pendingView;region=$("regionFilter").value;page=1;closeView();render()}
-$("leaderboard").onclick=()=>{currentView="all";compareMode=false;compared=[];$("compare").classList.remove("active");page=1;render()};
-$("activeOnly").onclick=()=>{currentView=currentView==="active"?"all":"active";page=1;render()};
-$("performance").onclick=()=>{performance=!performance;$("performance").textContent="⚡ Performance Mode　"+(performance?"On":"Off");document.body.style.animation=performance?"none":""};
-function openEditor(p=null){$("editorOverlay").classList.add("show");$("editorTitle").textContent=p?"Edit Player":"Add Player";$("editId").value=p?p.id:"";["name","display","avatar","region","device","roblox","youtube","bounce","noBounce","consistency","camera","status"].forEach(k=>{$(k).value=p?(p[k]??""):(k==="region"?"EU":k==="device"?"PC":k==="status"?"active":["bounce","noBounce","consistency","camera"].includes(k)?90:"")})}
-function closeEditor(){$("editorOverlay").classList.remove("show")}function editPlayer(id){let p=players.find(x=>x.id===id);closeProfile();openEditor(p)}
-function savePlayer(){let name=$("name").value.trim();if(!name)return alert("Enter username");let values={};for(let k of ["bounce","noBounce","consistency","camera"]){let n=Number($(k).value);if(!Number.isInteger(n)||n<0||n>100)return alert("Stats must be 0–100");values[k]=n}let data={name,display:$("display").value.trim(),avatar:$("avatar").value.trim(),region:$("region").value,device:$("device").value,roblox:$("roblox").value.trim(),youtube:$("youtube").value.trim(),...values,status:$("status").value};let id=$("editId").value;if(id){let p=players.find(x=>x.id===id);if(p)Object.assign(p,data)}else players.push({id:uid(),...data});save();closeEditor();render()}
-function exportData(){let blob=new Blob([JSON.stringify(players,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="tttiers-players.json";a.click();URL.revokeObjectURL(url)}
-$("importFile").onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let d=JSON.parse(await file.text());if(!Array.isArray(d))throw Error();players=d.map(p=>({id:uid(),name:String(p.name||"Runner"),display:String(p.display||""),avatar:String(p.avatar||""),region:p.region||"EU",device:p.device||"PC",roblox:p.roblox||"",youtube:p.youtube||"",bounce:clamp(p.bounce),noBounce:clamp(p.noBounce),consistency:clamp(p.consistency),camera:clamp(p.camera),status:p.status==="active"?"active":"inactive"}));save();render();alert("Players imported!")}catch(e){alert("Invalid JSON file")}e.target.value=""};
-function clamp(n){return Math.max(0,Math.min(100,Number(n)||0))}
-function resetDemo(){if(!confirm("Replace all players with demo players?"))return;players=defaultPlayers();save();render()}
-$("profileOverlay").onclick=e=>{if(e.target===$("profileOverlay"))closeProfile()};$("editorOverlay").onclick=e=>{if(e.target===$("editorOverlay"))closeEditor()};$("viewOverlay").onclick=e=>{if(e.target===$("viewOverlay"))closeView()};render();
-</script></body></html>'''
-path = "/mnt/data/tttiers.html"
-with open(path, "w", encoding="utf-8") as f:
-    f.write(html)
-print(path)
+from pathlib import Path
+
+p = Path("/mnt/data/tttiers.html")
+s = p.read_text(encoding="utf-8")
+
+s = s.replace(
+'<button class="btn" id="compare">◈ Compare</button>',
+'<button class="btn" id="adminbtn">♛ Admin</button><button class="btn" id="compare">◈ Compare</button>'
+)
+
+s = s.replace(
+'<div class="tools"><button class="small" onclick="editor()">＋ Add Player</button> <button class="small" onclick="exportJSON()">↓ Export JSON</button>',
+'<div class="tools"><button class="small" id="addplayer" style="display:none" onclick="editor()">＋ Add Player</button> <button class="small" onclick="exportJSON()">↓ Export JSON</button>'
+)
+
+s = s.replace(
+'<div class="overlay" id="profile"><div class="modal profile" id="profilebody"></div></div>',
+'''<div class="overlay" id="profile"><div class="modal profile" id="profilebody"></div></div>
+<div class="overlay" id="adminlogin"><div class="modal admin-glass">
+<h2>♛ Admin access</h2><p class="muted">Přístup pro správce TempleZenith</p>
+<label>Admin username</label><input id="adminname" placeholder="TempleZenith" autocomplete="off">
+<div class="modal-actions"><button onclick="unlockAdmin()">Pokračovat</button><button class="secondary" onclick="$('adminlogin').classList.remove('show')">Zavřít</button></div>
+<p class="admin-note">Poznámka: Toto je pouze klientské ověření v HTML souboru, ne bezpečné přihlášení pro veřejný web.</p>
+</div></div>
+<div class="overlay" id="adminpanel"><div class="modal admin-glass">
+<h2>♛ TempleZenith — Admin panel</h2><p class="muted">Správa hráčů a statistik</p>
+<div class="statline"><span>ADMIN</span><b>TempleZenith</b></div>
+<div class="modal-actions"><button onclick="editor();$('adminpanel').classList.remove('show')">＋ Přidat hráče</button><button class="secondary" onclick="adminLogout()">Odhlásit</button></div>
+<p class="admin-note">Panel má 50% průhlednost. Mazání hráčů je dostupné také přímo v žebříčku.</p>
+</div></div>'''
+)
+
+s = s.replace(
+'.bottom{display:flex;justify-content:space-between;',
+'.admin-glass{background:rgba(8,10,25,.5);backdrop-filter:blur(16px);border-color:rgba(65,215,181,.55)}.admin-note{font-size:10px;line-height:1.5;color:#8e96b8;margin-top:16px}.delete-player{margin-left:7px;padding:4px 7px;border:1px solid #8e3b58;background:#381626;color:#ff9bb2;border-radius:5px;font-size:10px}.bottom{display:flex;justify-content:space-between;'
+)
+
+# Add admin-aware action controls to each leaderboard row.
+s = s.replace(
+'<td><span class="pill ${overall(total(p))}">${overall(total(p))}</span></td></tr>',
+'<td><span class="pill ${overall(total(p))}">${overall(total(p))}</span>${adminMode?`<button class="delete-player" onclick="event.stopPropagation();deletePlayer(\\'${p.id}\\')">Smazat</button>`:""}</td></tr>'
+)
+
+# Only show editing controls to admin.
+s = s.replace(
+'<button onclick="editPlayer(\\'${id}\\')">Edit</button>',
+'${adminMode?`<button onclick="editPlayer(\\'${id}\\')">Edit</button><button class="secondary" onclick="deletePlayer(\\'${id}\\')">Smazat</button>`:""}'
+)
+
+# Add admin mode logic before initial render.
+s = s.replace(
+'$("profile").onclick=e=>{if(e.target===$("profile"))closeProfile()};',
+'''let adminMode=false;
+$("adminbtn").onclick=()=>{if(adminMode){$("adminpanel").classList.add("show");return}$("adminlogin").classList.add("show");$("adminname").value=""};
+function unlockAdmin(){if($("adminname").value.trim().toLowerCase()!=="templezenith"){alert("Nesprávné admin jméno.");return}adminMode=true;$("adminlogin").classList.remove("show");$("adminpanel").classList.add("show");$("adminbtn").classList.add("active");$("addplayer").style.display="inline-block";render()}
+function adminLogout(){adminMode=false;$("adminpanel").classList.remove("show");$("adminbtn").classList.remove("active");$("addplayer").style.display="none";render()}
+function deletePlayer(id){if(!adminMode)return alert("Tato funkce je pouze pro admina.");let p=players.find(x=>x.id===id);if(!p)return;if(confirm("Opravdu smazat hráče "+p.name+"?")){players=players.filter(x=>x.id!==id);chosen=chosen.filter(x=>x!==id);save();closeProfile();render()}}
+$("profile").onclick=e=>{if(e.target===$("profile"))closeProfile()};'''
+)
+
+# Ensure the add player control is not available before admin mode.
+s = s.replace(
+'function editor(p){$("editbox").classList.add("show");',
+'function editor(p){if(!adminMode)return alert("Přidávání hráčů je pouze pro admina TempleZenith.");$("editbox").classList.add("show");'
+)
+
+out = Path("/mnt/data/tttiers_admin.html")
+out.write_text(s, encoding="utf-8")
+print("Upravený HTML soubor je připraven.")

@@ -3,179 +3,550 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>People Database</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TTRanking | Lava Edition</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
+:root {
+  --bg: #090707;
+  --panel: #171110;
+  --panel2: #211512;
+  --orange: #ff7200;
+  --gold: #ffae21;
+  --red: #d82c13;
+  --text: #fff4eb;
+  --muted: #a99a92;
+}
+
+* { box-sizing: border-box; }
+
 body {
-    background:#0b0e14;
-    color:white;
-    font-family:Arial,sans-serif;
-    padding:25px;
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 0%, #62200d 0%, transparent 48%),
+    radial-gradient(ellipse at 0% 100%, #591507 0%, transparent 35%),
+    linear-gradient(135deg,#090707,#160b08 55%,#090707);
 }
-.container {max-width:650px;margin:auto}
-h1{text-align:center;letter-spacing:3px}
-.overall,.result,.admin {
-    background:#171d29;
-    padding:22px;
-    border-radius:12px;
-    margin:20px 0;
-    text-align:center;
+
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .16;
+  background-image:
+    radial-gradient(#ff7b20 1px, transparent 1px);
+  background-size: 45px 45px;
 }
-.overall h2,.result h2 {font-size:42px}
+
+header {
+  position: relative;
+  border-bottom: 1px solid #85330e;
+  background: #100b09eF;
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.logo span { color: var(--orange); }
+
+nav { display: flex; gap: 10px; }
+
+nav button {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #c5b8b1;
+  padding: 12px 19px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+nav button.active,
+nav button:hover {
+  background: var(--orange);
+  color: #160900;
+  font-weight: bold;
+}
+
+main {
+  width: min(1100px, 92%);
+  margin: 38px auto;
+  position: relative;
+}
+
+.hero {
+  text-align: center;
+  padding: 40px 20px;
+  border: 1px solid var(--orange);
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse at 50% 120%, #a6380d55, transparent 65%),
+    linear-gradient(120deg,#1d100d,#100b09,#24100b);
+  box-shadow: 0 0 30px #f4511020, inset 0 0 35px #f4511010;
+}
+
+.hero-label {
+  color: var(--gold);
+  font-weight: 800;
+  letter-spacing: 3px;
+  font-size: 19px;
+}
+
+.hero-number {
+  font-size: clamp(60px,10vw,90px);
+  font-weight: 900;
+  margin: 8px 0;
+  text-shadow: 0 0 24px #ff5b1c66;
+}
+
+.hero small { color: var(--muted); }
+
+.section-title {
+  margin: 34px 0 16px;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
 .categories {
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:12px;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 14px;
 }
-button,input,select {
-    padding:14px;
-    border:0;
-    border-radius:8px;
-    width:100%;
-    box-sizing:border-box;
-}
+
 .category {
-    background:#202b3d;
-    color:white;
-    cursor:pointer;
+  background: linear-gradient(145deg,#241511,#120d0b);
+  color: var(--text);
+  border: 1px solid #63321e;
+  border-bottom: 4px solid var(--orange);
+  border-radius: 13px;
+  padding: 24px 12px;
+  cursor: pointer;
+  transition: .2s;
 }
-.category.active {background:#3478e5}
-input,select {
-    background:#252e3d;
-    color:white;
-    margin:6px 0;
+
+.category:hover,
+.category.active {
+  border-color: var(--gold);
+  background: linear-gradient(145deg,#48200e,#20100b);
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px #ff650033;
 }
-.add {background:#3478e5;color:white;cursor:pointer}
-#status {color:#8dbaff}
+
+.category h3 { margin: 0 0 12px; }
+.category .number { font-size: 34px; font-weight: 900; }
+.category .symbol { font-size: 24px; color: var(--orange); }
+
+.selected {
+  margin-top: 20px;
+  background: var(--panel);
+  border: 1px solid #62331e;
+  border-radius: 12px;
+  padding: 23px;
+  text-align: center;
+}
+
+.selected h2 { font-size: 40px; margin: 8px; }
+.selected p { color: var(--gold); letter-spacing: 2px; }
+
+.people-list {
+  margin-top: 15px;
+  display: grid;
+  gap: 8px;
+}
+
+.person {
+  padding: 13px 16px;
+  background: #211511;
+  border: 1px solid #44251a;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tag {
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.admin {
+  margin-top: 35px;
+  padding: 25px;
+  background: linear-gradient(145deg,#1d110e,#100b09);
+  border: 1px solid #9a431b;
+  border-radius: 15px;
+  box-shadow: 0 0 25px #ff5b1010;
+}
+
+.admin h2 { color: var(--gold); }
+
+.admin input,
+.admin select {
+  width: 100%;
+  padding: 14px;
+  margin: 7px 0;
+  color: white;
+  background: #100b09;
+  border: 1px solid #65402f;
+  border-radius: 8px;
+  outline: none;
+}
+
+.admin input:focus,
+.admin select:focus { border-color: var(--orange); }
+
+.action {
+  background: linear-gradient(90deg,#ff6500,#ff9b13);
+  border: 0;
+  color: #190900;
+  font-weight: 900;
+  cursor: pointer;
+  padding: 14px;
+  border-radius: 8px;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.action:hover { filter: brightness(1.15); }
+
+.secondary {
+  background: #392018;
+  color: white;
+  border: 1px solid #8a421e;
+}
+
+#status {
+  color: var(--gold);
+  min-height: 20px;
+  font-size: 14px;
+}
+
+.hidden { display: none !important; }
+
+footer {
+  text-align: center;
+  color: #76665e;
+  padding: 30px;
+}
+
+@media(max-width:700px) {
+  .categories { grid-template-columns: repeat(2,1fr); }
+  header { justify-content: center; }
+  nav { width: 100%; justify-content: center; }
+}
+
+@media(max-width:380px) {
+  .categories { grid-template-columns: 1fr 1fr; }
+}
 </style>
 </head>
+
 <body>
-<div class="container">
-<h1>PEOPLE DATABASE</h1>
+<header>
+  <div class="logo">TT<span>Ranking</span></div>
+  <nav>
+    <button class="active" onclick="showPage('people',this)">People</button>
+    <button onclick="showPage('about',this)">About</button>
+  </nav>
+</header>
 
-<div class="overall">
-OVERALL
-<h2 id="overall">0</h2>
-</div>
+<main>
+<section id="peoplePage">
+  <div class="hero">
+    <div class="hero-label">🔥 OVERALL</div>
+    <div class="hero-number" id="overall">0</div>
+    <small>Total registered people</small>
+  </div>
 
-<div class="categories" id="categories"></div>
+  <h2 class="section-title">RANKING CATEGORIES</h2>
 
-<div class="result">
-<div id="selectedName">OVERALL</div>
-<h2 id="selectedCount">0</h2>
-</div>
+  <div class="categories" id="categories"></div>
 
-<div class="admin">
-<h2>ADMIN PANEL</h2>
-<input id="username" placeholder="Roblox username">
-<select id="category">
-<option>Members</option>
-<option>Staff</option>
-<option>VIP</option>
-<option>Other</option>
-</select>
-<button class="add" onclick="addPerson()">ADD PERSON</button>
-<p id="status"></p>
-</div>
-</div>
+  <div class="selected">
+    <p id="selectedName">OVERALL</p>
+    <h2 id="selectedCount">0</h2>
+    <div id="peopleList" class="people-list"></div>
+  </div>
+
+  <section class="admin">
+    <h2>🔥 TEMPLEZENITH · ADMIN PANEL</h2>
+
+    <div id="loginPanel">
+      <p>Admin sign in</p>
+      <input id="email" type="email" placeholder="Admin email">
+      <input id="password" type="password" placeholder="Admin password">
+      <button class="action" onclick="login()">ADMIN LOGIN</button>
+    </div>
+
+    <div id="adminControls" class="hidden">
+      <p>Logged in as administrator.</p>
+      <input id="username" placeholder="Roblox username">
+
+      <select id="newCategory">
+        <option value="Members">Members</option>
+        <option value="Staff">Staff</option>
+        <option value="VIP">VIP</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <button class="action" onclick="addPerson()">＋ ADD PERSON</button>
+      <button class="action secondary" onclick="logout()">LOG OUT</button>
+    </div>
+
+    <p id="status">Only authorized TempleZenith admin can add people.</p>
+  </section>
+</section>
+
+<section id="aboutPage" class="hidden">
+  <div class="admin">
+    <h1>ABOUT TTRanking</h1>
+    <p>A community ranking database with a molten lava theme.</p>
+    <p>Browse categories and discover registered people.</p>
+  </div>
+</section>
+</main>
+
+<footer>TTRanking · Lava Edition</footer>
 
 <script>
-const API = "/api";
+/*
+  SUPABASE CONFIGURATION
+  Replace these two values with your own Supabase project details.
+*/
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+
+const db = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
 
 const categoryNames = ["Members","Staff","VIP","Other"];
-let selected = "Overall";
+const symbols = {
+  Members: "♟",
+  Staff: "♛",
+  VIP: "◆",
+  Other: "★"
+};
+
 let people = [];
+let selected = "Overall";
+let isAdmin = false;
 
-async function loadPeople() {
-    try {
-        const response = await fetch(API + "/people");
-        if (!response.ok) throw new Error("Load failed");
+function showPage(page, button) {
+  document.getElementById("peoplePage").classList.toggle(
+    "hidden", page !== "people"
+  );
+  document.getElementById("aboutPage").classList.toggle(
+    "hidden", page !== "about"
+  );
 
-        const data = await response.json();
-        people = data.people || [];
-        render();
-    } catch(error) {
-        document.getElementById("status").textContent =
-            "Database connection error.";
-    }
+  document.querySelectorAll("nav button").forEach(b =>
+    b.classList.remove("active")
+  );
+  button.classList.add("active");
 }
 
 function render() {
-    document.getElementById("overall").textContent =
-        people.length;
+  const counts = {Overall: people.length};
 
-    const container = document.getElementById("categories");
-    container.innerHTML = "";
+  categoryNames.forEach(cat => {
+    counts[cat] = people.filter(p => p.category === cat).length;
+  });
 
-    const counts = {};
+  document.getElementById("overall").textContent = people.length;
 
-    categoryNames.forEach(cat => {
-        counts[cat] = people.filter(
-            p => p.category === cat
-        ).length;
-    });
+  const container = document.getElementById("categories");
+  container.innerHTML = "";
 
-    categoryNames.forEach(cat => {
-        const button = document.createElement("button");
-        button.className = "category" +
-            (selected === cat ? " active" : "");
+  categoryNames.forEach(cat => {
+    const button = document.createElement("button");
+    button.className = "category" + (selected === cat ? " active" : "");
 
-        button.textContent = cat + " (" + counts[cat] + ")";
+    const heading = document.createElement("h3");
+    heading.textContent = symbols[cat] + " " + cat;
 
-        button.onclick = () => {
-            selected = cat;
-            render();
-        };
+    const number = document.createElement("div");
+    number.className = "number";
+    number.textContent = counts[cat];
 
-        container.appendChild(button);
-    });
+    button.append(heading, number);
 
-    document.getElementById("selectedName").textContent =
-        selected.toUpperCase();
+    button.onclick = () => {
+      selected = cat;
+      render();
+    };
 
-    document.getElementById("selectedCount").textContent =
-        selected === "Overall"
-        ? people.length
-        : counts[selected];
+    container.appendChild(button);
+  });
+
+  document.getElementById("selectedName").textContent =
+    selected.toUpperCase();
+
+  const shown = selected === "Overall"
+    ? people
+    : people.filter(p => p.category === selected);
+
+  document.getElementById("selectedCount").textContent = shown.length;
+
+  const list = document.getElementById("peopleList");
+  list.innerHTML = "";
+
+  shown.forEach(person => {
+    const row = document.createElement("div");
+    row.className = "person";
+
+    const name = document.createElement("span");
+    name.textContent = person.username;
+
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = person.category;
+
+    row.append(name, tag);
+    list.appendChild(row);
+  });
+}
+
+async function loadPeople() {
+  const {data, error} = await db
+    .from("people")
+    .select("id, username, category")
+    .order("username");
+
+  if (error) {
+    document.getElementById("status").textContent =
+      "Database error: " + error.message;
+    return;
+  }
+
+  people = data || [];
+  render();
+}
+
+async function checkAdmin() {
+  const {data: {user}} = await db.auth.getUser();
+
+  if (!user) {
+    isAdmin = false;
+    updateAdminUI();
+    return;
+  }
+
+  const {data, error} = await db
+    .from("admins")
+    .select("user_id")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  isAdmin = !error && !!data;
+  updateAdminUI();
+
+  if (!isAdmin) {
+    document.getElementById("status").textContent =
+      "This account is not authorized as TempleZenith.";
+  }
+}
+
+function updateAdminUI() {
+  document.getElementById("loginPanel").classList.toggle(
+    "hidden", isAdmin
+  );
+  document.getElementById("adminControls").classList.toggle(
+    "hidden", !isAdmin
+  );
+}
+
+async function login() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const status = document.getElementById("status");
+  status.textContent = "Signing in...";
+
+  const {error} = await db.auth.signInWithPassword({
+    email, password
+  });
+
+  if (error) {
+    status.textContent = error.message;
+    return;
+  }
+
+  await checkAdmin();
+
+  if (isAdmin) {
+    status.textContent = "Welcome, TempleZenith!";
+  }
+}
+
+async function logout() {
+  await db.auth.signOut();
+  isAdmin = false;
+  updateAdminUI();
+  document.getElementById("status").textContent = "Logged out.";
 }
 
 async function addPerson() {
-    const username =
-        document.getElementById("username").value.trim();
+  if (!isAdmin) {
+    document.getElementById("status").textContent =
+      "Access denied!";
+    return;
+  }
 
-    const category =
-        document.getElementById("category").value;
+  const username = document.getElementById("username")
+    .value.trim();
 
-    const status = document.getElementById("status");
+  const category = document.getElementById("newCategory").value;
 
-    if (!username) {
-        status.textContent = "Enter username!";
-        return;
-    }
+  if (!username || username.length > 20) {
+    document.getElementById("status").textContent =
+      "Enter a valid username (1-20 characters).";
+    return;
+  }
 
-    status.textContent = "Adding...";
+  document.getElementById("status").textContent = "Adding person...";
 
-    try {
-        const response = await fetch(API + "/people", {
-            method:"POST",
-            headers:{"Content-Type":"application/json"},
-            body:JSON.stringify({username,category})
-        });
+  const {error} = await db.from("people").insert({
+    username,
+    category
+  });
 
-        const result = await response.json();
+  if (error) {
+    document.getElementById("status").textContent =
+      error.code === "23505"
+        ? "This person already exists!"
+        : error.message;
+    return;
+  }
 
-        if (!response.ok) throw new Error(result.error);
+  document.getElementById("username").value = "";
+  document.getElementById("status").textContent =
+    "Person successfully added!";
 
-        status.textContent = "Successfully added!";
-        document.getElementById("username").value = "";
-        await loadPeople();
-
-    } catch(error) {
-        status.textContent = error.message || "Error adding person.";
-    }
+  await loadPeople();
 }
 
+db.auth.onAuthStateChange(() => {
+  setTimeout(checkAdmin, 0);
+});
+
 loadPeople();
+checkAdmin();
 </script>
 </body>
 </html>

@@ -3,203 +3,101 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TTTiers | Roblox Speedrunners</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TTTiers - Roblox Speedrunners</title>
 <style>
 *{box-sizing:border-box}
-:root{
- --bg:#080811;--panel:#111322;--line:#29283e;
- --muted:#8586a8;--text:#f4f3ff;
-}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,sans-serif;overflow-x:hidden;
-}
-body:before{
- content:"";position:fixed;inset:0;z-index:-2;
- background:
- radial-gradient(ellipse at 15% 20%,#641b19 0,transparent 35%),
- radial-gradient(ellipse at 85% 30%,#79241a 0,transparent 32%),
- radial-gradient(ellipse at 50% 90%,#42131d 0,transparent 40%),
- #080811;
- animation:lava 12s ease-in-out infinite alternate;
-}
-body:after{
- content:"";position:fixed;inset:0;z-index:-1;
- background-image:
- radial-gradient(2px 2px at 10% 20%,#ffffff66 50%,transparent),
- radial-gradient(2px 2px at 80% 30%,#ffffff77 50%,transparent),
- radial-gradient(1px 1px at 40% 70%,#ffffff88 50%,transparent),
- radial-gradient(2px 2px at 65% 85%,#ffffff55 50%,transparent);
- background-size:240px 220px;
- pointer-events:none;
-}
-@keyframes lava{
- from{filter:hue-rotate(-8deg);transform:scale(1)}
- to{filter:hue-rotate(15deg);transform:scale(1.12)}
-}
+:root{--bg:#070914;--panel:#0c1020;--line:#282a43;--muted:#777d9e;--text:#f4f4ff;--green:#32d6a5}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+body:before{content:"";position:fixed;inset:-10%;z-index:-2;background:radial-gradient(ellipse at 15% 20%,#74251e 0,transparent 35%),radial-gradient(ellipse at 85% 30%,#56202c 0,transparent 35%),radial-gradient(ellipse at 50% 100%,#7c301c 0,transparent 40%),#080b19;animation:lava 14s infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(2px 2px at 15% 20%,#fff9 50%,transparent),radial-gradient(1px 1px at 70% 50%,#fff9 50%,transparent),radial-gradient(2px 2px at 40% 80%,#fff8 50%,transparent);background-size:190px 170px}
+@keyframes lava{to{filter:hue-rotate(25deg);transform:scale(1.1)}}
 button,input,select{font:inherit}
 button{cursor:pointer}
-.nav{
- min-height:85px;background:#090914ed;
- border-bottom:1px solid #ffffff15;
- display:flex;align-items:center;justify-content:space-between;
- padding:12px max(calc((100% - 1300px)/2),4%);
- gap:15px;flex-wrap:wrap;
-}
+.nav{min-height:82px;padding:12px max(calc((100% - 1350px)/2),3%);display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;background:#090a17ed;border-bottom:1px solid #ffffff19}
 .brand{display:flex;align-items:center;gap:12px}
-.logo{
- width:43px;height:43px;border-radius:13px;
- background:linear-gradient(135deg,#a855f7,#16c7a3);
- display:grid;place-items:center;font-weight:900;
- box-shadow:0 0 25px #a855f755;
-}
-.brand-name{font-size:21px;font-weight:900}
-.brand small{display:block;color:#777895;font-size:10px;letter-spacing:2px}
-.nav-actions{display:flex;gap:8px;flex-wrap:wrap}
-.nav button{
- background:#111526;border:1px solid #37334f;color:#ddd9ff;
- padding:11px 15px;border-radius:9px;font-size:12px;font-weight:bold;
-}
-.nav button.active{border-color:#32cda6;color:#48e0b7}
-.nav button:hover{background:#242039}
-main{width:min(1270px,94%);margin:auto}
-.hero{text-align:center;padding:48px 10px 24px}
-.tag{
- display:inline-block;padding:8px 17px;border-radius:30px;
- border:1px solid #a855f766;background:#411d3544;
- color:#d5b9ff;font-size:11px;letter-spacing:2px;font-weight:bold;
-}
-h1{font-size:clamp(38px,6vw,72px);margin:16px 0;letter-spacing:-2px}
-h1 span{
- background:linear-gradient(90deg,#ff784c,#ffbd55,#ff5c6e);
- -webkit-background-clip:text;color:transparent;
-}
-.description{color:#9999b8;font-size:14px;line-height:1.8}
-.ranks{
- display:flex;justify-content:center;gap:7px;flex-wrap:wrap;
- margin:22px 0 19px;
-}
-.rank{
- padding:6px 12px;border-radius:6px;font-size:11px;font-weight:bold;
- border:1px solid currentColor;background:#111322aa;
-}
-.F{color:#ff7373}.D{color:#ffad59}.C{color:#f5dc57}
-.B{color:#70aaff}.A{color:#50d9b0}.S{color:#e9a34b}
-.SS{color:#c6a9ff}.Z{color:#f47ac5}
-.search{
- margin:20px 0 15px;display:flex;gap:10px;
-}
-.search input{
- width:100%;padding:16px;background:#0d0e1bcc;
- border:1px solid #39334e;border-radius:12px;
- color:white;outline:none;
-}
-.search input:focus{border-color:#f87954}
-.panel{
- background:#0b0d19eF;border:1px solid #302c49;
- border-radius:17px;overflow:hidden;
- box-shadow:0 15px 70px #0007;
-}
+.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,#9b53ff,#24d9b0);display:grid;place-items:center;font-weight:900;box-shadow:0 0 24px #a855f766}
+.brand b{font-size:21px}.brand small{display:block;color:#777b9c;font-size:10px;letter-spacing:2px;margin-top:3px}
+.nav-actions{display:flex;gap:7px;flex-wrap:wrap}
+.btn{background:#121528;border:1px solid #353751;color:#dddfff;padding:10px 13px;border-radius:8px;font-size:11px;font-weight:bold}
+.btn:hover,.btn.selected{border-color:#35d5aa;color:#43e0b6}
+main{width:min(1280px,96%);margin:auto}
+.hero{text-align:center;padding:46px 10px 20px}
+.tag{display:inline-block;padding:8px 17px;border:1px solid #a855f777;background:#45205255;border-radius:30px;color:#d4b8ff;font-size:11px;letter-spacing:2px;font-weight:bold}
+h1{font-size:clamp(38px,6vw,70px);letter-spacing:-2px;margin:17px 0}
+h1 span{color:#32d6a5}
+.desc{color:#8186a8;font-size:13px;line-height:1.8}
+.ranks{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:23px 0}
+.rank{padding:6px 11px;border:1px solid currentColor;border-radius:6px;background:#111322bb;font-size:10px;font-weight:bold}
+.F{color:#ff7373}.D{color:#ffad59}.C{color:#f5dc57}.B{color:#70aaff}.A{color:#50d9b0}.S{color:#e9a34b}.SS{color:#c6a9ff}.Z{color:#f47ac5}
+.category-title{text-align:center;color:#b9b8d5;font-size:12px;letter-spacing:2px;margin:25px 0 10px}
+.categories{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.cat{padding:10px 17px;border-radius:8px;background:#111426;border:1px solid #36334e;color:#b7bad5;font-weight:bold;font-size:12px}
+.cat.active{background:#183c3b;border-color:#32d6a5;color:#48e4b7;box-shadow:0 0 18px #32d6a522}
+.search{margin:17px 0 14px}
+.search input{width:100%;padding:15px 17px;background:#0c0e1bcc;border:1px solid #33334e;border-radius:11px;color:white;outline:none}
+.search input:focus{border-color:#32d6a5}
+.panel{background:#080b19ed;border:1px solid #292a45;border-radius:16px;overflow:hidden;box-shadow:0 15px 60px #0007}
 .table-scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:950px}
-th{
- padding:17px 12px;text-align:center;
- color:#8584a9;font-size:10px;letter-spacing:1px;
- background:#121323;
-}
-td{
- padding:17px 12px;text-align:center;
- border-top:1px solid #29283e;font-size:13px;
-}
+table{width:100%;min-width:1050px;border-collapse:collapse}
+th{padding:15px 10px;text-align:center;background:#111426;color:#777b9f;font-size:10px;letter-spacing:1px}
+th:nth-child(2){text-align:left}
+td{padding:14px 10px;text-align:center;border-top:1px solid #24263d;font-size:13px}
 tbody tr:hover{background:#ffffff08}
-.player-cell{text-align:left;min-width:210px}
-.player-name{font-weight:bold;font-size:14px}
-.player-info{font-size:10px;color:#8586a8;margin-top:5px}
-.position{
- display:inline-grid;place-items:center;width:37px;height:37px;
- border-radius:10px;background:#27243b;font-weight:bold;
-}
-.score{color:#38d6ae;font-weight:900;font-size:16px}
-.pill{
- display:inline-block;padding:5px 9px;border-radius:6px;
- background:#28253d;font-size:10px;font-weight:bold;
-}
-.status-active{color:#4ade80}
-.status-inactive{color:#fb7185}
-.actions{display:flex;gap:5px;justify-content:center}
-.small-btn{
- border:1px solid #393650;background:#1a1930;
- color:white;border-radius:6px;padding:6px 8px;font-size:11px;
-}
-.small-btn:hover{background:#39314d}
-.bottom{
- display:flex;justify-content:space-between;align-items:center;
- padding:16px;color:#8586a8;font-size:12px;gap:10px;flex-wrap:wrap;
-}
-.bottom button{
- background:#211d36;color:white;border:1px solid #393650;
- border-radius:7px;padding:8px 12px;
-}
-.modal{
- display:none;position:fixed;inset:0;background:#000c;
- align-items:center;justify-content:center;z-index:10;padding:15px;
-}
-.modal-box{
- width:min(440px,100%);background:#151426;
- border:1px solid #554064;border-radius:15px;padding:22px;
-}
+tbody tr.top1{background:linear-gradient(90deg,#bd8b251c,transparent)}
+tbody tr.top2{background:linear-gradient(90deg,#aebac51c,transparent)}
+tbody tr.top3{background:linear-gradient(90deg,#bd68351c,transparent)}
+.position{width:38px;height:38px;display:inline-grid;place-items:center;border-radius:10px;background:#191d31;font-weight:bold;color:#aab5e8}
+.top1 .position{border:1px solid #c69b42;color:#ffd46b}
+.top2 .position{border:1px solid #aeb9ca}
+.top3 .position{border:1px solid #b87849}
+.player-cell{text-align:left;min-width:220px}
+.player-flex{display:flex;align-items:center;gap:11px}
+.avatar{width:42px;height:42px;border-radius:50%;border:2px solid #7660a5;background:linear-gradient(135deg,#59428d,#193e54);display:grid;place-items:center;font-weight:900;font-size:14px;flex-shrink:0}
+.player-name{font-weight:bold;font-size:13px}
+.player-info{font-size:10px;color:#717894;margin-top:5px}
+.region{display:inline-block;padding:3px 6px;background:#153c3a;color:#53d9bd;border-radius:4px;margin-right:5px;font-size:9px}
+.score{font-weight:900;color:#32d6a5;font-size:16px}
+.score small{display:block;color:#646b8a;font-size:9px;font-weight:normal;margin-top:3px}
+.pill{display:inline-block;padding:4px 8px;border-radius:5px;background:#27243b;font-size:10px;font-weight:bold}
+.status-active{color:#5ce59b}.status-inactive{color:#fb7185}
+.small-btn{padding:6px 8px;background:#1a1b31;border:1px solid #393650;color:white;border-radius:6px;font-size:10px}
+.bottom{display:flex;justify-content:space-between;align-items:center;padding:15px;color:#8586a8;font-size:12px;gap:10px;flex-wrap:wrap}
+.bottom button{padding:8px 13px;border:1px solid #393650;background:#1a1b31;color:white;border-radius:7px}
+.bottom button:disabled{opacity:.3}
+footer{text-align:center;color:#626581;padding:30px;font-size:11px}
+.modal{display:none;position:fixed;inset:0;z-index:10;background:#000d;align-items:center;justify-content:center;padding:15px}
+.modal-box{width:min(450px,100%);background:#151528;border:1px solid #51466a;border-radius:14px;padding:22px;max-height:90vh;overflow:auto}
 .modal-box h2{margin-top:0}
-.modal-box label{display:block;margin:12px 0 5px;color:#aaa9c4;font-size:12px}
-.modal-box input,.modal-box select{
- width:100%;padding:11px;background:#090a15;
- border:1px solid #38344d;border-radius:7px;color:white;
-}
-.modal-buttons{display:flex;gap:9px;margin-top:18px}
-.modal-buttons button{
- flex:1;padding:11px;border:0;border-radius:8px;
- background:#a34b3f;color:white;font-weight:bold;
-}
-footer{text-align:center;padding:30px;color:#66657e;font-size:11px}
-@media(max-width:650px){
- .nav{justify-content:center}
- .nav-actions{justify-content:center}
- .hero{padding-top:35px}
- h1{letter-spacing:-1px}
-}
+.modal-box label{display:block;margin:11px 0 5px;color:#a6a8c3;font-size:12px}
+.modal-box input,.modal-box select{width:100%;padding:11px;background:#090d1a;color:white;border:1px solid #393751;border-radius:7px}
+.modal-buttons{display:flex;gap:8px;margin-top:17px}
+.modal-buttons button{flex:1;padding:11px;border:0;border-radius:8px;background:#168d76;color:white;font-weight:bold}
+@media(max-width:700px){.nav{justify-content:center}.hero{padding-top:30px}.nav-actions{justify-content:center}.cat{padding:9px 11px}}
 </style>
 </head>
-
 <body>
 
 <nav class="nav">
  <div class="brand">
   <div class="logo">TT</div>
-  <div>
-   <div class="brand-name">TTTiers</div>
-   <small>SPEEDRUN RANKINGS</small>
-  </div>
+  <div><b>TTTiers</b><small>SPEEDRUN RANKINGS</small></div>
  </div>
-
  <div class="nav-actions">
-  <button id="performance">⚡ Performance: OFF</button>
-  <button id="compare">◈ Compare</button>
-  <button id="view">☰ View: All Players</button>
-  <button id="leaderboard" class="active">☷ Leaderboard</button>
-  <button id="activeOnly">● Active Only</button>
+  <button class="btn" id="performance">⚡ Performance Mode: Off</button>
+  <button class="btn" id="compare">◈ Compare</button>
+  <button class="btn" id="view">☰ View: Top 100</button>
+  <button class="btn selected" id="leaderboard">☷ Leaderboard</button>
+  <button class="btn" id="activeOnly">● Active Only</button>
  </div>
 </nav>
 
 <main>
-
 <section class="hero">
  <div class="tag">TOP COMMUNITY RANKINGS</div>
  <h1>Roblox <span>Speedrunners</span></h1>
- <p class="description">
- Ranked by Bounce, No Bounce, Consistency & Camera Control.<br>
- 🟢 Active · 🔴 Inactive
- </p>
+ <p class="desc">Ranked by Bounce, No Bounce, Consistency & Camera Control.<br>
+ 🟢 Active · 🔴 Inactive</p>
 </section>
 
 <div class="ranks">
@@ -211,36 +109,32 @@ footer{text-align:center;padding:30px;color:#66657e;font-size:11px}
  <span class="rank S">S · 90–94</span>
  <span class="rank SS">SS · 95–99</span>
  <span class="rank Z">Z · 100</span>
- <span class="rank" style="color:#4ade80">● Active</span>
- <span class="rank" style="color:#fb7185">● Inactive</span>
+</div>
+
+<div class="category-title">CHOOSE LEADERBOARD CATEGORY</div>
+<div class="categories">
+ <button class="cat active" data-cat="overall">🏆 Overall</button>
+ <button class="cat" data-cat="bounce">Bounce</button>
+ <button class="cat" data-cat="noBounce">No Bounce</button>
+ <button class="cat" data-cat="consistency">Consistency</button>
+ <button class="cat" data-cat="camera">Camera</button>
 </div>
 
 <div class="search">
- <input id="search" placeholder="⌕   Search runner name... press Enter">
+ <input id="search" placeholder="⌕  Search runner name...">
 </div>
 
 <div class="panel">
  <div class="table-scroll">
  <table>
- <thead>
- <tr>
-  <th>#</th>
-  <th style="text-align:left">PLAYER</th>
-  <th>BOUNCE</th>
-  <th>NO BOUNCE</th>
-  <th>CONSIST.</th>
-  <th>CAM</th>
-  <th>OVERALL</th>
-  <th>STATUS</th>
-  <th>TIER</th>
-  <th>EDIT</th>
-  <th>COMPARE</th>
- </tr>
- </thead>
+ <thead><tr>
+  <th>#</th><th>PLAYER</th><th>BOUNCE</th><th>NO BOUNCE</th>
+  <th>CONSIST.</th><th>CAM</th><th>OVERALL</th><th>STATUS</th>
+  <th>TIER</th><th>EDIT</th><th>COMPARE</th>
+ </tr></thead>
  <tbody id="players"></tbody>
  </table>
  </div>
-
  <div class="bottom">
   <span id="count">0 players</span>
   <div>
@@ -253,279 +147,268 @@ footer{text-align:center;padding:30px;color:#66657e;font-size:11px}
 
 <div style="text-align:center;margin:20px">
  <button class="small-btn" onclick="openModal()">＋ Add runner</button>
- <button class="small-btn" onclick="exportData()">↓ Export</button>
- <button class="small-btn" onclick="document.getElementById('importFile').click()">↑ Import</button>
+ <button class="small-btn" onclick="exportData()">↓ Export JSON</button>
+ <button class="small-btn" onclick="document.getElementById('importFile').click()">↑ Import JSON</button>
  <input type="file" id="importFile" accept=".json" hidden>
 </div>
 
-<footer>TTTIERS · ROBLOX SPEEDRUNNERS · COMMUNITY RANKINGS</footer>
-
+<footer>TTTIERS · ROBLOX SPEEDRUNNERS · TOP 100</footer>
 </main>
 
 <div class="modal" id="modal">
  <div class="modal-box">
   <h2 id="modalTitle">Add Runner</h2>
   <input type="hidden" id="editId">
-
-  <label>Player name</label>
-  <input id="name" placeholder="Roblox username">
-
-  <label>Bounce</label>
-  <input id="bounce" type="number" min="0" max="100" value="90">
-
-  <label>No Bounce</label>
-  <input id="noBounce" type="number" min="0" max="100" value="90">
-
-  <label>Consistency</label>
-  <input id="consistency" type="number" min="0" max="100" value="90">
-
-  <label>Camera</label>
-  <input id="camera" type="number" min="0" max="100" value="90">
-
+  <label>Roblox username</label><input id="name" maxlength="32" placeholder="@Username">
+  <label>Display name</label><input id="displayName" maxlength="32" placeholder="Display name">
+  <label>Region</label>
+  <select id="region"><option>EU</option><option>NA</option><option>AS</option><option>SA</option><option>OC</option></select>
+  <label>Avatar image URL (optional)</label><input id="avatar" placeholder="https://...">
+  <label>Bounce (0–100)</label><input id="bounce" type="number" min="0" max="100" value="90">
+  <label>No Bounce (0–100)</label><input id="noBounce" type="number" min="0" max="100" value="90">
+  <label>Consistency (0–100)</label><input id="consistency" type="number" min="0" max="100" value="90">
+  <label>Camera (0–100)</label><input id="camera" type="number" min="0" max="100" value="90">
   <label>Status</label>
-  <select id="status">
-   <option value="active">Active</option>
-   <option value="inactive">Inactive</option>
-  </select>
-
+  <select id="status"><option value="active">Active</option><option value="inactive">Inactive</option></select>
   <div class="modal-buttons">
    <button onclick="savePlayer()">SAVE</button>
-   <button onclick="closeModal()" style="background:#343047">CANCEL</button>
+   <button onclick="closeModal()" style="background:#39364d">CANCEL</button>
   </div>
  </div>
 </div>
 
 <script>
-const KEY="lava_tttiers_data";
+const KEY="tttiers_top100_v2";
+const categories={
+ overall:"Overall Leaderboard",
+ bounce:"Bounce Leaderboard",
+ noBounce:"No Bounce Leaderboard",
+ consistency:"Consistency Leaderboard",
+ camera:"Camera Leaderboard"
+};
 
-let players=JSON.parse(localStorage.getItem(KEY)||"[]");
-let page=1;
-let activeOnly=false;
-let compareMode=false;
+const examples=[
+ ["DD3985666","lamasoriginal","OC",100,98,96,97,"inactive"],
+ ["jorma28","Space_Walrus1562","EU",99,99,94,96,"inactive"],
+ ["imverygodatobbies","Egg2","NA",97,100,90,100,"inactive"],
+ ["imranZXD","imranZXD","EU",98,100,92,93,"active"],
+ ["RainbowTexturePack","RainbowTexturePack","NA",98,98,87,99,"inactive"],
+ ["SanderKingOfRoblox","Sander","EU",97,98,88,98,"active"],
+ ["Larcanic","authwaghhshdbhiophdu","EU",97,99,87,95,"inactive"],
+ ["ThePersonYouMetNow","ThePersonYouMetNow","NA",98,97,86,91,"active"]
+];
+
+let players=load();
+let page=1,category="overall",activeOnly=false,compareMode=false,viewAll=false,performance=false;
 let compared=[];
-let performance=false;
 let pageSize=10;
 
-const $=id=>document.getElementById(id);
-
-function save(){
- localStorage.setItem(KEY,JSON.stringify(players));
+function uid(){return crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random())}
+function load(){
+ try{
+  const saved=localStorage.getItem(KEY);
+  if(saved!==null)return JSON.parse(saved);
+ }catch(e){}
+ return examples.map((x,i)=>({
+  id:uid(),name:x[0],display:x[1],region:x[2],
+  bounce:x[3],noBounce:x[4],consistency:x[5],camera:x[6],
+  status:x[7],avatar:"",created:i
+ }));
 }
-
-function score(p){
- return p.bounce+p.noBounce+p.consistency+p.camera;
-}
-
-function tier(s){
- if(s>=400)return "Z";
- if(s>=380)return "SS";
- if(s>=360)return "S";
- if(s>=320)return "A";
- if(s>=280)return "B";
- if(s>=200)return "C";
- if(s>=120)return "D";
+function save(){localStorage.setItem(KEY,JSON.stringify(players))}
+function total(p){return p.bounce+p.noBounce+p.consistency+p.camera}
+function tier(value,overall=false){
+ if(overall){
+  if(value===400)return "Z";
+  if(value>=380)return "SS";
+  if(value>=360)return "S";
+  if(value>=320)return "A";
+  if(value>=280)return "B";
+  if(value>=200)return "C";
+  if(value>=120)return "D";
+  return "F";
+ }
+ if(value===100)return "Z";
+ if(value>=95)return "SS";
+ if(value>=90)return "S";
+ if(value>=80)return "A";
+ if(value>=70)return "B";
+ if(value>=50)return "C";
+ if(value>=30)return "D";
  return "F";
 }
-
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
+function avatar(p){
+ if(p.avatar){
+  return `<img class="avatar" src="${esc(p.avatar)}" alt="" onerror="this.outerHTML='<div class=avatar>${esc(p.name.slice(0,2).toUpperCase())}</div>'">`;
+ }
+ return `<div class="avatar">${esc(p.name.slice(0,2).toUpperCase())}</div>`;
+}
+function valueFor(p){
+ return category==="overall"?total(p):p[category];
+}
 function render(){
- let list=[...players];
+ let list=players.filter(p=>p.name.toLowerCase().includes($("search").value.toLowerCase()));
+ if(activeOnly)list=list.filter(p=>p.status==="active");
+ if(compareMode)list=list.filter(p=>compared.includes(p.id));
 
- const q=$("search").value.trim().toLowerCase();
-
- if(q) list=list.filter(p=>p.name.toLowerCase().includes(q));
- if(activeOnly) list=list.filter(p=>p.status==="active");
- if(compareMode) list=list.filter(p=>compared.includes(p.id));
-
- list.sort((a,b)=>score(b)-score(a));
+ list.sort((a,b)=>valueFor(b)-valueFor(a)||a.name.localeCompare(b.name));
+ if(!viewAll)list=list.slice(0,100);
 
  const pages=Math.max(1,Math.ceil(list.length/pageSize));
  page=Math.min(page,pages);
-
  const start=(page-1)*pageSize;
- const visible=list.slice(start,start+pageSize);
+ const shown=list.slice(start,start+pageSize);
 
- $("players").innerHTML=visible.map((p,i)=>{
- const s=score(p),t=tier(s);
+ $("players").innerHTML=shown.length?shown.map((p,i)=>{
+  const t=tier(total(p),true);
+  const position=start+i+1;
+  return `<tr class="${position<=3?"top"+position:""}">
+   <td><span class="position">${position}</span></td>
+   <td class="player-cell">
+    <div class="player-flex">
+     ${avatar(p)}
+     <div>
+      <div class="player-name">${esc(p.display||p.name)}</div>
+      <div class="player-info"><span class="region">${esc(p.region||"EU")}</span> @${esc(p.name)}</div>
+     </div>
+    </div>
+   </td>
+   ${["bounce","noBounce","consistency","camera"].map(k=>
+    `<td><b>${p[k]}</b><br><span class="pill ${tier(p[k])}">${tier(p[k])}</span></td>`
+   ).join("")}
+   <td class="score">${total(p)}<small>/400</small></td>
+   <td class="${p.status==="active"?"status-active":"status-inactive"}">
+    <span class="pill">${p.status==="active"?"● Active":"● Inactive"}</span>
+   </td>
+   <td><span class="pill ${t}">${t}</span></td>
+   <td><button class="small-btn" onclick="editPlayer('${p.id}')">✎</button>
+    <button class="small-btn" onclick="deletePlayer('${p.id}')">×</button></td>
+   <td><input type="checkbox" ${compared.includes(p.id)?"checked":""} onchange="toggleCompare('${p.id}')"></td>
+  </tr>`;
+ }).join(""):`<tr><td colspan="11" style="padding:40px;color:#888;text-align:center">No runners found</td></tr>`;
 
- return `<tr>
- <td><span class="position">${start+i+1}</span></td>
- <td class="player-cell">
-  <div class="player-name">👑 ${escapeHTML(p.name)}</div>
-  <div class="player-info">🌐 COMMUNITY RUNNER</div>
- </td>
- <td>${p.bounce}<br><span class="pill ${tier(p.bounce*4)}">${tier(p.bounce*4)}</span></td>
- <td>${p.noBounce}<br><span class="pill ${tier(p.noBounce*4)}">${tier(p.noBounce*4)}</span></td>
- <td>${p.consistency}<br><span class="pill ${tier(p.consistency*4)}">${tier(p.consistency*4)}</span></td>
- <td>${p.camera}<br><span class="pill ${tier(p.camera*4)}">${tier(p.camera*4)}</span></td>
- <td class="score">${s}<br><small style="color:#777">/400</small></td>
- <td class="${p.status==="active"?"status-active":"status-inactive"}">
- ● ${p.status}
- </td>
- <td><span class="pill ${t}">${t}</span></td>
- <td><div class="actions">
-  <button class="small-btn" onclick="editPlayer('${p.id}')">✎</button>
-  <button class="small-btn" onclick="deletePlayer('${p.id}')">×</button>
- </div></td>
- <td><input type="checkbox" ${compared.includes(p.id)?"checked":""}
- onchange="toggleCompare('${p.id}')"></td>
- </tr>`;
- }).join("");
-
- $("count").textContent=list.length+" players";
- $("page").textContent=page+" / "+pages;
+ $("count").textContent=`${list.length} runners · ${categories[category]}`;
+ $("page").textContent=`${page} / ${pages}`;
  $("prev").disabled=page===1;
  $("next").disabled=page===pages;
 }
+function $(id){return document.getElementById(id)}
+
+function selectCategory(cat){
+ category=cat;page=1;
+ document.querySelectorAll(".cat").forEach(b=>b.classList.toggle("active",b.dataset.cat===cat));
+ render();
+}
+document.querySelectorAll(".cat").forEach(b=>b.addEventListener("click",()=>selectCategory(b.dataset.cat)));
 
 function openModal(p=null){
  $("modal").style.display="flex";
  $("modalTitle").textContent=p?"Edit Runner":"Add Runner";
  $("editId").value=p?p.id:"";
  $("name").value=p?p.name:"";
- ["bounce","noBounce","consistency","camera"].forEach(k=>{
- $(k).value=p?p[k]:90;
- });
+ $("displayName").value=p?p.display||"":"";
+ $("region").value=p?p.region||"EU":"EU";
+ $("avatar").value=p?p.avatar||"":"";
+ ["bounce","noBounce","consistency","camera"].forEach(k=>$(k).value=p?p[k]:90);
  $("status").value=p?p.status:"active";
 }
-
-function closeModal(){
- $("modal").style.display="none";
-}
-
+function closeModal(){$("modal").style.display="none"}
 function savePlayer(){
  const name=$("name").value.trim();
- if(!name)return alert("Enter player name!");
-
+ if(!name)return alert("Enter a username");
  const values={};
  for(const k of ["bounce","noBounce","consistency","camera"]){
   const n=Number($(k).value);
-  if(!Number.isInteger(n)||n<0||n>100){
-   return alert("Stats must be between 0 and 100.");
-  }
+  if(!Number.isInteger(n)||n<0||n>100)return alert("All stats must be between 0 and 100");
   values[k]=n;
  }
-
  const id=$("editId").value;
-
+ const data={
+  name,display:$("displayName").value.trim(),region:$("region").value,
+  avatar:$("avatar").value.trim(),...values,status:$("status").value
+ };
  if(id){
   const p=players.find(x=>x.id===id);
-  if(p)Object.assign(p,{name,...values,status:$("status").value});
- }else{
-  players.push({
-   id:crypto.randomUUID(),
-   name,...values,status:$("status").value
-  });
- }
-
- save();
- closeModal();
- render();
+  if(p)Object.assign(p,data);
+ }else players.push({id:uid(),...data,created:Date.now()});
+ save();closeModal();render();
 }
-
-function editPlayer(id){
- const p=players.find(x=>x.id===id);
- if(p)openModal(p);
-}
-
+function editPlayer(id){const p=players.find(x=>x.id===id);if(p)openModal(p)}
 function deletePlayer(id){
- if(!confirm("Delete this runner?"))return;
- players=players.filter(p=>p.id!==id);
- compared=compared.filter(x=>x!==id);
- save();
- render();
+ const p=players.find(x=>x.id===id);
+ if(p&&confirm("Delete "+p.name+"?")){
+  players=players.filter(x=>x.id!==id);
+  compared=compared.filter(x=>x!==id);save();render();
+ }
 }
-
 function toggleCompare(id){
- if(compared.includes(id)){
-  compared=compared.filter(x=>x!==id);
- }else{
-  if(compared.length>=4){
-   alert("You can compare up to 4 players.");
-   render();
-   return;
-  }
+ if(compared.includes(id))compared=compared.filter(x=>x!==id);
+ else{
+  if(compared.length>=4){alert("Compare up to 4 runners.");render();return}
   compared.push(id);
  }
  render();
 }
-
 function exportData(){
  const blob=new Blob([JSON.stringify(players,null,2)],{type:"application/json"});
- const a=document.createElement("a");
- a.href=URL.createObjectURL(blob);
- a.download="tttiers.json";
- a.click();
- URL.revokeObjectURL(a.href);
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download="tttiers-top100.json";a.click();
+ URL.revokeObjectURL(url);
 }
-
 $("importFile").addEventListener("change",async e=>{
- const file=e.target.files[0];
- if(!file)return;
+ const file=e.target.files[0];if(!file)return;
  try{
   const data=JSON.parse(await file.text());
   if(!Array.isArray(data))throw Error();
   players=data.map(p=>({
-   id:crypto.randomUUID(),
-   name:String(p.name||"Runner").slice(0,32),
-   bounce:Math.max(0,Math.min(100,Number(p.bounce)||0)),
-   noBounce:Math.max(0,Math.min(100,Number(p.noBounce)||0)),
-   consistency:Math.max(0,Math.min(100,Number(p.consistency)||0)),
-   camera:Math.max(0,Math.min(100,Number(p.camera)||0)),
+   id:uid(),name:String(p.name||"Runner").slice(0,32),
+   display:String(p.display||""),region:String(p.region||"EU"),
+   avatar:String(p.avatar||""),
+   bounce:clamp(p.bounce),noBounce:clamp(p.noBounce),
+   consistency:clamp(p.consistency),camera:clamp(p.camera),
    status:p.status==="active"?"active":"inactive"
   }));
-  save();render();
- }catch{
-  alert("Invalid JSON file.");
- }
+  save();page=1;render();
+ }catch(e){alert("Invalid JSON file")}
  e.target.value="";
 });
+function clamp(n){return Math.max(0,Math.min(100,Math.round(Number(n)||0)))}
 
-$("search").addEventListener("input",()=>{
- page=1;render();
-});
-
+$("search").addEventListener("input",()=>{page=1;render()});
 $("prev").onclick=()=>{page--;render()};
 $("next").onclick=()=>{page++;render()};
-
 $("activeOnly").onclick=()=>{
  activeOnly=!activeOnly;
- $("activeOnly").classList.toggle("active",activeOnly);
- render();
-};
-
-$("compare").onclick=()=>{
- compareMode=!compareMode;
- $("compare").classList.toggle("active",compareMode);
- render();
-};
-
-$("view").onclick=()=>{
- pageSize=pageSize===10?25:10;
- $("view").textContent=pageSize===10?"☰ View: All Players":"☰ View: 25 Players";
+ $("activeOnly").classList.toggle("selected",activeOnly);
  page=1;render();
 };
-
-$("leaderboard").onclick=()=>{
- activeOnly=false;
- compareMode=false;
- compared=[];
- $("activeOnly").classList.remove("active");
- $("compare").classList.remove("active");
- render();
+$("compare").onclick=()=>{
+ compareMode=!compareMode;
+ $("compare").classList.toggle("selected",compareMode);
+ page=1;render();
 };
-
+$("view").onclick=()=>{
+ viewAll=!viewAll;
+ $("view").textContent=viewAll?"☰ View: All Players":"☰ View: Top 100";
+ page=1;render();
+};
+$("leaderboard").onclick=()=>{
+ category="overall";activeOnly=false;compareMode=false;compared=[];
+ document.querySelectorAll(".cat").forEach(b=>b.classList.toggle("active",b.dataset.cat==="overall"));
+ $("activeOnly").classList.remove("selected");
+ $("compare").classList.remove("selected");
+ page=1;render();
+};
 $("performance").onclick=()=>{
  performance=!performance;
- $("performance").textContent="⚡ Performance: "+(performance?"ON":"OFF");
+ $("performance").textContent="⚡ Performance Mode: "+(performance?"On":"Off");
  document.body.style.animation=performance?"none":"";
+ document.body.style.setProperty("--lava-animation",performance?"none":"lava");
 };
-
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal()});
 render();
 </script>
 </body>
